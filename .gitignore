@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+coverage/
+.archive/
+.DS_Store
+*.pem
+*.crx
+*.xpi
+.env
+.env.*

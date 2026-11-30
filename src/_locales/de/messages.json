@@ -1,0 +1,713 @@
+{
+  "extName": {
+    "message": "Tab-Manager"
+  },
+  "extDescription": {
+    "message": "Offene Tabs durchsuchen, speichern, gruppieren und aufräumen. Alles bleibt auf deinem Gerät."
+  },
+  "tagline": {
+    "message": "Suchen, ordnen, speichern"
+  },
+  "shortcutHint": {
+    "message": "Tastenkürzel: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchLabel": {
+    "message": "Offene Tabs durchsuchen"
+  },
+  "searchPlaceholder": {
+    "message": "Titel oder Adresse eingeben"
+  },
+  "searchHint": {
+    "message": "Enter öffnet den ersten Treffer."
+  },
+  "searchBusy": {
+    "message": "Tabs werden durchsucht…"
+  },
+  "searchMatches_one": {
+    "message": "1 Treffer."
+  },
+  "searchMatches_other": {
+    "message": "$arg1$ Treffer.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNoMatches": {
+    "message": "Kein offener Tab passt."
+  },
+  "searchTruncated": {
+    "message": "$arg1$ Treffer; die ersten $arg2$ werden angezeigt.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "searchResultsLabel": {
+    "message": "Suchergebnisse"
+  },
+  "tabsReadError": {
+    "message": "Tabs konnten nicht gelesen werden. Prüfe die Berechtigungen der Erweiterung."
+  },
+  "untitledTab": {
+    "message": "Tab ohne Titel"
+  },
+  "noAddress": {
+    "message": "Keine Adresse"
+  },
+  "activateFocusFailed": {
+    "message": "Tab aktiviert, aber das Fenster konnte nicht nach vorne geholt werden."
+  },
+  "activateFailed": {
+    "message": "Tab konnte nicht geöffnet werden; er wurde eventuell geschlossen."
+  },
+  "saveTab": {
+    "message": "Tab speichern"
+  },
+  "saveGroup": {
+    "message": "Gruppe speichern"
+  },
+  "saveTabLabel": {
+    "message": "Tab speichern: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveGroupLabel": {
+    "message": "Gruppe speichern: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedPanel": {
+    "message": "Gespeichert"
+  },
+  "savedSearchLabel": {
+    "message": "Gespeicherte durchsuchen"
+  },
+  "savedSearchPlaceholder": {
+    "message": "Name, Tab oder Adresse"
+  },
+  "savedNote": {
+    "message": "Gespeicherte Einträge bleiben in diesem Browserprofil. Adressen werden vollständig gespeichert, auch mit Parametern."
+  },
+  "savedLoading": {
+    "message": "Gespeicherte Einträge werden gelesen…"
+  },
+  "savedListLabel": {
+    "message": "Gespeicherte Tabs und Gruppen"
+  },
+  "savedEmpty": {
+    "message": "Noch nichts gespeichert. Nutze „Tab speichern“ oder „Gruppe speichern“ in den Listen unten."
+  },
+  "savedCount_one": {
+    "message": "1 Eintrag in diesem Browserprofil gespeichert."
+  },
+  "savedCount_other": {
+    "message": "$arg1$ Einträge in diesem Browserprofil gespeichert.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedMatches_one": {
+    "message": "1 Eintrag passt."
+  },
+  "savedMatches_other": {
+    "message": "$arg1$ Einträge passen.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedNoMatches": {
+    "message": "Kein gespeicherter Eintrag passt."
+  },
+  "savedInvalid_one": {
+    "message": "1 beschädigter Eintrag wurde übersprungen."
+  },
+  "savedInvalid_other": {
+    "message": "$arg1$ beschädigte Einträge wurden übersprungen.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedReadError": {
+    "message": "Gespeicherte Einträge konnten nicht gelesen werden. Lade die Erweiterung neu und versuche es erneut."
+  },
+  "kindGroup": {
+    "message": "Gruppe"
+  },
+  "kindTab": {
+    "message": "Tab"
+  },
+  "tabCount_one": {
+    "message": "1 Tab"
+  },
+  "tabCount_other": {
+    "message": "$arg1$ Tabs",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs_one": {
+    "message": "Tab öffnen"
+  },
+  "openTabs_other": {
+    "message": "$arg1$ Tabs öffnen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSaved": {
+    "message": "Löschen"
+  },
+  "deleteConfirm": {
+    "message": "Löschen bestätigen"
+  },
+  "saving": {
+    "message": "Wird gespeichert…"
+  },
+  "savedTabDone": {
+    "message": "Tab gespeichert."
+  },
+  "savedGroupDone_one": {
+    "message": "Gruppe mit 1 Tab gespeichert."
+  },
+  "savedGroupDone_other": {
+    "message": "Gruppe mit $arg1$ Tabs gespeichert.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedUnsafe_one": {
+    "message": "1 nicht unterstützte Adresse wurde übersprungen."
+  },
+  "skippedUnsafe_other": {
+    "message": "$arg1$ nicht unterstützte Adressen wurden übersprungen.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveListStale": {
+    "message": "Gespeichert, aber die Liste konnte nicht aktualisiert werden."
+  },
+  "saveFailed": {
+    "message": "Speichern nicht möglich. Nur Webadressen (http oder https) ohne Passwort können gespeichert werden."
+  },
+  "restoring": {
+    "message": "Gespeicherte Tabs werden geöffnet…"
+  },
+  "restoredOpened_one": {
+    "message": "1 Tab geöffnet."
+  },
+  "restoredOpened_other": {
+    "message": "$arg1$ Tabs geöffnet.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredFailed_one": {
+    "message": "1 Tab konnte nicht geöffnet werden."
+  },
+  "restoredFailed_other": {
+    "message": "$arg1$ Tabs konnten nicht geöffnet werden.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredGroupFailed": {
+    "message": "Die Tabs sind offen, aber die Gruppe konnte nicht erstellt werden."
+  },
+  "restoredRenameFailed": {
+    "message": "Die Gruppe wurde erstellt, aber Name oder Farbe konnten nicht wiederhergestellt werden."
+  },
+  "restoredGrouped": {
+    "message": "Tabgruppe erstellt."
+  },
+  "restoreError": {
+    "message": "Der Eintrag konnte nicht geöffnet werden. Prüfe die Berechtigungen der Erweiterung."
+  },
+  "deleted": {
+    "message": "Gelöscht. Deine offenen Tabs wurden nicht verändert."
+  },
+  "deleteMissing": {
+    "message": "Dieser Eintrag war bereits entfernt."
+  },
+  "deleteFailed": {
+    "message": "Löschen fehlgeschlagen. Versuche es erneut."
+  },
+  "sitePanel": {
+    "message": "Nach Website gruppieren"
+  },
+  "siteNote": {
+    "message": "Gruppiert ungruppierte, nicht angeheftete Tabs derselben Website im selben Fenster."
+  },
+  "bookmarkToggle": {
+    "message": "Gruppen auch in die Lesezeichenleiste kopieren"
+  },
+  "bookmarkOff": {
+    "message": "Aus. Deine Lesezeichen werden nicht verändert."
+  },
+  "bookmarkOffKept": {
+    "message": "Aus. Bereits kopierte Lesezeichen bleiben erhalten."
+  },
+  "bookmarkOn": {
+    "message": "An. Gruppen werden auf Wunsch in einen eigenen Ordner kopiert."
+  },
+  "bookmarkOnScanFirst": {
+    "message": "An. Suche zuerst nach Website-Gruppen."
+  },
+  "bookmarkOnReady": {
+    "message": "An. Du kannst die gefundenen Gruppen in die Lesezeichenleiste kopieren."
+  },
+  "bookmarkWaiting": {
+    "message": "Warte auf Lesezeichen-Berechtigung…"
+  },
+  "bookmarkDenied": {
+    "message": "Berechtigung nicht erteilt; Lesezeichen werden nicht verändert."
+  },
+  "bookmarkPermissionError": {
+    "message": "Lesezeichen-Berechtigung konnte nicht geprüft werden; die Option bleibt aus."
+  },
+  "bookmarkCopyButton": {
+    "message": "Gruppen in Lesezeichen kopieren"
+  },
+  "bookmarkSyncing": {
+    "message": "Lesezeichen werden kopiert…"
+  },
+  "bookmarksCreated_one": {
+    "message": "1 Lesezeichen hinzugefügt"
+  },
+  "bookmarksCreated_other": {
+    "message": "$arg1$ Lesezeichen hinzugefügt",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksUpdated_one": {
+    "message": "1 Lesezeichentitel aktualisiert"
+  },
+  "bookmarksUpdated_other": {
+    "message": "$arg1$ Lesezeichentitel aktualisiert",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksSkipped_one": {
+    "message": "1 nicht unterstützte Adresse übersprungen"
+  },
+  "bookmarksSkipped_other": {
+    "message": "$arg1$ nicht unterstützte Adressen übersprungen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksDoneIn": {
+    "message": "$arg1$. Gespeichert im Ordner „$arg2$“.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarksUpToDate": {
+    "message": "Lesezeichen sind aktuell; vorhandene bleiben erhalten."
+  },
+  "bookmarksFailed": {
+    "message": "Lesezeichen konnten nicht kopiert werden. Prüfe die Berechtigung und die Lesezeichenleiste."
+  },
+  "bookmarkFolderTitle": {
+    "message": "Tab-Manager (Erweiterung)"
+  },
+  "siteScan": {
+    "message": "Ungruppierte Tabs suchen"
+  },
+  "siteScanning": {
+    "message": "Websites werden durchsucht…"
+  },
+  "siteCandidates_one": {
+    "message": "1 Website kann gruppiert werden."
+  },
+  "siteCandidates_other": {
+    "message": "$arg1$ Websites können gruppiert werden.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNone": {
+    "message": "Keine ungruppierten Tabs zum Gruppieren."
+  },
+  "siteCreateButton_one": {
+    "message": "1 Website-Gruppe erstellen"
+  },
+  "siteCreateButton_other": {
+    "message": "$arg1$ Website-Gruppen erstellen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreating": {
+    "message": "Gruppen werden erstellt…"
+  },
+  "siteCreated_one": {
+    "message": "1 Gruppe erstellt."
+  },
+  "siteCreated_other": {
+    "message": "$arg1$ Gruppen erstellt.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreateFailed_one": {
+    "message": "1 Gruppe konnte nicht erstellt werden."
+  },
+  "siteCreateFailed_other": {
+    "message": "$arg1$ Gruppen konnten nicht erstellt werden.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRenameFailed_one": {
+    "message": "1 Gruppe konnte nicht benannt werden."
+  },
+  "siteRenameFailed_other": {
+    "message": "$arg1$ Gruppen konnten nicht benannt werden.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRemaining_one": {
+    "message": "1 Kandidat übrig."
+  },
+  "siteRemaining_other": {
+    "message": "$arg1$ Kandidaten übrig.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRetryButton_one": {
+    "message": "Verbleibende Gruppe erstellen"
+  },
+  "siteRetryButton_other": {
+    "message": "$arg1$ verbleibende Gruppen erstellen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteGroupsUnsupported": {
+    "message": "Dieser Browser unterstützt keine Tabgruppen."
+  },
+  "siteGroupError": {
+    "message": "Gruppen konnten nicht erstellt werden. Prüfe die Berechtigungen der Erweiterung."
+  },
+  "windowLabel": {
+    "message": "Fenster $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteListLabel": {
+    "message": "Website-Gruppen"
+  },
+  "existingGroupsLabel": {
+    "message": "Vorhandene Tabgruppen"
+  },
+  "unnamedGroup": {
+    "message": "Unbenannte Gruppe"
+  },
+  "ungroupButton": {
+    "message": "Gruppierung aufheben"
+  },
+  "ungrouping": {
+    "message": "Gruppierung wird aufgehoben…"
+  },
+  "ungroupUnsupported": {
+    "message": "Dieser Browser kann Tabgruppen nicht auflösen."
+  },
+  "ungrouped_one": {
+    "message": "1 Tab aus der Gruppe entfernt."
+  },
+  "ungrouped_other": {
+    "message": "$arg1$ Tabs aus der Gruppe entfernt.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ungroupRemaining_one": {
+    "message": "1 Tab ist noch in der Gruppe."
+  },
+  "ungroupRemaining_other": {
+    "message": "$arg1$ Tabs sind noch in der Gruppe.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ungroupError": {
+    "message": "Gruppierung konnte nicht aufgehoben werden. Prüfe die Berechtigungen der Erweiterung."
+  },
+  "dupPanel": {
+    "message": "Doppelte Tabs"
+  },
+  "dupNote": {
+    "message": "Findet Kopien derselben Adresse. Aktive und angeheftete Tabs bleiben."
+  },
+  "dupScan": {
+    "message": "Nach Duplikaten suchen"
+  },
+  "dupScanning": {
+    "message": "Duplikate werden gesucht…"
+  },
+  "dupFound_one": {
+    "message": "1 Kopie kann geschlossen werden."
+  },
+  "dupFound_other": {
+    "message": "$arg1$ Kopien können geschlossen werden.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupProtectedOnly": {
+    "message": "Kopien gefunden, aber sie sind aktiv oder angeheftet und bleiben daher."
+  },
+  "dupNone": {
+    "message": "Keine doppelten Tabs."
+  },
+  "dupCloseButton_one": {
+    "message": "1 Kopie schließen"
+  },
+  "dupCloseButton_other": {
+    "message": "$arg1$ Kopien schließen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupRetryButton_one": {
+    "message": "Verbleibende Kopie erneut versuchen"
+  },
+  "dupRetryButton_other": {
+    "message": "$arg1$ verbleibende Kopien erneut versuchen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupClosing": {
+    "message": "Kopien werden geschlossen und geprüft…"
+  },
+  "dupGroupTitle_one": {
+    "message": "1 Kopie zum Schließen"
+  },
+  "dupGroupTitle_other": {
+    "message": "$arg1$ Kopien zum Schließen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupKeep": {
+    "message": "Bleibt"
+  },
+  "dupClosable": {
+    "message": "Kann geschlossen werden"
+  },
+  "dupProtected": {
+    "message": "Aktiv oder angeheftet, bleibt"
+  },
+  "closed_one": {
+    "message": "1 Tab geschlossen."
+  },
+  "closed_other": {
+    "message": "$arg1$ Tabs geschlossen.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedVerified_one": {
+    "message": "1 Tab geschlossen und geprüft."
+  },
+  "closedVerified_other": {
+    "message": "$arg1$ Tabs geschlossen und geprüft.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "stillOpen_one": {
+    "message": "1 Ziel-Tab ist noch offen."
+  },
+  "stillOpen_other": {
+    "message": "$arg1$ Ziel-Tabs sind noch offen.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nothingLeftToClose": {
+    "message": "Nichts mehr zu schließen."
+  },
+  "closeVerifyError": {
+    "message": "Konnte nicht prüfen, welche Tabs geschlossen wurden. Suche erneut."
+  },
+  "stalePanel": {
+    "message": "Inaktive Tabs"
+  },
+  "staleNote": {
+    "message": "Findet Tabs nach letzter Nutzung. Aktive, angeheftete und Ton abspielende Tabs werden nie geschlossen."
+  },
+  "daysLabel": {
+    "message": "Mindestens so viele Tage unbenutzt"
+  },
+  "staleScan": {
+    "message": "Suchen"
+  },
+  "daysInvalid": {
+    "message": "Gib eine ganze Zahl von 1 bis $arg1$ ein.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleScanning": {
+    "message": "Tabs werden durchsucht…"
+  },
+  "staleFound_one": {
+    "message": "1 Tab gefunden."
+  },
+  "staleFound_other": {
+    "message": "$arg1$ Tabs gefunden.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleUnknownKept_one": {
+    "message": "1 Tab ohne Nutzungszeit wurde behalten."
+  },
+  "staleUnknownKept_other": {
+    "message": "$arg1$ Tabs ohne Nutzungszeit wurden behalten.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleNone_one": {
+    "message": "Keine inaktiven Tabs älter als 1 Tag."
+  },
+  "staleNone_other": {
+    "message": "Keine inaktiven Tabs älter als $arg1$ Tage.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleCloseButton_one": {
+    "message": "1 alten Tab schließen"
+  },
+  "staleCloseButton_other": {
+    "message": "$arg1$ alte Tabs schließen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleRetryButton_one": {
+    "message": "Verbleibenden Tab erneut versuchen"
+  },
+  "staleRetryButton_other": {
+    "message": "$arg1$ verbleibende Tabs erneut versuchen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleClosing": {
+    "message": "Tabs werden geschlossen und geprüft…"
+  },
+  "staleThresholdChanged": {
+    "message": "Die Anzahl der Tage hat sich geändert; suche erneut."
+  },
+  "lastUsed": {
+    "message": "Zuletzt genutzt: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  }
+}

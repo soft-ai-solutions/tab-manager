@@ -1,0 +1,863 @@
+{
+  "extName": {
+    "message": "Gestionnaire d’onglets"
+  },
+  "extDescription": {
+    "message": "Recherchez, enregistrez, regroupez et nettoyez vos onglets ouverts. Tout reste sur votre appareil."
+  },
+  "tagline": {
+    "message": "Cherchez, organisez, enregistrez"
+  },
+  "shortcutHint": {
+    "message": "Raccourci : $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchLabel": {
+    "message": "Rechercher dans les onglets ouverts"
+  },
+  "searchPlaceholder": {
+    "message": "Saisissez un titre ou une adresse"
+  },
+  "searchHint": {
+    "message": "Appuyez sur Entrée pour ouvrir le premier résultat."
+  },
+  "searchBusy": {
+    "message": "Recherche dans les onglets…"
+  },
+  "searchMatches_one": {
+    "message": "$arg1$ résultat.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchMatches_other": {
+    "message": "$arg1$ résultats.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNoMatches": {
+    "message": "Aucun onglet ouvert ne correspond."
+  },
+  "searchTruncated": {
+    "message": "$arg1$ résultats ; les $arg2$ premiers sont affichés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "searchResultsLabel": {
+    "message": "Résultats de recherche"
+  },
+  "tabsReadError": {
+    "message": "Impossible de lire les onglets. Vérifiez les autorisations de l’extension."
+  },
+  "untitledTab": {
+    "message": "Onglet sans titre"
+  },
+  "noAddress": {
+    "message": "Aucune adresse"
+  },
+  "activateFocusFailed": {
+    "message": "Onglet activé, mais sa fenêtre n’a pas pu passer au premier plan."
+  },
+  "activateFailed": {
+    "message": "Impossible d’ouvrir l’onglet ; il a peut-être été fermé."
+  },
+  "saveTab": {
+    "message": "Enregistrer l’onglet"
+  },
+  "saveGroup": {
+    "message": "Enregistrer le groupe"
+  },
+  "saveTabLabel": {
+    "message": "Enregistrer l’onglet : $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveGroupLabel": {
+    "message": "Enregistrer le groupe : $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedPanel": {
+    "message": "Enregistrés"
+  },
+  "savedSearchLabel": {
+    "message": "Rechercher dans les enregistrements"
+  },
+  "savedSearchPlaceholder": {
+    "message": "Nom, onglet ou adresse"
+  },
+  "savedNote": {
+    "message": "Les éléments enregistrés restent dans ce profil de navigateur. Les adresses sont conservées en entier, paramètres compris."
+  },
+  "savedLoading": {
+    "message": "Lecture des éléments enregistrés…"
+  },
+  "savedListLabel": {
+    "message": "Onglets et groupes enregistrés"
+  },
+  "savedEmpty": {
+    "message": "Rien n’est encore enregistré. Utilisez « Enregistrer l’onglet » ou « Enregistrer le groupe » dans les listes ci-dessous."
+  },
+  "savedCount_one": {
+    "message": "$arg1$ élément enregistré dans ce profil.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedCount_other": {
+    "message": "$arg1$ éléments enregistrés dans ce profil.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedMatches_one": {
+    "message": "$arg1$ élément correspond.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedMatches_other": {
+    "message": "$arg1$ éléments correspondent.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedNoMatches": {
+    "message": "Aucun élément enregistré ne correspond."
+  },
+  "savedInvalid_one": {
+    "message": "$arg1$ enregistrement endommagé a été ignoré.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedInvalid_other": {
+    "message": "$arg1$ enregistrements endommagés ont été ignorés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedReadError": {
+    "message": "Impossible de lire les éléments enregistrés. Rechargez l’extension et réessayez."
+  },
+  "kindGroup": {
+    "message": "Groupe"
+  },
+  "kindTab": {
+    "message": "Onglet"
+  },
+  "tabCount_one": {
+    "message": "$arg1$ onglet",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabCount_other": {
+    "message": "$arg1$ onglets",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs_one": {
+    "message": "Ouvrir l’onglet"
+  },
+  "openTabs_other": {
+    "message": "Ouvrir $arg1$ onglets",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSaved": {
+    "message": "Supprimer"
+  },
+  "deleteConfirm": {
+    "message": "Confirmer la suppression"
+  },
+  "saving": {
+    "message": "Enregistrement…"
+  },
+  "savedTabDone": {
+    "message": "Onglet enregistré."
+  },
+  "savedGroupDone_one": {
+    "message": "Groupe enregistré avec $arg1$ onglet.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedGroupDone_other": {
+    "message": "Groupe enregistré avec $arg1$ onglets.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedUnsafe_one": {
+    "message": "$arg1$ adresse non prise en charge a été ignorée.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedUnsafe_other": {
+    "message": "$arg1$ adresses non prises en charge ont été ignorées.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveListStale": {
+    "message": "Enregistré, mais la liste n’a pas pu être actualisée."
+  },
+  "saveFailed": {
+    "message": "Enregistrement impossible. Seules les adresses web (http ou https) sans mot de passe peuvent être enregistrées."
+  },
+  "restoring": {
+    "message": "Ouverture des onglets enregistrés…"
+  },
+  "restoredOpened_one": {
+    "message": "$arg1$ onglet ouvert.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredOpened_other": {
+    "message": "$arg1$ onglets ouverts.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredFailed_one": {
+    "message": "$arg1$ onglet n’a pas pu être ouvert.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredFailed_other": {
+    "message": "$arg1$ onglets n’ont pas pu être ouverts.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredGroupFailed": {
+    "message": "Les onglets sont ouverts, mais le groupe n’a pas pu être créé."
+  },
+  "restoredRenameFailed": {
+    "message": "Le groupe a été créé, mais son nom ou sa couleur n’a pas pu être restauré."
+  },
+  "restoredGrouped": {
+    "message": "Groupe d’onglets créé."
+  },
+  "restoreError": {
+    "message": "Impossible de rouvrir l’élément. Vérifiez les autorisations de l’extension."
+  },
+  "deleted": {
+    "message": "Supprimé. Vos onglets ouverts n’ont pas été modifiés."
+  },
+  "deleteMissing": {
+    "message": "Cet élément n’existait déjà plus."
+  },
+  "deleteFailed": {
+    "message": "Suppression impossible. Réessayez."
+  },
+  "sitePanel": {
+    "message": "Regrouper par site"
+  },
+  "siteNote": {
+    "message": "Regroupe les onglets non groupés et non épinglés d’un même site dans la même fenêtre."
+  },
+  "bookmarkToggle": {
+    "message": "Copier aussi les groupes dans la barre de favoris"
+  },
+  "bookmarkOff": {
+    "message": "Désactivé. Vos favoris ne seront pas modifiés."
+  },
+  "bookmarkOffKept": {
+    "message": "Désactivé. Les favoris déjà copiés sont conservés."
+  },
+  "bookmarkOn": {
+    "message": "Activé. Les groupes sont copiés dans un dossier séparé quand vous le choisissez."
+  },
+  "bookmarkOnScanFirst": {
+    "message": "Activé. Lancez d’abord l’analyse des groupes par site."
+  },
+  "bookmarkOnReady": {
+    "message": "Activé. Vous pouvez copier les groupes trouvés dans la barre de favoris."
+  },
+  "bookmarkWaiting": {
+    "message": "En attente de l’autorisation des favoris…"
+  },
+  "bookmarkDenied": {
+    "message": "Autorisation refusée ; les favoris ne seront pas modifiés."
+  },
+  "bookmarkPermissionError": {
+    "message": "Impossible de vérifier l’autorisation des favoris ; l’option reste désactivée."
+  },
+  "bookmarkCopyButton": {
+    "message": "Copier les groupes dans les favoris"
+  },
+  "bookmarkSyncing": {
+    "message": "Copie des favoris…"
+  },
+  "bookmarksCreated_one": {
+    "message": "$arg1$ favori ajouté",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksCreated_other": {
+    "message": "$arg1$ favoris ajoutés",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksUpdated_one": {
+    "message": "$arg1$ titre de favori mis à jour",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksUpdated_other": {
+    "message": "$arg1$ titres de favori mis à jour",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksSkipped_one": {
+    "message": "$arg1$ adresse non prise en charge ignorée",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksSkipped_other": {
+    "message": "$arg1$ adresses non prises en charge ignorées",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksDoneIn": {
+    "message": "$arg1$. Enregistré dans le dossier « $arg2$ ».",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarksUpToDate": {
+    "message": "Les favoris sont à jour ; les existants sont conservés."
+  },
+  "bookmarksFailed": {
+    "message": "Impossible de copier les favoris. Vérifiez l’autorisation et la barre de favoris."
+  },
+  "bookmarkFolderTitle": {
+    "message": "Gestionnaire d’onglets (extension)"
+  },
+  "siteScan": {
+    "message": "Analyser les onglets non groupés"
+  },
+  "siteScanning": {
+    "message": "Analyse des sites…"
+  },
+  "siteCandidates_one": {
+    "message": "$arg1$ site peut être regroupé.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCandidates_other": {
+    "message": "$arg1$ sites peuvent être regroupés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNone": {
+    "message": "Aucun onglet non groupé à regrouper."
+  },
+  "siteCreateButton_one": {
+    "message": "Créer $arg1$ groupe de site",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreateButton_other": {
+    "message": "Créer $arg1$ groupes de sites",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreating": {
+    "message": "Création des groupes…"
+  },
+  "siteCreated_one": {
+    "message": "$arg1$ groupe créé.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreated_other": {
+    "message": "$arg1$ groupes créés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreateFailed_one": {
+    "message": "$arg1$ groupe n’a pas pu être créé.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreateFailed_other": {
+    "message": "$arg1$ groupes n’ont pas pu être créés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRenameFailed_one": {
+    "message": "$arg1$ groupe n’a pas pu être nommé.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRenameFailed_other": {
+    "message": "$arg1$ groupes n’ont pas pu être nommés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRemaining_one": {
+    "message": "$arg1$ candidat restant.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRemaining_other": {
+    "message": "$arg1$ candidats restants.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRetryButton_one": {
+    "message": "Créer le groupe restant"
+  },
+  "siteRetryButton_other": {
+    "message": "Créer les $arg1$ groupes restants",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteGroupsUnsupported": {
+    "message": "Ce navigateur ne prend pas en charge les groupes d’onglets."
+  },
+  "siteGroupError": {
+    "message": "Impossible de créer les groupes. Vérifiez les autorisations de l’extension."
+  },
+  "windowLabel": {
+    "message": "Fenêtre $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteListLabel": {
+    "message": "Groupes par site"
+  },
+  "existingGroupsLabel": {
+    "message": "Groupes d’onglets existants"
+  },
+  "unnamedGroup": {
+    "message": "Groupe sans nom"
+  },
+  "ungroupButton": {
+    "message": "Dissocier"
+  },
+  "ungrouping": {
+    "message": "Dissociation…"
+  },
+  "ungroupUnsupported": {
+    "message": "Ce navigateur ne peut pas dissocier les onglets."
+  },
+  "ungrouped_one": {
+    "message": "$arg1$ onglet retiré du groupe.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ungrouped_other": {
+    "message": "$arg1$ onglets retirés du groupe.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ungroupRemaining_one": {
+    "message": "$arg1$ onglet est encore dans le groupe.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ungroupRemaining_other": {
+    "message": "$arg1$ onglets sont encore dans le groupe.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ungroupError": {
+    "message": "Impossible de dissocier. Vérifiez les autorisations de l’extension."
+  },
+  "dupPanel": {
+    "message": "Onglets en double"
+  },
+  "dupNote": {
+    "message": "Trouve les copies d’une même adresse. Les onglets actifs et épinglés sont conservés."
+  },
+  "dupScan": {
+    "message": "Rechercher les doublons"
+  },
+  "dupScanning": {
+    "message": "Recherche des doublons…"
+  },
+  "dupFound_one": {
+    "message": "$arg1$ copie peut être fermée.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupFound_other": {
+    "message": "$arg1$ copies peuvent être fermées.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupProtectedOnly": {
+    "message": "Des copies ont été trouvées, mais elles sont actives ou épinglées et sont donc conservées."
+  },
+  "dupNone": {
+    "message": "Aucun onglet en double."
+  },
+  "dupCloseButton_one": {
+    "message": "Fermer $arg1$ copie",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupCloseButton_other": {
+    "message": "Fermer $arg1$ copies",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupRetryButton_one": {
+    "message": "Réessayer la copie restante"
+  },
+  "dupRetryButton_other": {
+    "message": "Réessayer les $arg1$ copies restantes",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupClosing": {
+    "message": "Fermeture et vérification des copies…"
+  },
+  "dupGroupTitle_one": {
+    "message": "$arg1$ copie à fermer",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupGroupTitle_other": {
+    "message": "$arg1$ copies à fermer",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupKeep": {
+    "message": "Conservé"
+  },
+  "dupClosable": {
+    "message": "Peut être fermé"
+  },
+  "dupProtected": {
+    "message": "Actif ou épinglé, conservé"
+  },
+  "closed_one": {
+    "message": "$arg1$ onglet fermé.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_other": {
+    "message": "$arg1$ onglets fermés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedVerified_one": {
+    "message": "$arg1$ onglet fermé et vérifié.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedVerified_other": {
+    "message": "$arg1$ onglets fermés et vérifiés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "stillOpen_one": {
+    "message": "$arg1$ onglet ciblé est toujours ouvert.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "stillOpen_other": {
+    "message": "$arg1$ onglets ciblés sont toujours ouverts.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nothingLeftToClose": {
+    "message": "Plus rien à fermer."
+  },
+  "closeVerifyError": {
+    "message": "Impossible de vérifier quels onglets ont été fermés. Relancez l’analyse."
+  },
+  "stalePanel": {
+    "message": "Onglets inactifs"
+  },
+  "staleNote": {
+    "message": "Trouve les onglets selon leur dernière utilisation. Les onglets actifs, épinglés ou qui émettent du son ne sont jamais fermés."
+  },
+  "daysLabel": {
+    "message": "Inutilisés depuis au moins (jours)"
+  },
+  "staleScan": {
+    "message": "Analyser"
+  },
+  "daysInvalid": {
+    "message": "Saisissez un nombre entier de jours entre 1 et $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleScanning": {
+    "message": "Analyse des onglets…"
+  },
+  "staleFound_one": {
+    "message": "$arg1$ onglet trouvé.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleFound_other": {
+    "message": "$arg1$ onglets trouvés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleUnknownKept_one": {
+    "message": "$arg1$ onglet sans heure de dernière utilisation a été conservé.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleUnknownKept_other": {
+    "message": "$arg1$ onglets sans heure de dernière utilisation ont été conservés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleNone_one": {
+    "message": "Aucun onglet inactif depuis plus de $arg1$ jour.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleNone_other": {
+    "message": "Aucun onglet inactif depuis plus de $arg1$ jours.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleCloseButton_one": {
+    "message": "Fermer $arg1$ ancien onglet",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleCloseButton_other": {
+    "message": "Fermer $arg1$ anciens onglets",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleRetryButton_one": {
+    "message": "Réessayer l’onglet restant"
+  },
+  "staleRetryButton_other": {
+    "message": "Réessayer les $arg1$ onglets restants",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleClosing": {
+    "message": "Fermeture et vérification des onglets…"
+  },
+  "staleThresholdChanged": {
+    "message": "Le nombre de jours a changé ; relancez l’analyse."
+  },
+  "lastUsed": {
+    "message": "Dernière utilisation : $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="extName">Tab Manager</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <img src="icons/icon-48.png" alt="" width="36" height="36" />
+          <div>
+            <h1 data-i18n="extName">Tab Manager</h1>
+            <p>
+              <span data-i18n="tagline">Search, organise, save</span>
+              <span id="shortcut-hint" hidden></span>
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <section class="search-panel" data-i18n-aria-label="searchLabel">
+        <label for="search-input" data-i18n="searchLabel">Search open tabs</label>
+        <input
+          id="search-input"
+          type="search"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="Type a title or address"
+          autocomplete="off"
+          spellcheck="false"
+          autofocus
+        />
+        <p id="search-status" class="status" role="status" aria-live="polite"></p>
+        <ul
+          id="search-results"
+          class="result-list"
+          data-i18n-aria-label="searchResultsLabel"
+          hidden
+        ></ul>
+      </section>
+
+      <details id="saved-sessions-panel">
+        <summary data-i18n="savedPanel">Saved</summary>
+        <div class="panel-content">
+          <label for="saved-sessions-search" data-i18n="savedSearchLabel">Search saved items</label>
+          <input
+            id="saved-sessions-search"
+            type="search"
+            data-i18n-placeholder="savedSearchPlaceholder"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <p class="panel-note" data-i18n="savedNote"></p>
+          <p id="saved-sessions-status" class="status" role="status" aria-live="polite"></p>
+          <ul
+            id="saved-sessions-results"
+            class="result-list"
+            data-i18n-aria-label="savedListLabel"
+            hidden
+          ></ul>
+        </div>
+      </details>
+
+      <details id="site-panel">
+        <summary data-i18n="sitePanel">Group by site</summary>
+        <div class="panel-content">
+          <p class="panel-note" data-i18n="siteNote"></p>
+          <label class="bookmark-option" for="bookmark-sync-toggle">
+            <input id="bookmark-sync-toggle" type="checkbox" />
+            <span data-i18n="bookmarkToggle"></span>
+          </label>
+          <p
+            id="bookmark-sync-status"
+            class="status bookmark-status"
+            role="status"
+            aria-live="polite"
+            data-i18n="bookmarkOff"
+          ></p>
+          <button
+            id="bookmark-sync-button"
+            class="secondary-button"
+            type="button"
+            data-i18n="bookmarkCopyButton"
+            hidden
+          ></button>
+          <button id="site-scan-button" class="primary-button" type="button" data-i18n="siteScan"></button>
+          <p id="site-status" class="status" role="status" aria-live="polite"></p>
+          <ul id="site-results" class="result-list" data-i18n-aria-label="siteListLabel" hidden></ul>
+          <button id="site-group-button" class="secondary-button" type="button" hidden></button>
+          <p id="site-existing-heading" class="subheading" data-i18n="existingGroupsLabel" hidden></p>
+          <ul
+            id="site-existing-groups"
+            class="result-list"
+            data-i18n-aria-label="existingGroupsLabel"
+            hidden
+          ></ul>
+        </div>
+      </details>
+
+      <details id="duplicate-panel">
+        <summary data-i18n="dupPanel">Duplicate tabs</summary>
+        <div class="panel-content">
+          <p class="panel-note" data-i18n="dupNote"></p>
+          <button id="duplicate-scan-button" class="primary-button" type="button" data-i18n="dupScan"></button>
+          <p id="duplicate-status" class="status" role="status" aria-live="polite"></p>
+          <ul id="duplicate-results" class="result-list" data-i18n-aria-label="dupPanel" hidden></ul>
+          <button id="duplicate-close-button" class="danger-button" type="button" hidden></button>
+        </div>
+      </details>
+
+      <details id="inactive-panel">
+        <summary data-i18n="stalePanel">Inactive tabs</summary>
+        <div class="panel-content">
+          <p class="panel-note" data-i18n="staleNote"></p>
+          <div class="field-row">
+            <label for="days-input">
+              <span data-i18n="daysLabel"></span>
+              <input
+                id="days-input"
+                type="number"
+                inputmode="numeric"
+                min="1"
+                max="3650"
+                step="1"
+                value="7"
+                required
+                aria-describedby="days-error"
+              />
+            </label>
+            <button id="inactive-scan-button" class="primary-button" type="button" data-i18n="staleScan"></button>
+          </div>
+          <p id="days-error" class="field-error" hidden></p>
+          <p id="inactive-status" class="status" role="status" aria-live="polite"></p>
+          <ul id="inactive-results" class="result-list" data-i18n-aria-label="stalePanel" hidden></ul>
+          <button id="inactive-close-button" class="danger-button" type="button" hidden></button>
+        </div>
+      </details>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,878 @@
+{
+  "extName": {
+    "message": "Sekme Yöneticisi"
+  },
+  "extDescription": {
+    "message": "Açık sekmeleri ara, kaydet, grupla ve temizle. Her şey cihazında kalır."
+  },
+  "tagline": {
+    "message": "Ara, düzenle, kaydet"
+  },
+  "shortcutHint": {
+    "message": "Kısayol: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchLabel": {
+    "message": "Açık sekmelerde ara"
+  },
+  "searchPlaceholder": {
+    "message": "Başlık veya adres yaz"
+  },
+  "searchHint": {
+    "message": "İlk sonucu açmak için Enter’a basın."
+  },
+  "searchBusy": {
+    "message": "Sekmeler aranıyor…"
+  },
+  "searchMatches_one": {
+    "message": "$arg1$ eşleşme bulundu.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchMatches_other": {
+    "message": "$arg1$ eşleşme bulundu.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNoMatches": {
+    "message": "Eşleşen açık sekme yok."
+  },
+  "searchTruncated": {
+    "message": "$arg1$ eşleşme; ilk $arg2$ sonuç gösteriliyor.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "searchResultsLabel": {
+    "message": "Arama sonuçları"
+  },
+  "tabsReadError": {
+    "message": "Sekmeler okunamadı. Uzantı izinlerini kontrol edin."
+  },
+  "untitledTab": {
+    "message": "Başlıksız sekme"
+  },
+  "noAddress": {
+    "message": "Adres bilgisi yok"
+  },
+  "activateFocusFailed": {
+    "message": "Sekme etkinleştirildi ancak penceresi öne alınamadı."
+  },
+  "activateFailed": {
+    "message": "Sekme açılamadı; kapanmış veya erişilemez olabilir."
+  },
+  "saveTab": {
+    "message": "Sekmeyi kaydet"
+  },
+  "saveGroup": {
+    "message": "Grubu kaydet"
+  },
+  "saveTabLabel": {
+    "message": "Sekmeyi kaydet: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveGroupLabel": {
+    "message": "Grubu kaydet: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedPanel": {
+    "message": "Kaydedilenler"
+  },
+  "savedSearchLabel": {
+    "message": "Kaydedilenlerde ara"
+  },
+  "savedSearchPlaceholder": {
+    "message": "Ad, sekme veya adres"
+  },
+  "savedNote": {
+    "message": "Kayıtlar bu tarayıcı profilinde kalır. Adresler, parametreleriyle birlikte tam saklanır."
+  },
+  "savedLoading": {
+    "message": "Kayıtlar okunuyor…"
+  },
+  "savedListLabel": {
+    "message": "Kaydedilen sekme ve gruplar"
+  },
+  "savedEmpty": {
+    "message": "Henüz kayıt yok. Aşağıdaki listelerde “Sekmeyi kaydet” veya “Grubu kaydet” düğmesini kullanın."
+  },
+  "savedCount_one": {
+    "message": "$arg1$ kayıt bu tarayıcı profilinde saklanıyor.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedCount_other": {
+    "message": "$arg1$ kayıt bu tarayıcı profilinde saklanıyor.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedMatches_one": {
+    "message": "$arg1$ kayıt eşleşti.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedMatches_other": {
+    "message": "$arg1$ kayıt eşleşti.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedNoMatches": {
+    "message": "Eşleşen kayıt bulunamadı."
+  },
+  "savedInvalid_one": {
+    "message": "$arg1$ bozuk kayıt atlandı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedInvalid_other": {
+    "message": "$arg1$ bozuk kayıt atlandı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedReadError": {
+    "message": "Kayıtlar okunamadı. Uzantıyı yeniden yükleyip tekrar deneyin."
+  },
+  "kindGroup": {
+    "message": "Grup"
+  },
+  "kindTab": {
+    "message": "Sekme"
+  },
+  "tabCount_one": {
+    "message": "$arg1$ sekme",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabCount_other": {
+    "message": "$arg1$ sekme",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs_one": {
+    "message": "Sekmeyi aç"
+  },
+  "openTabs_other": {
+    "message": "$arg1$ sekmeyi aç",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSaved": {
+    "message": "Kaydı sil"
+  },
+  "deleteConfirm": {
+    "message": "Silmeyi onayla"
+  },
+  "saving": {
+    "message": "Kaydediliyor…"
+  },
+  "savedTabDone": {
+    "message": "Sekme kaydedildi."
+  },
+  "savedGroupDone_one": {
+    "message": "Grup kaydedildi: $arg1$ sekme.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedGroupDone_other": {
+    "message": "Grup kaydedildi: $arg1$ sekme.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedUnsafe_one": {
+    "message": "$arg1$ desteklenmeyen adres atlandı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedUnsafe_other": {
+    "message": "$arg1$ desteklenmeyen adres atlandı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveListStale": {
+    "message": "Kaydedildi ancak liste yenilenemedi."
+  },
+  "saveFailed": {
+    "message": "Kaydedilemedi. Yalnız parola içermeyen web adresleri (http veya https) kaydedilebilir."
+  },
+  "restoring": {
+    "message": "Kaydedilen sekmeler açılıyor…"
+  },
+  "restoredOpened_one": {
+    "message": "$arg1$ sekme açıldı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredOpened_other": {
+    "message": "$arg1$ sekme açıldı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredFailed_one": {
+    "message": "$arg1$ sekme açılamadı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredFailed_other": {
+    "message": "$arg1$ sekme açılamadı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredGroupFailed": {
+    "message": "Sekmeler açık kaldı ancak grup oluşturulamadı."
+  },
+  "restoredRenameFailed": {
+    "message": "Grup oluşturuldu ancak adı veya rengi geri yüklenemedi."
+  },
+  "restoredGrouped": {
+    "message": "Sekme grubu oluşturuldu."
+  },
+  "restoreError": {
+    "message": "Kayıt geri açılamadı. Uzantı izinlerini kontrol edin."
+  },
+  "deleted": {
+    "message": "Kayıt silindi; açık sekmeler değişmedi."
+  },
+  "deleteMissing": {
+    "message": "Kayıt zaten bulunamadı."
+  },
+  "deleteFailed": {
+    "message": "Kayıt silinemedi. Tekrar deneyin."
+  },
+  "sitePanel": {
+    "message": "Siteye göre grupla"
+  },
+  "siteNote": {
+    "message": "Aynı penceredeki, henüz grupta olmayan ve sabitlenmemiş sekmeleri site adına göre gruplar."
+  },
+  "bookmarkToggle": {
+    "message": "Grupları Yer İşaretleri çubuğuna da kopyala"
+  },
+  "bookmarkOff": {
+    "message": "Kapalı. Yer işaretleriniz değiştirilmeyecek."
+  },
+  "bookmarkOffKept": {
+    "message": "Kapalı. Daha önce kopyalanan yer işaretleri korunur."
+  },
+  "bookmarkOn": {
+    "message": "Açık. Gruplar, siz kopyalayınca ayrı bir klasöre yazılır."
+  },
+  "bookmarkOnScanFirst": {
+    "message": "Açık. Önce site gruplarını tarayın."
+  },
+  "bookmarkOnReady": {
+    "message": "Açık. Taranan grupları Yer İşaretleri çubuğuna kopyalayabilirsiniz."
+  },
+  "bookmarkWaiting": {
+    "message": "Yer işareti izni bekleniyor…"
+  },
+  "bookmarkDenied": {
+    "message": "İzin verilmedi; yer işaretlerine yazılmayacak."
+  },
+  "bookmarkPermissionError": {
+    "message": "Yer işareti izni denetlenemedi; seçenek kapalı kalıyor."
+  },
+  "bookmarkCopyButton": {
+    "message": "Grupları Yer İşaretlerine kopyala"
+  },
+  "bookmarkSyncing": {
+    "message": "Yer işaretleri kopyalanıyor…"
+  },
+  "bookmarksCreated_one": {
+    "message": "$arg1$ yer işareti eklendi",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksCreated_other": {
+    "message": "$arg1$ yer işareti eklendi",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksUpdated_one": {
+    "message": "$arg1$ yer işareti başlığı güncellendi",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksUpdated_other": {
+    "message": "$arg1$ yer işareti başlığı güncellendi",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksSkipped_one": {
+    "message": "$arg1$ desteklenmeyen adres atlandı",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksSkipped_other": {
+    "message": "$arg1$ desteklenmeyen adres atlandı",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksDoneIn": {
+    "message": "$arg1$. Kayıtlar “$arg2$” klasöründe.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarksUpToDate": {
+    "message": "Yer işaretleri güncel; mevcut kayıtlar korunuyor."
+  },
+  "bookmarksFailed": {
+    "message": "Yer işaretleri kopyalanamadı. İzni ve Yer İşaretleri çubuğunu kontrol edin."
+  },
+  "bookmarkFolderTitle": {
+    "message": "Sekme Yöneticisi (Uzantı)"
+  },
+  "siteScan": {
+    "message": "Gruplanmamış sekmeleri tara"
+  },
+  "siteScanning": {
+    "message": "Siteler taranıyor…"
+  },
+  "siteCandidates_one": {
+    "message": "$arg1$ site gruplanabilir.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCandidates_other": {
+    "message": "$arg1$ site gruplanabilir.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNone": {
+    "message": "Gruplanacak uygun sekme yok."
+  },
+  "siteCreateButton_one": {
+    "message": "$arg1$ site grubunu oluştur",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreateButton_other": {
+    "message": "$arg1$ site grubunu oluştur",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreating": {
+    "message": "Gruplar oluşturuluyor…"
+  },
+  "siteCreated_one": {
+    "message": "$arg1$ grup oluşturuldu.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreated_other": {
+    "message": "$arg1$ grup oluşturuldu.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreateFailed_one": {
+    "message": "$arg1$ grup oluşturulamadı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreateFailed_other": {
+    "message": "$arg1$ grup oluşturulamadı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRenameFailed_one": {
+    "message": "$arg1$ grubun adı verilemedi.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRenameFailed_other": {
+    "message": "$arg1$ grubun adı verilemedi.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRemaining_one": {
+    "message": "$arg1$ aday kaldı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRemaining_other": {
+    "message": "$arg1$ aday kaldı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRetryButton_one": {
+    "message": "Kalan $arg1$ grubu oluştur",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRetryButton_other": {
+    "message": "Kalan $arg1$ grubu oluştur",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteGroupsUnsupported": {
+    "message": "Bu tarayıcı sekme gruplarını desteklemiyor."
+  },
+  "siteGroupError": {
+    "message": "Gruplar oluşturulamadı. Uzantı izinlerini kontrol edin."
+  },
+  "windowLabel": {
+    "message": "Pencere $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteListLabel": {
+    "message": "Site grupları"
+  },
+  "existingGroupsLabel": {
+    "message": "Mevcut sekme grupları"
+  },
+  "unnamedGroup": {
+    "message": "Adsız grup"
+  },
+  "ungroupButton": {
+    "message": "Grubu ayır"
+  },
+  "ungrouping": {
+    "message": "Grup ayrılıyor…"
+  },
+  "ungroupUnsupported": {
+    "message": "Bu tarayıcı sekme gruplarını ayıramıyor."
+  },
+  "ungrouped_one": {
+    "message": "$arg1$ sekme gruptan ayrıldı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ungrouped_other": {
+    "message": "$arg1$ sekme gruptan ayrıldı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ungroupRemaining_one": {
+    "message": "$arg1$ sekme grupta kaldı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ungroupRemaining_other": {
+    "message": "$arg1$ sekme grupta kaldı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ungroupError": {
+    "message": "Grup ayrılamadı. Uzantı izinlerini kontrol edin."
+  },
+  "dupPanel": {
+    "message": "Yinelenen sekmeler"
+  },
+  "dupNote": {
+    "message": "Aynı adresin kopyalarını bulur; etkin ve sabitlenmiş sekmeleri korur."
+  },
+  "dupScan": {
+    "message": "Kopyaları tara"
+  },
+  "dupScanning": {
+    "message": "Kopyalar taranıyor…"
+  },
+  "dupFound_one": {
+    "message": "$arg1$ kopya kapatılabilir.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupFound_other": {
+    "message": "$arg1$ kopya kapatılabilir.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupProtectedOnly": {
+    "message": "Kopyalar bulundu ancak etkin veya sabitlenmiş oldukları için korunuyor."
+  },
+  "dupNone": {
+    "message": "Yinelenen sekme yok."
+  },
+  "dupCloseButton_one": {
+    "message": "$arg1$ kopyayı kapat",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupCloseButton_other": {
+    "message": "$arg1$ kopyayı kapat",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupRetryButton_one": {
+    "message": "Kalan $arg1$ kopyayı tekrar dene",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupRetryButton_other": {
+    "message": "Kalan $arg1$ kopyayı tekrar dene",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupClosing": {
+    "message": "Kopyalar kapatılıyor ve doğrulanıyor…"
+  },
+  "dupGroupTitle_one": {
+    "message": "$arg1$ kapatılabilir kopya",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupGroupTitle_other": {
+    "message": "$arg1$ kapatılabilir kopya",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupKeep": {
+    "message": "Kalacak"
+  },
+  "dupClosable": {
+    "message": "Kapatılabilir"
+  },
+  "dupProtected": {
+    "message": "Etkin veya sabitlenmiş, korunuyor"
+  },
+  "closed_one": {
+    "message": "$arg1$ sekme kapatıldı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_other": {
+    "message": "$arg1$ sekme kapatıldı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedVerified_one": {
+    "message": "$arg1$ sekme kapatıldı ve doğrulandı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedVerified_other": {
+    "message": "$arg1$ sekme kapatıldı ve doğrulandı.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "stillOpen_one": {
+    "message": "$arg1$ hedef sekme hâlâ açık.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "stillOpen_other": {
+    "message": "$arg1$ hedef sekme hâlâ açık.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nothingLeftToClose": {
+    "message": "Kapatılacak sekme kalmadı."
+  },
+  "closeVerifyError": {
+    "message": "Kapanma durumu doğrulanamadı. Tekrar tarayın."
+  },
+  "stalePanel": {
+    "message": "Etkin olmayan sekmeler"
+  },
+  "staleNote": {
+    "message": "Son kullanılma zamanına göre tarar. Etkin, sabitlenmiş ve ses çalan sekmeler kapanmaz."
+  },
+  "daysLabel": {
+    "message": "En az kaç gündür kullanılmıyor?"
+  },
+  "staleScan": {
+    "message": "Tara"
+  },
+  "daysInvalid": {
+    "message": "1 ile $arg1$ arasında tam gün sayısı girin.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleScanning": {
+    "message": "Sekmeler taranıyor…"
+  },
+  "staleFound_one": {
+    "message": "$arg1$ sekme bulundu.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleFound_other": {
+    "message": "$arg1$ sekme bulundu.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleUnknownKept_one": {
+    "message": "Zamanı bilinmeyen $arg1$ sekme korundu.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleUnknownKept_other": {
+    "message": "Zamanı bilinmeyen $arg1$ sekme korundu.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleNone_one": {
+    "message": "$arg1$ günden eski etkin olmayan sekme yok.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleNone_other": {
+    "message": "$arg1$ günden eski etkin olmayan sekme yok.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleCloseButton_one": {
+    "message": "$arg1$ eski sekmeyi kapat",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleCloseButton_other": {
+    "message": "$arg1$ eski sekmeyi kapat",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleRetryButton_one": {
+    "message": "Kalan $arg1$ sekmeyi tekrar dene",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleRetryButton_other": {
+    "message": "Kalan $arg1$ sekmeyi tekrar dene",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleClosing": {
+    "message": "Sekmeler kapatılıyor ve doğrulanıyor…"
+  },
+  "staleThresholdChanged": {
+    "message": "Gün sayısı değişti; yeniden tarayın."
+  },
+  "lastUsed": {
+    "message": "Son kullanım: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  }
+}

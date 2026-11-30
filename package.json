@@ -1,0 +1,36 @@
+{
+  "name": "tab-manager",
+  "version": "2.6.0",
+  "private": true,
+  "description": "Browser extension to search, save, group and clean up open tabs. Local only, no tracking.",
+  "license": "MIT",
+  "author": "Soft AI Solutions",
+  "homepage": "https://github.com/soft-ai-solutions/tab-manager#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soft-ai-solutions/tab-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/soft-ai-solutions/tab-manager/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "eslint . && npm run lint:firefox",
+    "lint:firefox": "node scripts/build.mjs && web-ext lint --source-dir dist/firefox",
+    "test": "node --test --test-reporter=spec \"tests/unit/**/*.test.mjs\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=90 --test-coverage-functions=90 --test-coverage-branches=80 \"tests/unit/**/*.test.mjs\"",
+    "test:e2e": "node scripts/build.mjs --e2e && playwright test",
+    "check": "npm run lint && npm run test:coverage && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "web-ext": "^10.8.0"
+  }
+}

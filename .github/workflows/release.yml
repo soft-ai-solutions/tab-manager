@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tag must match the manifest version
+        run: |
+          version=$(node -p "require('./src/manifest.json').version")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match manifest $version"; exit 1; }
+      - run: npm run lint
+      - run: npm run test:coverage
+      - run: npx playwright install --with-deps --no-shell chromium
+      - run: npm run test:e2e
+      - run: npm run build
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          awk -v v="$version" 'index($0, "## [" v "]") == 1 {p=1; next} /^## \[/ {p=0} p' CHANGELOG.md > release-notes.md
+          gh release create "$GITHUB_REF_NAME" \
+            --title "Tab Manager $version" \
+            --notes-file release-notes.md \
+            "dist/tab-manager-chromium-$version.zip" \
+            "dist/tab-manager-chrome-web-store-$version.zip" \
+            "dist/tab-manager-firefox-$version.zip"

@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="tr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light" />
+        <title>Sekme Yöneticisi | Ekip Kurulum Rehberi</title>
+        <style>
+            :root {
+                font-family:
+                    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                color: #202a26;
+                background: #edf2ef;
+                font-synthesis: none;
+                line-height: 1.55;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+            }
+
+            header {
+                padding: 34px 22px 26px;
+                color: #fff;
+                background: #174f3e;
+            }
+
+            header > div,
+            main {
+                width: min(100%, 900px);
+                margin: 0 auto;
+            }
+
+            .eyebrow {
+                margin: 0 0 8px;
+                color: #cce4d8;
+                font-size: 12px;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+
+            h1 {
+                margin: 0;
+                font-size: 30px;
+                line-height: 1.2;
+            }
+
+            header p:last-child {
+                max-width: 650px;
+                margin: 10px 0 0;
+                color: #e0eee7;
+            }
+
+            main {
+                padding: 22px;
+            }
+
+            section {
+                padding: 20px 0;
+                border-bottom: 1px solid #cdd8d2;
+            }
+
+            h2 {
+                margin: 0 0 12px;
+                font-size: 20px;
+                line-height: 1.3;
+            }
+
+            h3 {
+                margin: 18px 0 6px;
+                font-size: 15px;
+            }
+
+            p {
+                margin: 8px 0;
+            }
+
+            ul,
+            ol {
+                margin: 8px 0;
+                padding-left: 22px;
+            }
+
+            li + li {
+                margin-top: 5px;
+            }
+
+            code {
+                padding: 2px 5px;
+                border-radius: 3px;
+                background: #e2ebe5;
+                overflow-wrap: anywhere;
+            }
+
+            .note {
+                margin-top: 12px;
+                padding: 10px 12px;
+                border-left: 3px solid #b64b36;
+                background: #fff;
+            }
+
+            .steps {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+
+            .steps section {
+                padding-top: 12px;
+                border: 0;
+            }
+
+            footer {
+                padding: 18px 22px 30px;
+                color: #596860;
+                font-size: 12px;
+            }
+
+            footer > div {
+                width: min(100%, 900px);
+                margin: 0 auto;
+            }
+
+            @media (max-width: 620px) {
+                header {
+                    padding: 26px 18px 22px;
+                }
+
+                h1 {
+                    font-size: 25px;
+                }
+
+                main {
+                    padding: 12px 18px;
+                }
+
+                .steps {
+                    grid-template-columns: minmax(0, 1fr);
+                    gap: 0;
+                }
+            }
+
+            @media print {
+                :root {
+                    background: #fff;
+                }
+
+                header {
+                    padding: 16px 0;
+                    color: #202a26;
+                    background: #fff;
+                    border-bottom: 2px solid #174f3e;
+                }
+
+                header p:last-child,
+                .eyebrow {
+                    color: #46564d;
+                }
+
+                main {
+                    padding: 0;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div>
+                <p class="eyebrow">Ekip Kurulum Rehberi · Sürüm 2.6.0</p>
+                <h1>Sekme Yöneticisi</h1>
+                <p>
+                    Chrome, Edge, Brave ve Firefox için yerel sekme arama,
+                    kaydetme, gruplama ve temizleme uzantısı.
+                </p>
+            </div>
+        </header>
+
+        <main>
+            <section>
+                <h2>Başlamadan önce</h2>
+                <ul>
+                    <li>Chrome, Edge veya Brave: 121 ve üzeri.</li>
+                    <li>
+                        Firefox: 140 ve üzeri. Yerel sekme grupları bu sürümden
+                        itibaren desteklenir.
+                    </li>
+                    <li>
+                        macOS, Windows ve Linux desteklenir; kurulum adımları
+                        tarayıcıya göre değişir.
+                    </li>
+                    <li>
+                        Arayüz tarayıcının diline göre Türkçe, İngilizce,
+                        Almanca, İspanyolca veya Fransızca açılır. Açık ve koyu
+                        tema sistem ayarını izler.
+                    </li>
+                    <li>
+                        Uzantı verileri cihazda kalır. Sunucuya veya hesaba
+                        bağlanmaz.
+                    </li>
+                    <li>
+                        Kaydedilen sekme ve gruplar uzantının yerel
+                        depolamasında tutulur; tarayıcı profili dışına
+                        gönderilmez.
+                    </li>
+                </ul>
+                <p class="note">
+                    <strong>Paket imzası:</strong> Bu ekip ZIP’leri yerel
+                    geliştirme paketidir. Chrome/Edge/Brave için unpacked
+                    kurulum, Firefox için geçici kurulum anlatılır. Kalıcı
+                    Firefox dağıtımı Mozilla imzası; kuruluş yönetiminde kurulum
+                    ise IT yöneticisinin onaylı politikası gerektirir.
+                </p>
+            </section>
+
+            <section>
+                <h2>Paketi açma</h2>
+                <ol>
+                    <li>
+                        Kullandığınız tarayıcıya uygun ZIP’i alın: Chromium
+                        tabanlı tarayıcılar için
+                        <code>tab-manager-chromium-2.6.0.zip</code>, Firefox
+                        için <code>tab-manager-firefox-2.6.0.zip</code>.
+                    </li>
+                    <li>
+                        ZIP’i normal bir klasöre tamamen çıkarın. Kurulumda,
+                        içinde <code>manifest.json</code> bulunan klasör
+                        seçilecek.
+                    </li>
+                    <li>
+                        <code>TEAM-INSTALL.html</code> dosyasını açarak bu
+                        yönergeyi çevrimdışı görüntüleyebilirsiniz.
+                    </li>
+                </ol>
+            </section>
+
+            <div class="steps">
+                <section>
+                    <h2>Chrome</h2>
+                    <ol>
+                        <li><code>chrome://extensions</code> adresini açın.</li>
+                        <li><strong>Developer mode</strong>’u açın.</li>
+                        <li><strong>Load unpacked</strong>’e tıklayın.</li>
+                        <li>
+                            Çıkardığınız klasördeki
+                            <code>manifest.json</code> dosyasının bulunduğu
+                            klasörü seçin.
+                        </li>
+                        <li>
+                            Uzantıyı araç çubuğuna sabitlemek için yapboz
+                            menüsünü açıp Sekme Yöneticisi yanındaki sabitleme
+                            simgesine tıklayın.
+                        </li>
+                    </ol>
+                </section>
+
+                <section>
+                    <h2>Microsoft Edge</h2>
+                    <ol>
+                        <li><code>edge://extensions</code> adresini açın.</li>
+                        <li><strong>Developer mode</strong>’u açın.</li>
+                        <li>
+                            <strong>Load unpacked</strong>’e tıklayıp çıkarılmış
+                            klasörü seçin.
+                        </li>
+                        <li>
+                            İsterseniz yapboz menüsünden uzantıyı araç çubuğuna
+                            sabitleyin.
+                        </li>
+                    </ol>
+                </section>
+
+                <section>
+                    <h2>Brave</h2>
+                    <ol>
+                        <li><code>brave://extensions</code> adresini açın.</li>
+                        <li><strong>Developer mode</strong>’u açın.</li>
+                        <li>
+                            <strong>Load unpacked</strong>’e tıklayıp çıkarılmış
+                            klasörü seçin.
+                        </li>
+                        <li>
+                            Yapboz menüsünden uzantıyı araç çubuğuna sabitleyin.
+                        </li>
+                    </ol>
+                </section>
+
+                <section>
+                    <h2>Firefox</h2>
+                    <ol>
+                        <li><code>about:debugging</code> adresini açın.</li>
+                        <li><strong>This Firefox</strong> bölümüne gidin.</li>
+                        <li>
+                            <strong>Load Temporary Add-on</strong>’a tıklayın.
+                        </li>
+                        <li>
+                            Çıkardığınız klasördeki
+                            <code>manifest.json</code> dosyasını seçin.
+                        </li>
+                    </ol>
+                    <p class="note">
+                        Geçici Firefox uzantısı Firefox yeniden başlatılana
+                        kadar kalır. Kalıcı kurulum için imzalı Mozilla
+                        eklentisi gerekir.
+                    </p>
+                </section>
+            </div>
+
+            <section>
+                <h2>Kullanım</h2>
+                <h3>Sekme arama</h3>
+                <p>
+                    Araç çubuğundaki uzantı simgesine tıklayın. Üstteki arama
+                    alanına başlık veya adres yazın, sonucu seçin.
+                    <code>Enter</code> ilk sonucu açar, aşağı ok tuşu
+                    sonuçlar arasında gezer. Uzantıyı klavyeden açmak için
+                    varsayılan kısayol <code>Alt+Shift+K</code>’dır (macOS’ta
+                    <code>Option+Shift+K</code>); başka bir uzantı kullanıyorsa
+                    <code>chrome://extensions/shortcuts</code> veya Firefox’ta
+                    <code>about:addons</code> → dişli → <em>Manage Extension
+                    Shortcuts</em> sayfasından değiştirebilirsiniz. Açık
+                    pencerede macOS’ta <code>⌘K</code>, Windows ve Linux’ta
+                    <code>Ctrl+K</code> aramayı odaklar.
+                </p>
+
+                <h3>Sekme ve grup kaydı</h3>
+                <p>
+                    Arama, etkin olmayan sekme ve yinelenen sekme sonuçlarında
+                    <strong>Sekmeyi kaydet</strong>; site grubu adayları ve
+                    mevcut sekme gruplarında
+                    <strong>Grubu kaydet</strong> düğmesini kullanın. Kayıtlar
+                    <strong>Kaydedilenler</strong> bölümünden geri açılır ve
+                    tarayıcı yeniden başlatıldığında da aynı profil içinde
+                    kalır. Kimlik bilgisi gömülü ve HTTP/HTTPS dışı adresler
+                    kaydedilmez; sorgu ve parça parametreleri korunur ve hassas
+                    belirteç içerebilir. Yalnızca saklanmasını istediğiniz
+                    adresleri kaydedin. Başarılı açılan sekmeler, grup geri
+                    yüklenemezse de açık bırakılır. <strong>Kaydı sil</strong>
+                    önce <strong>Silmeyi onayla</strong>’ya döner; 4 saniye
+                    içinde ikinci kez basınca yalnızca yerel kayıt bilgisini
+                    siler, açık sekmeleri kapatmaz. Bozulmuş bir kayıt diğer
+                    kayıtları gizlemez; atlanır ve sayısı gösterilir.
+                </p>
+                <p>
+                    <strong>Kaydedilenlerde ara</strong> alanı kayıt adında,
+                    kayıtlı sekme başlıklarında ve URL’lerde arar. Büyük/küçük
+                    harf ve aksan farkı yok sayılır; tüm arama terimleri
+                    eşleşmelidir. Grup kayıtları, içindeki sekmelerden en az
+                    biri eşleşirse gösterilir.
+                </p>
+                <p class="note">
+                    Firefox geçici uzantısı tarayıcı yeniden başlatıldığında
+                    kaldırılır. Kaydedilenlere yeniden erişmek için Firefox’ta
+                    imzalı kalıcı kurulum gerekir.
+                </p>
+
+                <h3>Gruplama ve grubu ayırma</h3>
+                <p>
+                    <strong>Siteye göre grupla</strong> bölümünde
+                    <strong>Gruplanmamış sekmeleri tara</strong> düğmesine
+                    basın. Yalnızca aynı penceredeki, sabitlenmemiş ve henüz
+                    grupta olmayan uygun sekmeler aday listesine gelir. Aday
+                    yoksa boş liste gösterilmez. Yeni grupları oluşturun; mevcut
+                    gruplar kendi adı ve rengiyle ayrı listede görünür ve
+                    <strong>Grubu ayır</strong> ile tek tek çözülebilir.
+                </p>
+
+                <h3>Bookmark kopyalama (isteğe bağlı)</h3>
+                <p>
+                    <strong>Grupları Yer İşaretleri çubuğuna da kopyala</strong>
+                    seçeneği başlangıçta kapalıdır. Açarsanız tarayıcı bookmark
+                    iznini sorar. İzin verilince grupları oluşturduktan sonra
+                    kopyalayabilir veya mevcut grupları tarayıp
+                    kopyalayabilirsiniz. Kayıtlar
+                    <strong>Sekme Yöneticisi (Uzantı)</strong> klasörüne
+                    eklenir (İngilizce arayüzde
+                    <strong>Tab Manager (Extension)</strong>; daha önce
+                    oluşturulmuş klasör dil değişse de yeniden kullanılır). Var olan bookmark’lar silinmez; seçeneği kapatmak
+                    yalnızca sonraki kopyalamaları durdurur.
+                </p>
+
+                <h3>Yinelenen ve eski sekmeler</h3>
+                <p>
+                    Yinelenen sekmeler bölümünde kopyaları tarayıp etkin ve
+                    sabitlenmiş olanları koruyarak temizleyin. Etkin olmayan
+                    sekmeler bölümünde 1 ile 3650 arasında gün eşiğini girin,
+                    adayları inceleyin ve kapatmayı ayrıca onaylayın. Etkin,
+                    sabitlenmiş ve ses çalan sekmeler hiçbir zaman kapatılmaz. Tarayıcı kapanmayı doğrulamadan
+                    başarı bildirmez.
+                </p>
+            </section>
+
+            <section>
+                <h2>Sorun giderme</h2>
+                <ul>
+                    <li>
+                        <strong>Uzantı görünmüyor:</strong> Yapboz menüsünden
+                        araç çubuğuna sabitleyin.
+                    </li>
+                    <li>
+                        <strong>Dosya değişti ama eski görünüm duruyor:</strong>
+                        <code>chrome://extensions</code>,
+                        <code>edge://extensions</code>,
+                        <code>brave://extensions</code> veya Firefox
+                        <code>about:debugging</code> sayfasında uzantıyı yeniden
+                        yükleyin.
+                    </li>
+                    <li>
+                        <strong>Load unpacked kapalı veya engelli:</strong>
+                        Tarayıcı kuruluş tarafından yönetiliyor olabilir.
+                        Yönetici politikasını IT ekibi değiştirmelidir; yönetici
+                        yetkisiyle aşmaya çalışmayın.
+                    </li>
+                    <li>
+                        <strong
+                            >Gizli/özel pencere sekmeleri görünmüyor:</strong
+                        >
+                        Bu sekmeler varsayılan olarak kapsama dahil değildir;
+                        tarayıcı uzantı ayarlarından ayrıca izin verilmesi
+                        gerekir.
+                    </li>
+                    <li>
+                        <strong>Firefox Android:</strong> Bu paket masaüstü
+                        Firefox için hazırlanmıştır.
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <div>
+                Sekme Yöneticisi 2.6.0 · Yerel paket · Çevrimdışı açılabilir
+                kurulum kılavuzu
+            </div>
+        </footer>
+    </body>
+</html>

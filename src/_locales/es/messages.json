@@ -1,0 +1,713 @@
+{
+  "extName": {
+    "message": "Gestor de pestañas"
+  },
+  "extDescription": {
+    "message": "Busca, guarda, agrupa y limpia tus pestañas abiertas. Todo se queda en tu dispositivo."
+  },
+  "tagline": {
+    "message": "Busca, organiza, guarda"
+  },
+  "shortcutHint": {
+    "message": "Atajo: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchLabel": {
+    "message": "Buscar en pestañas abiertas"
+  },
+  "searchPlaceholder": {
+    "message": "Escribe un título o una dirección"
+  },
+  "searchHint": {
+    "message": "Pulsa Intro para abrir el primer resultado."
+  },
+  "searchBusy": {
+    "message": "Buscando pestañas…"
+  },
+  "searchMatches_one": {
+    "message": "1 resultado."
+  },
+  "searchMatches_other": {
+    "message": "$arg1$ resultados.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchNoMatches": {
+    "message": "Ninguna pestaña abierta coincide."
+  },
+  "searchTruncated": {
+    "message": "$arg1$ resultados; se muestran los primeros $arg2$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "searchResultsLabel": {
+    "message": "Resultados de búsqueda"
+  },
+  "tabsReadError": {
+    "message": "No se pudieron leer las pestañas. Revisa los permisos de la extensión."
+  },
+  "untitledTab": {
+    "message": "Pestaña sin título"
+  },
+  "noAddress": {
+    "message": "Sin dirección"
+  },
+  "activateFocusFailed": {
+    "message": "Pestaña activada, pero su ventana no se pudo traer al frente."
+  },
+  "activateFailed": {
+    "message": "No se pudo abrir la pestaña; puede que se haya cerrado."
+  },
+  "saveTab": {
+    "message": "Guardar pestaña"
+  },
+  "saveGroup": {
+    "message": "Guardar grupo"
+  },
+  "saveTabLabel": {
+    "message": "Guardar pestaña: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveGroupLabel": {
+    "message": "Guardar grupo: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedPanel": {
+    "message": "Guardados"
+  },
+  "savedSearchLabel": {
+    "message": "Buscar en guardados"
+  },
+  "savedSearchPlaceholder": {
+    "message": "Nombre, pestaña o dirección"
+  },
+  "savedNote": {
+    "message": "Los elementos guardados se quedan en este perfil del navegador. Las direcciones se guardan completas, con sus parámetros."
+  },
+  "savedLoading": {
+    "message": "Leyendo elementos guardados…"
+  },
+  "savedListLabel": {
+    "message": "Pestañas y grupos guardados"
+  },
+  "savedEmpty": {
+    "message": "Aún no hay nada guardado. Usa «Guardar pestaña» o «Guardar grupo» en las listas de abajo."
+  },
+  "savedCount_one": {
+    "message": "1 elemento guardado en este perfil."
+  },
+  "savedCount_other": {
+    "message": "$arg1$ elementos guardados en este perfil.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedMatches_one": {
+    "message": "1 elemento coincide."
+  },
+  "savedMatches_other": {
+    "message": "$arg1$ elementos coinciden.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedNoMatches": {
+    "message": "Ningún elemento guardado coincide."
+  },
+  "savedInvalid_one": {
+    "message": "Se omitió 1 registro dañado."
+  },
+  "savedInvalid_other": {
+    "message": "Se omitieron $arg1$ registros dañados.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "savedReadError": {
+    "message": "No se pudieron leer los elementos guardados. Recarga la extensión e inténtalo de nuevo."
+  },
+  "kindGroup": {
+    "message": "Grupo"
+  },
+  "kindTab": {
+    "message": "Pestaña"
+  },
+  "tabCount_one": {
+    "message": "1 pestaña"
+  },
+  "tabCount_other": {
+    "message": "$arg1$ pestañas",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTabs_one": {
+    "message": "Abrir pestaña"
+  },
+  "openTabs_other": {
+    "message": "Abrir $arg1$ pestañas",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSaved": {
+    "message": "Eliminar"
+  },
+  "deleteConfirm": {
+    "message": "Confirmar eliminación"
+  },
+  "saving": {
+    "message": "Guardando…"
+  },
+  "savedTabDone": {
+    "message": "Pestaña guardada."
+  },
+  "savedGroupDone_one": {
+    "message": "Grupo guardado con 1 pestaña."
+  },
+  "savedGroupDone_other": {
+    "message": "Grupo guardado con $arg1$ pestañas.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedUnsafe_one": {
+    "message": "Se omitió 1 dirección no compatible."
+  },
+  "skippedUnsafe_other": {
+    "message": "Se omitieron $arg1$ direcciones no compatibles.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveListStale": {
+    "message": "Guardado, pero no se pudo actualizar la lista."
+  },
+  "saveFailed": {
+    "message": "No se pudo guardar. Solo se pueden guardar direcciones web (http o https) sin contraseña."
+  },
+  "restoring": {
+    "message": "Abriendo pestañas guardadas…"
+  },
+  "restoredOpened_one": {
+    "message": "Se abrió 1 pestaña."
+  },
+  "restoredOpened_other": {
+    "message": "Se abrieron $arg1$ pestañas.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredFailed_one": {
+    "message": "No se pudo abrir 1 pestaña."
+  },
+  "restoredFailed_other": {
+    "message": "No se pudieron abrir $arg1$ pestañas.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredGroupFailed": {
+    "message": "Las pestañas están abiertas, pero no se pudo crear el grupo."
+  },
+  "restoredRenameFailed": {
+    "message": "Se creó el grupo, pero no se pudo restaurar su nombre o color."
+  },
+  "restoredGrouped": {
+    "message": "Grupo de pestañas creado."
+  },
+  "restoreError": {
+    "message": "No se pudo volver a abrir el elemento. Revisa los permisos de la extensión."
+  },
+  "deleted": {
+    "message": "Eliminado. Tus pestañas abiertas no cambiaron."
+  },
+  "deleteMissing": {
+    "message": "Ese elemento ya no existía."
+  },
+  "deleteFailed": {
+    "message": "No se pudo eliminar. Inténtalo de nuevo."
+  },
+  "sitePanel": {
+    "message": "Agrupar por sitio"
+  },
+  "siteNote": {
+    "message": "Agrupa las pestañas sin grupo y sin fijar del mismo sitio en la misma ventana."
+  },
+  "bookmarkToggle": {
+    "message": "Copiar también los grupos a la barra de marcadores"
+  },
+  "bookmarkOff": {
+    "message": "Desactivado. Tus marcadores no se modificarán."
+  },
+  "bookmarkOffKept": {
+    "message": "Desactivado. Los marcadores copiados antes se conservan."
+  },
+  "bookmarkOn": {
+    "message": "Activado. Los grupos se copian a una carpeta aparte cuando lo elijas."
+  },
+  "bookmarkOnScanFirst": {
+    "message": "Activado. Primero busca grupos por sitio."
+  },
+  "bookmarkOnReady": {
+    "message": "Activado. Puedes copiar los grupos encontrados a la barra de marcadores."
+  },
+  "bookmarkWaiting": {
+    "message": "Esperando el permiso de marcadores…"
+  },
+  "bookmarkDenied": {
+    "message": "Permiso denegado; los marcadores no se modificarán."
+  },
+  "bookmarkPermissionError": {
+    "message": "No se pudo comprobar el permiso de marcadores; la opción sigue desactivada."
+  },
+  "bookmarkCopyButton": {
+    "message": "Copiar grupos a marcadores"
+  },
+  "bookmarkSyncing": {
+    "message": "Copiando marcadores…"
+  },
+  "bookmarksCreated_one": {
+    "message": "1 marcador añadido"
+  },
+  "bookmarksCreated_other": {
+    "message": "$arg1$ marcadores añadidos",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksUpdated_one": {
+    "message": "1 título de marcador actualizado"
+  },
+  "bookmarksUpdated_other": {
+    "message": "$arg1$ títulos de marcador actualizados",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksSkipped_one": {
+    "message": "1 dirección no compatible omitida"
+  },
+  "bookmarksSkipped_other": {
+    "message": "$arg1$ direcciones no compatibles omitidas",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarksDoneIn": {
+    "message": "$arg1$. Guardado en la carpeta «$arg2$».",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarksUpToDate": {
+    "message": "Los marcadores están al día; se conservaron los existentes."
+  },
+  "bookmarksFailed": {
+    "message": "No se pudieron copiar los marcadores. Revisa el permiso y la barra de marcadores."
+  },
+  "bookmarkFolderTitle": {
+    "message": "Gestor de pestañas (extensión)"
+  },
+  "siteScan": {
+    "message": "Buscar pestañas sin grupo"
+  },
+  "siteScanning": {
+    "message": "Analizando sitios…"
+  },
+  "siteCandidates_one": {
+    "message": "Se puede agrupar 1 sitio."
+  },
+  "siteCandidates_other": {
+    "message": "Se pueden agrupar $arg1$ sitios.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteNone": {
+    "message": "No hay pestañas sin grupo para agrupar."
+  },
+  "siteCreateButton_one": {
+    "message": "Crear 1 grupo por sitio"
+  },
+  "siteCreateButton_other": {
+    "message": "Crear $arg1$ grupos por sitio",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreating": {
+    "message": "Creando grupos…"
+  },
+  "siteCreated_one": {
+    "message": "Se creó 1 grupo."
+  },
+  "siteCreated_other": {
+    "message": "Se crearon $arg1$ grupos.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteCreateFailed_one": {
+    "message": "No se pudo crear 1 grupo."
+  },
+  "siteCreateFailed_other": {
+    "message": "No se pudieron crear $arg1$ grupos.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRenameFailed_one": {
+    "message": "No se pudo nombrar 1 grupo."
+  },
+  "siteRenameFailed_other": {
+    "message": "No se pudieron nombrar $arg1$ grupos.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRemaining_one": {
+    "message": "Queda 1 candidato."
+  },
+  "siteRemaining_other": {
+    "message": "Quedan $arg1$ candidatos.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteRetryButton_one": {
+    "message": "Crear el grupo restante"
+  },
+  "siteRetryButton_other": {
+    "message": "Crear los $arg1$ grupos restantes",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteGroupsUnsupported": {
+    "message": "Este navegador no admite grupos de pestañas."
+  },
+  "siteGroupError": {
+    "message": "No se pudieron crear los grupos. Revisa los permisos de la extensión."
+  },
+  "windowLabel": {
+    "message": "Ventana $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteListLabel": {
+    "message": "Grupos por sitio"
+  },
+  "existingGroupsLabel": {
+    "message": "Grupos de pestañas existentes"
+  },
+  "unnamedGroup": {
+    "message": "Grupo sin nombre"
+  },
+  "ungroupButton": {
+    "message": "Desagrupar"
+  },
+  "ungrouping": {
+    "message": "Desagrupando…"
+  },
+  "ungroupUnsupported": {
+    "message": "Este navegador no puede desagrupar pestañas."
+  },
+  "ungrouped_one": {
+    "message": "Se quitó 1 pestaña del grupo."
+  },
+  "ungrouped_other": {
+    "message": "Se quitaron $arg1$ pestañas del grupo.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ungroupRemaining_one": {
+    "message": "1 pestaña sigue en el grupo."
+  },
+  "ungroupRemaining_other": {
+    "message": "$arg1$ pestañas siguen en el grupo.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ungroupError": {
+    "message": "No se pudo desagrupar. Revisa los permisos de la extensión."
+  },
+  "dupPanel": {
+    "message": "Pestañas duplicadas"
+  },
+  "dupNote": {
+    "message": "Encuentra copias de la misma dirección. Se conservan las pestañas activas y fijadas."
+  },
+  "dupScan": {
+    "message": "Buscar duplicados"
+  },
+  "dupScanning": {
+    "message": "Buscando duplicados…"
+  },
+  "dupFound_one": {
+    "message": "Se puede cerrar 1 copia."
+  },
+  "dupFound_other": {
+    "message": "Se pueden cerrar $arg1$ copias.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupProtectedOnly": {
+    "message": "Se encontraron copias, pero están activas o fijadas, así que se conservan."
+  },
+  "dupNone": {
+    "message": "No hay pestañas duplicadas."
+  },
+  "dupCloseButton_one": {
+    "message": "Cerrar 1 copia"
+  },
+  "dupCloseButton_other": {
+    "message": "Cerrar $arg1$ copias",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupRetryButton_one": {
+    "message": "Reintentar la copia restante"
+  },
+  "dupRetryButton_other": {
+    "message": "Reintentar las $arg1$ copias restantes",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupClosing": {
+    "message": "Cerrando copias y comprobando…"
+  },
+  "dupGroupTitle_one": {
+    "message": "1 copia para cerrar"
+  },
+  "dupGroupTitle_other": {
+    "message": "$arg1$ copias para cerrar",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "dupKeep": {
+    "message": "Se conserva"
+  },
+  "dupClosable": {
+    "message": "Se puede cerrar"
+  },
+  "dupProtected": {
+    "message": "Activa o fijada, se conserva"
+  },
+  "closed_one": {
+    "message": "Se cerró 1 pestaña."
+  },
+  "closed_other": {
+    "message": "Se cerraron $arg1$ pestañas.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedVerified_one": {
+    "message": "Se cerró y comprobó 1 pestaña."
+  },
+  "closedVerified_other": {
+    "message": "Se cerraron y comprobaron $arg1$ pestañas.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "stillOpen_one": {
+    "message": "1 pestaña objetivo sigue abierta."
+  },
+  "stillOpen_other": {
+    "message": "$arg1$ pestañas objetivo siguen abiertas.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nothingLeftToClose": {
+    "message": "No queda nada por cerrar."
+  },
+  "closeVerifyError": {
+    "message": "No se pudo comprobar qué pestañas se cerraron. Vuelve a buscar."
+  },
+  "stalePanel": {
+    "message": "Pestañas inactivas"
+  },
+  "staleNote": {
+    "message": "Busca pestañas según su último uso. Las pestañas activas, fijadas o con sonido nunca se cierran."
+  },
+  "daysLabel": {
+    "message": "Sin usar durante al menos (días)"
+  },
+  "staleScan": {
+    "message": "Buscar"
+  },
+  "daysInvalid": {
+    "message": "Introduce un número entero de días entre 1 y $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleScanning": {
+    "message": "Analizando pestañas…"
+  },
+  "staleFound_one": {
+    "message": "Se encontró 1 pestaña."
+  },
+  "staleFound_other": {
+    "message": "Se encontraron $arg1$ pestañas.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleUnknownKept_one": {
+    "message": "Se conservó 1 pestaña sin hora de último uso."
+  },
+  "staleUnknownKept_other": {
+    "message": "Se conservaron $arg1$ pestañas sin hora de último uso.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleNone_one": {
+    "message": "No hay pestañas inactivas de más de 1 día."
+  },
+  "staleNone_other": {
+    "message": "No hay pestañas inactivas de más de $arg1$ días.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleCloseButton_one": {
+    "message": "Cerrar 1 pestaña antigua"
+  },
+  "staleCloseButton_other": {
+    "message": "Cerrar $arg1$ pestañas antiguas",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleRetryButton_one": {
+    "message": "Reintentar la pestaña restante"
+  },
+  "staleRetryButton_other": {
+    "message": "Reintentar las $arg1$ pestañas restantes",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "staleClosing": {
+    "message": "Cerrando pestañas y comprobando…"
+  },
+  "staleThresholdChanged": {
+    "message": "El número de días cambió; vuelve a buscar."
+  },
+  "lastUsed": {
+    "message": "Último uso: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  }
+}

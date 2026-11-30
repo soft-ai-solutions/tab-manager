@@ -1,0 +1,794 @@
+{
+  "extName": {
+    "message": "Tab Manager",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Search, save, group and clean up your open tabs. Everything stays on your device.",
+    "description": "Store/extension description, max 132 chars"
+  },
+  "tagline": {
+    "message": "Search, organise, save",
+    "description": "Popup subtitle"
+  },
+  "shortcutHint": {
+    "message": "Shortcut: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = keyboard shortcut"
+  },
+  "searchLabel": {
+    "message": "Search open tabs"
+  },
+  "searchPlaceholder": {
+    "message": "Type a title or address"
+  },
+  "searchHint": {
+    "message": "Press Enter to open the first match."
+  },
+  "searchBusy": {
+    "message": "Searching tabs…"
+  },
+  "searchMatches_one": {
+    "message": "1 match.",
+    "description": "$1 = count"
+  },
+  "searchMatches_other": {
+    "message": "$arg1$ matches.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "searchNoMatches": {
+    "message": "No open tab matches."
+  },
+  "searchTruncated": {
+    "message": "$arg1$ matches; showing the first $arg2$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    },
+    "description": "$1 = total, $2 = shown"
+  },
+  "searchResultsLabel": {
+    "message": "Search results"
+  },
+  "tabsReadError": {
+    "message": "Could not read tabs. Check the extension’s permissions."
+  },
+  "untitledTab": {
+    "message": "Untitled tab"
+  },
+  "noAddress": {
+    "message": "No address"
+  },
+  "activateFocusFailed": {
+    "message": "Tab opened, but its window could not be brought to the front."
+  },
+  "activateFailed": {
+    "message": "Could not open the tab; it may have been closed."
+  },
+  "saveTab": {
+    "message": "Save tab"
+  },
+  "saveGroup": {
+    "message": "Save group"
+  },
+  "saveTabLabel": {
+    "message": "Save tab: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "Accessible name, $1 = tab title"
+  },
+  "saveGroupLabel": {
+    "message": "Save group: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "Accessible name, $1 = group name"
+  },
+  "savedPanel": {
+    "message": "Saved"
+  },
+  "savedSearchLabel": {
+    "message": "Search saved items"
+  },
+  "savedSearchPlaceholder": {
+    "message": "Name, tab or address"
+  },
+  "savedNote": {
+    "message": "Saved items stay in this browser profile. Addresses are stored in full, including their parameters."
+  },
+  "savedLoading": {
+    "message": "Reading saved items…"
+  },
+  "savedListLabel": {
+    "message": "Saved tabs and groups"
+  },
+  "savedEmpty": {
+    "message": "Nothing saved yet. Use “Save tab” or “Save group” in the lists below."
+  },
+  "savedCount_one": {
+    "message": "1 item saved in this browser profile.",
+    "description": "$1 = count"
+  },
+  "savedCount_other": {
+    "message": "$arg1$ items saved in this browser profile.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "savedMatches_one": {
+    "message": "1 saved item matches.",
+    "description": "$1 = count"
+  },
+  "savedMatches_other": {
+    "message": "$arg1$ saved items match.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "savedNoMatches": {
+    "message": "No saved item matches."
+  },
+  "savedInvalid_one": {
+    "message": "1 damaged record was skipped.",
+    "description": "$1 = count"
+  },
+  "savedInvalid_other": {
+    "message": "$arg1$ damaged records were skipped.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "savedReadError": {
+    "message": "Could not read saved items. Reload the extension and try again."
+  },
+  "kindGroup": {
+    "message": "Group"
+  },
+  "kindTab": {
+    "message": "Tab"
+  },
+  "tabCount_one": {
+    "message": "1 tab",
+    "description": "$1 = count"
+  },
+  "tabCount_other": {
+    "message": "$arg1$ tabs",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "openTabs_one": {
+    "message": "Open tab",
+    "description": "Restore button, $1 = count"
+  },
+  "openTabs_other": {
+    "message": "Open $arg1$ tabs",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "Restore button, $1 = count"
+  },
+  "deleteSaved": {
+    "message": "Delete"
+  },
+  "deleteConfirm": {
+    "message": "Confirm delete",
+    "description": "Second step of delete"
+  },
+  "saving": {
+    "message": "Saving…"
+  },
+  "savedTabDone": {
+    "message": "Tab saved."
+  },
+  "savedGroupDone_one": {
+    "message": "Group saved with 1 tab.",
+    "description": "$1 = count"
+  },
+  "savedGroupDone_other": {
+    "message": "Group saved with $arg1$ tabs.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "skippedUnsafe_one": {
+    "message": "1 unsupported address was skipped.",
+    "description": "$1 = count"
+  },
+  "skippedUnsafe_other": {
+    "message": "$arg1$ unsupported addresses were skipped.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "saveListStale": {
+    "message": "Saved, but the list could not be refreshed."
+  },
+  "saveFailed": {
+    "message": "Could not save. Only web addresses (http or https) without a password can be saved."
+  },
+  "restoring": {
+    "message": "Opening saved tabs…"
+  },
+  "restoredOpened_one": {
+    "message": "1 tab opened.",
+    "description": "$1 = count"
+  },
+  "restoredOpened_other": {
+    "message": "$arg1$ tabs opened.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "restoredFailed_one": {
+    "message": "1 tab could not be opened.",
+    "description": "$1 = count"
+  },
+  "restoredFailed_other": {
+    "message": "$arg1$ tabs could not be opened.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "restoredGroupFailed": {
+    "message": "The tabs are open, but the group could not be created."
+  },
+  "restoredRenameFailed": {
+    "message": "The group was created, but its name or colour could not be restored."
+  },
+  "restoredGrouped": {
+    "message": "Tab group created."
+  },
+  "restoreError": {
+    "message": "Could not reopen the saved item. Check the extension’s permissions."
+  },
+  "deleted": {
+    "message": "Deleted. Your open tabs were not changed."
+  },
+  "deleteMissing": {
+    "message": "That item was already gone."
+  },
+  "deleteFailed": {
+    "message": "Could not delete. Try again."
+  },
+  "sitePanel": {
+    "message": "Group by site"
+  },
+  "siteNote": {
+    "message": "Groups ungrouped, unpinned tabs from the same site in the same window."
+  },
+  "bookmarkToggle": {
+    "message": "Also copy groups to the bookmarks bar"
+  },
+  "bookmarkOff": {
+    "message": "Off. Your bookmarks will not be changed."
+  },
+  "bookmarkOffKept": {
+    "message": "Off. Bookmarks copied earlier are kept."
+  },
+  "bookmarkOn": {
+    "message": "On. Groups are copied to a separate folder when you choose."
+  },
+  "bookmarkOnScanFirst": {
+    "message": "On. Scan for site groups first."
+  },
+  "bookmarkOnReady": {
+    "message": "On. You can copy the scanned groups to the bookmarks bar."
+  },
+  "bookmarkWaiting": {
+    "message": "Waiting for bookmark permission…"
+  },
+  "bookmarkDenied": {
+    "message": "Permission not granted; bookmarks will not be changed."
+  },
+  "bookmarkPermissionError": {
+    "message": "Could not check the bookmark permission; the option stays off."
+  },
+  "bookmarkCopyButton": {
+    "message": "Copy groups to bookmarks"
+  },
+  "bookmarkSyncing": {
+    "message": "Copying bookmarks…"
+  },
+  "bookmarksCreated_one": {
+    "message": "1 bookmark added",
+    "description": "$1 = count"
+  },
+  "bookmarksCreated_other": {
+    "message": "$arg1$ bookmarks added",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "bookmarksUpdated_one": {
+    "message": "1 bookmark title updated",
+    "description": "$1 = count"
+  },
+  "bookmarksUpdated_other": {
+    "message": "$arg1$ bookmark titles updated",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "bookmarksSkipped_one": {
+    "message": "1 unsupported address skipped",
+    "description": "$1 = count"
+  },
+  "bookmarksSkipped_other": {
+    "message": "$arg1$ unsupported addresses skipped",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "bookmarksDoneIn": {
+    "message": "$arg1$. Saved in the “$arg2$” folder.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    },
+    "description": "$1 = list of results, $2 = folder name"
+  },
+  "bookmarksUpToDate": {
+    "message": "Bookmarks are up to date; existing ones were kept."
+  },
+  "bookmarksFailed": {
+    "message": "Could not copy bookmarks. Check the permission and that the bookmarks bar exists."
+  },
+  "bookmarkFolderTitle": {
+    "message": "Tab Manager (Extension)",
+    "description": "Bookmark folder the extension writes to"
+  },
+  "siteScan": {
+    "message": "Scan ungrouped tabs"
+  },
+  "siteScanning": {
+    "message": "Scanning sites…"
+  },
+  "siteCandidates_one": {
+    "message": "1 site can be grouped.",
+    "description": "$1 = count"
+  },
+  "siteCandidates_other": {
+    "message": "$arg1$ sites can be grouped.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "siteNone": {
+    "message": "No ungrouped tabs to group."
+  },
+  "siteCreateButton_one": {
+    "message": "Create 1 site group",
+    "description": "$1 = count"
+  },
+  "siteCreateButton_other": {
+    "message": "Create $arg1$ site groups",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "siteCreating": {
+    "message": "Creating groups…"
+  },
+  "siteCreated_one": {
+    "message": "1 group created.",
+    "description": "$1 = count"
+  },
+  "siteCreated_other": {
+    "message": "$arg1$ groups created.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "siteCreateFailed_one": {
+    "message": "1 group could not be created.",
+    "description": "$1 = count"
+  },
+  "siteCreateFailed_other": {
+    "message": "$arg1$ groups could not be created.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "siteRenameFailed_one": {
+    "message": "1 group could not be named.",
+    "description": "$1 = count"
+  },
+  "siteRenameFailed_other": {
+    "message": "$arg1$ groups could not be named.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "siteRemaining_one": {
+    "message": "1 candidate left.",
+    "description": "$1 = count"
+  },
+  "siteRemaining_other": {
+    "message": "$arg1$ candidates left.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "siteRetryButton_one": {
+    "message": "Create the remaining group",
+    "description": "$1 = count"
+  },
+  "siteRetryButton_other": {
+    "message": "Create the $arg1$ remaining groups",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "siteGroupsUnsupported": {
+    "message": "This browser does not support tab groups."
+  },
+  "siteGroupError": {
+    "message": "Could not create groups. Check the extension’s permissions."
+  },
+  "windowLabel": {
+    "message": "Window $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = window number"
+  },
+  "siteListLabel": {
+    "message": "Site groups"
+  },
+  "existingGroupsLabel": {
+    "message": "Existing tab groups"
+  },
+  "unnamedGroup": {
+    "message": "Unnamed group"
+  },
+  "ungroupButton": {
+    "message": "Ungroup"
+  },
+  "ungrouping": {
+    "message": "Ungrouping…"
+  },
+  "ungroupUnsupported": {
+    "message": "This browser cannot ungroup tabs."
+  },
+  "ungrouped_one": {
+    "message": "1 tab removed from the group.",
+    "description": "$1 = count"
+  },
+  "ungrouped_other": {
+    "message": "$arg1$ tabs removed from the group.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "ungroupRemaining_one": {
+    "message": "1 tab is still in the group.",
+    "description": "$1 = count"
+  },
+  "ungroupRemaining_other": {
+    "message": "$arg1$ tabs are still in the group.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "ungroupError": {
+    "message": "Could not ungroup. Check the extension’s permissions."
+  },
+  "dupPanel": {
+    "message": "Duplicate tabs"
+  },
+  "dupNote": {
+    "message": "Finds copies of the same address. Active and pinned tabs are kept."
+  },
+  "dupScan": {
+    "message": "Scan for duplicates"
+  },
+  "dupScanning": {
+    "message": "Scanning for duplicates…"
+  },
+  "dupFound_one": {
+    "message": "1 copy can be closed.",
+    "description": "$1 = count"
+  },
+  "dupFound_other": {
+    "message": "$arg1$ copies can be closed.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "dupProtectedOnly": {
+    "message": "Copies found, but they are active or pinned, so they are kept."
+  },
+  "dupNone": {
+    "message": "No duplicate tabs."
+  },
+  "dupCloseButton_one": {
+    "message": "Close 1 copy",
+    "description": "$1 = count"
+  },
+  "dupCloseButton_other": {
+    "message": "Close $arg1$ copies",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "dupRetryButton_one": {
+    "message": "Retry the remaining copy",
+    "description": "$1 = count"
+  },
+  "dupRetryButton_other": {
+    "message": "Retry the $arg1$ remaining copies",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "dupClosing": {
+    "message": "Closing copies and checking…"
+  },
+  "dupGroupTitle_one": {
+    "message": "1 copy to close",
+    "description": "$1 = count"
+  },
+  "dupGroupTitle_other": {
+    "message": "$arg1$ copies to close",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "dupKeep": {
+    "message": "Kept"
+  },
+  "dupClosable": {
+    "message": "Can be closed"
+  },
+  "dupProtected": {
+    "message": "Active or pinned, kept"
+  },
+  "closed_one": {
+    "message": "1 tab closed.",
+    "description": "$1 = count"
+  },
+  "closed_other": {
+    "message": "$arg1$ tabs closed.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "closedVerified_one": {
+    "message": "1 tab closed and verified.",
+    "description": "$1 = count"
+  },
+  "closedVerified_other": {
+    "message": "$arg1$ tabs closed and verified.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "stillOpen_one": {
+    "message": "1 target tab is still open.",
+    "description": "$1 = count"
+  },
+  "stillOpen_other": {
+    "message": "$arg1$ target tabs are still open.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "nothingLeftToClose": {
+    "message": "Nothing left to close."
+  },
+  "closeVerifyError": {
+    "message": "Could not verify which tabs closed. Scan again."
+  },
+  "stalePanel": {
+    "message": "Inactive tabs"
+  },
+  "staleNote": {
+    "message": "Finds tabs by when you last used them. Active, pinned and playing tabs are never closed."
+  },
+  "daysLabel": {
+    "message": "Unused for at least (days)"
+  },
+  "staleScan": {
+    "message": "Scan"
+  },
+  "daysInvalid": {
+    "message": "Enter a whole number of days from 1 to $arg1$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = maximum"
+  },
+  "staleScanning": {
+    "message": "Scanning tabs…"
+  },
+  "staleFound_one": {
+    "message": "1 tab found.",
+    "description": "$1 = count"
+  },
+  "staleFound_other": {
+    "message": "$arg1$ tabs found.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "staleUnknownKept_one": {
+    "message": "1 tab without a last-used time was kept.",
+    "description": "$1 = count"
+  },
+  "staleUnknownKept_other": {
+    "message": "$arg1$ tabs without a last-used time were kept.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "staleNone_one": {
+    "message": "No inactive tabs older than 1 day.",
+    "description": "$1 = days"
+  },
+  "staleNone_other": {
+    "message": "No inactive tabs older than $arg1$ days.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = days"
+  },
+  "staleCloseButton_one": {
+    "message": "Close 1 old tab",
+    "description": "$1 = count"
+  },
+  "staleCloseButton_other": {
+    "message": "Close $arg1$ old tabs",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "staleRetryButton_one": {
+    "message": "Retry the remaining tab",
+    "description": "$1 = count"
+  },
+  "staleRetryButton_other": {
+    "message": "Retry the $arg1$ remaining tabs",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "staleClosing": {
+    "message": "Closing tabs and checking…"
+  },
+  "staleThresholdChanged": {
+    "message": "The number of days changed; scan again."
+  },
+  "lastUsed": {
+    "message": "Last used: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = date"
+  }
+}

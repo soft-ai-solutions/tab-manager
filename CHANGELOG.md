@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [2.6.0] - 2026-11-30
+
+### Added
+
+- Interface in English, Turkish, German, Spanish and French, following the browser language, with correct plural forms per language.
+- Dark theme that follows the system setting.
+- Keyboard shortcut `Alt+Shift+K` to open the popup (changeable in the browser's shortcut settings). `Enter` opens the first search match; arrow keys move through results.
+- Existing tab groups are listed with their real name and colour.
+- Two-step delete for saved items.
+- Builds for Chromium, the Chrome Web Store (without `key`) and Firefox (with add-on ID and the "no data collected" declaration) from one source.
+- Unit tests with coverage thresholds, real-Chromium end-to-end tests, Firefox `web-ext lint`, CI and release workflows.
+
+### Fixed
+
+- Copying groups to bookmarks failed in Chrome, Edge and Brave: Chromium bookmark nodes have no `type` field, so the bookmarks bar was never found.
+- Bookmark copying stayed off after granting permission in Firefox, which closes the popup while asking.
+- One damaged saved record made the whole Saved list unreadable; it is now skipped and counted.
+- Window labels showed internal window IDs; they now read "Window 1", "Window 2".
+
+### Changed
+
+- Inactive-tab cleanup never closes pinned or sound-playing tabs.
+- The inactive-days field accepts 1 to 3650 and explains invalid input under the field.
+- The bookmark folder is named in the interface language; folders made by earlier versions are found and reused.
+- Source moved to `src/`. The unused `runner.html` page (which could close tabs on load) was removed.
+
+## [2.5.2]
+
+- Last version before the public repository: Turkish-only interface, search, saved tabs and groups, site grouping, optional bookmark copy, duplicate and inactive tab cleanup.
