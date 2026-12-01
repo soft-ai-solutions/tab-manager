@@ -18,12 +18,13 @@
               <span data-i18n="tagline">Search, organise, save</span>
               <span id="shortcut-hint" hidden></span>
             </p>
+            <p id="tab-summary" class="tab-summary" aria-live="polite"></p>
           </div>
         </div>
       </header>
 
       <section class="search-panel" data-i18n-aria-label="searchLabel">
-        <label for="search-input" data-i18n="searchLabel">Search open tabs</label>
+        <label for="search-input" class="field-label" data-i18n="searchLabel">Search open tabs</label>
         <input
           id="search-input"
           type="search"
@@ -45,7 +46,9 @@
       <details id="saved-sessions-panel">
         <summary data-i18n="savedPanel">Saved</summary>
         <div class="panel-content">
-          <label for="saved-sessions-search" data-i18n="savedSearchLabel">Search saved items</label>
+          <p class="panel-note" data-i18n="savedNote"></p>
+          <button id="save-window-button" class="primary-button" type="button" data-i18n="saveWindow"></button>
+          <label for="saved-sessions-search" class="field-label field-label-spaced" data-i18n="savedSearchLabel">Search saved items</label>
           <input
             id="saved-sessions-search"
             type="search"
@@ -53,7 +56,6 @@
             autocomplete="off"
             spellcheck="false"
           />
-          <p class="panel-note" data-i18n="savedNote"></p>
           <p id="saved-sessions-status" class="status" role="status" aria-live="polite"></p>
           <ul
             id="saved-sessions-results"

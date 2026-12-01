@@ -21,8 +21,8 @@ Ready-to-paste values for the Chrome Web Store, Microsoft Edge Add-ons and addon
 ```
 Tab Manager keeps a busy browser under control, without sending anything anywhere.
 
-• Search every open tab by title or address. Accents and capital letters do not matter. Press Enter to jump to the first match.
-• Save a tab or a whole tab group and reopen it later with the same name and colour.
+• Search every open tab by title or address. Accents and capital letters do not matter. Press Enter to jump to the first match, or close a tab right from the results.
+• Save a tab, a whole tab group or every tab in the window, and reopen it later with the same name and colour.
 • Group tabs by site in one click, see existing groups with their real names and ungroup them.
 • Close duplicate tabs. Active and pinned tabs are always kept.
 • Close tabs you have not used for a number of days. Active, pinned and sound-playing tabs are never closed, and every close is confirmed by the browser before it is reported.
@@ -38,8 +38,8 @@ Available in English, Turkish, German, Spanish and French. Light and dark themes
 ```
 Sekme Yöneticisi kalabalık bir tarayıcıyı hiçbir yere veri göndermeden düzenler.
 
-• Tüm açık sekmeleri başlık veya adrese göre ara. Aksan ve büyük harf fark etmez. Enter ilk sonuca gider.
-• Bir sekmeyi veya bütün sekme grubunu kaydet, sonra aynı ad ve renkle geri aç.
+• Tüm açık sekmeleri başlık veya adrese göre ara. Aksan ve büyük harf fark etmez. Enter ilk sonuca gider; sekmeyi sonuçtan doğrudan kapatabilirsin.
+• Bir sekmeyi, bütün sekme grubunu veya penceredeki tüm sekmeleri kaydet, sonra aynı ad ve renkle geri aç.
 • Sekmeleri tek tıkla siteye göre grupla, var olan grupları gerçek adlarıyla gör ve ayır.
 • Yinelenen sekmeleri kapat. Etkin ve sabitlenmiş sekmeler her zaman korunur.
 • Belirli gündür kullanmadığın sekmeleri kapat. Etkin, sabitlenmiş ve ses çalan sekmeler asla kapatılmaz; her kapanış tarayıcı doğruladıktan sonra bildirilir.

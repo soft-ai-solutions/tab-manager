@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 30 November 2026 · applies to Tab Manager 2.6.0 and later_
+_Last updated: 1 December 2026 · applies to Tab Manager 2.7.0 and later_
 
 Tab Manager does not collect, send, sell or share any data. It has no server, no account, no analytics and makes no network requests.
 
@@ -13,7 +13,7 @@ Tab Manager does not collect, send, sell or share any data. It has no server, no
 ## What the extension stores
 
 - **Saved tabs and groups** that you save yourself: name, colour, creation time, and each tab's title and full address (including query parameters, which can contain tokens; only save addresses you want kept). Stored in the browser's extension storage (`storage.local`) in your profile. Addresses that are not `http`/`https` or that contain a user name or password are never saved.
-- **Two settings** in the popup's local storage: whether bookmark copying is on, and the ID of the bookmark folder it uses.
+- **Four settings** in the popup's local storage: whether bookmark copying is on, the ID of the bookmark folder it uses, which sections of the popup were open, and the inactive-days value.
 
 Nothing is synced by the extension. Your browser may include extension data in its own profile backups.
 

@@ -8,8 +8,8 @@ Açık tarayıcı sekmelerini ara, kaydet, grupla ve temizle. Her şey cihazınd
 
 ## Özellikler
 
-- **Arama:** tüm pencerelerdeki sekmeleri başlık veya adrese göre bulur. Büyük/küçük harf ve aksan farkını yok sayar (`istanbul` yazınca `İstanbul` bulunur). `Enter` ilk sonucu açar, ok tuşları sonuçlarda gezer.
-- **Kaydedilenler:** tek sekmeyi veya bütün grubu kaydeder, sonra aynı ad ve renkle sekme grubu olarak geri açar. Yalnız parola içermeyen `http`/`https` adresleri kaydedilir. Silme ikinci basışla onaylanır. Bozuk bir kayıt diğerlerini gizlemez.
+- **Arama:** tüm pencerelerdeki sekmeleri başlık veya adrese göre bulur. Büyük/küçük harf ve aksan farkını yok sayar (`istanbul` yazınca `İstanbul` bulunur). `Enter` ilk sonucu açar, ok tuşları sonuçlarda gezer, × veya `Delete` sekmeyi kapatır. Üstte kaç sekme ve pencere açık olduğu görünür.
+- **Kaydedilenler:** tek sekmeyi, bütün grubu veya penceredeki tüm sekmeleri kaydeder, sonra aynı ad ve renkle sekme grubu olarak geri açar. Yalnız parola içermeyen `http`/`https` adresleri kaydedilir. Silme ikinci basışla onaylanır. Bozuk bir kayıt diğerlerini gizlemez.
 - **Siteye göre grupla:** aynı penceredeki aynı sitenin gruplanmamış sekmelerini adlı bir gruba toplar. Var olan gruplar gerçek ad ve renkleriyle listelenir, tek tek ayrılabilir. Sabitlenmiş sekmeler gruplanmaz.
 - **Yer işaretleri (isteğe bağlı):** site gruplarını yer işaretleri çubuğundaki bir klasöre kopyalar. Varsayılan kapalı; izni yalnız açtığında ister. Yer işareti silmez, iki kez çalıştırınca hiçbir şeyi iki kez eklemez.
 - **Yinelenen sekmeler:** aynı adresteki kopyaları bulup fazlasını kapatır. Etkin ve sabitlenmiş sekmeler her zaman korunur.

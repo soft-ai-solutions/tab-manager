@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.7.0] - 2026-11-30
+
+### Added
+
+- Close a tab straight from the search results with the × button, or with Delete / Backspace on the selected result. Focus moves to the next result and the browser confirms the tab is gone before it is reported.
+- "Save all tabs in this window" in the Saved section stores the whole window as one group.
+- The header shows how many tabs and windows are open.
+- The popup remembers which sections were open and the inactive-days value.
+
+### Fixed
+
+- The focus ring of the search box covered the "Search open tabs" label; text fields now have their own ring and space below every label.
+- Long addresses wrapped over many lines in percent-encoded form; results now show one readable line (for example `example.com/wiki/İstanbul`) with the full address on hover, and long titles stop after two lines.
+- Lists inside the popup scrolled on their own and cut buttons in half; only search results keep their own scroll area now.
+- The note in the Saved section sat directly under the search field.
+
 ## [2.6.0] - 2026-11-30
 
 ### Added

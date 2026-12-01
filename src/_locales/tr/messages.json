@@ -22,9 +22,6 @@
   "searchPlaceholder": {
     "message": "Başlık veya adres yaz"
   },
-  "searchHint": {
-    "message": "İlk sonucu açmak için Enter’a basın."
-  },
   "searchBusy": {
     "message": "Sekmeler aranıyor…"
   },
@@ -874,5 +871,49 @@
         "content": "$1"
       }
     }
+  },
+  "windowCount_one": {
+    "message": "$arg1$ pencere",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "windowCount_other": {
+    "message": "$arg1$ pencere",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveWindow": {
+    "message": "Bu penceredeki tüm sekmeleri kaydet"
+  },
+  "savedWindowTitle": {
+    "message": "Pencere, $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeTabLabel": {
+    "message": "Sekmeyi kapat: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabClosed": {
+    "message": "Sekme kapatıldı."
+  },
+  "tabCloseFailed": {
+    "message": "Sekme kapatılamadı."
+  },
+  "searchKeysHint": {
+    "message": "Enter ilk sonucu açar. Ok tuşları gezer, Delete seçili sekmeyi kapatır."
   }
 }

@@ -10,8 +10,8 @@ Works in **Chrome, Edge, Brave and other Chromium browsers (121+)** and **Firefo
 
 | | What it does | Safety rules |
 | --- | --- | --- |
-| **Search** | Finds open tabs in every window by title or address. Ignores case and accents (`cafe` finds `Café`, `istanbul` finds `İstanbul`). `Enter` opens the first match, arrow keys move through results. | Read only. |
-| **Saved** | Saves a single tab or a whole group and reopens it later as a tab group with the same name and colour. | Only `http`/`https` addresses without a password are saved. Delete asks for a second press. A damaged record never hides the others. |
+| **Search** | Finds open tabs in every window by title or address. Ignores case and accents (`cafe` finds `Café`, `istanbul` finds `İstanbul`). `Enter` opens the first match, arrow keys move through results, × or `Delete` closes a tab. The header shows how many tabs and windows are open. | Closing reports success only after the browser confirms it. |
+| **Saved** | Saves a single tab, a whole group or every tab of the current window, and reopens it later as a tab group with the same name and colour. | Only `http`/`https` addresses without a password are saved. Delete asks for a second press. A damaged record never hides the others. |
 | **Group by site** | Puts ungrouped tabs of the same site and window into a named tab group. Lists existing groups with their real names and colours; each can be ungrouped. | Pinned tabs are never grouped. |
 | **Bookmarks (optional)** | Copies site groups into a folder on the bookmarks bar. | Off by default; asks for the bookmarks permission only when you turn it on. Never deletes bookmarks; running it twice adds nothing twice. |
 | **Duplicates** | Finds tabs with the same address (ignoring `#fragment`) and closes the extra copies. | Active and pinned tabs are always kept. Each tab is re-checked right before it is closed. |

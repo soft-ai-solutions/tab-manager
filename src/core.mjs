@@ -874,3 +874,51 @@ export async function closeStaleTabs(
     remaining,
   };
 }
+
+// Short, human-readable form of an address for display only (never for opening):
+// "https://www.example.com/a%20b?q=1" -> "example.com/a b?q=1".
+export function formatDisplayUrl(value) {
+  if (typeof value !== "string" || value.length === 0) {
+    return "";
+  }
+  const url = parseWebUrl(value);
+  if (!url) {
+    return value;
+  }
+  let rest = `${url.pathname}${url.search}${url.hash}`;
+  try {
+    rest = decodeURI(rest);
+  } catch {
+    // Keep the encoded form when it is not valid UTF-8.
+  }
+  const host = url.host.replace(/^www\./, "");
+  return rest === "/" ? host : `${host}${rest}`;
+}
+
+export function summarizeTabs(tabs) {
+  const valid = tabs.filter((tab) => Number.isInteger(tab.id) && tab.id >= 0);
+  return {
+    tabs: valid.length,
+    windows: new Set(
+      valid.map((tab) => tab.windowId).filter(Number.isInteger),
+    ).size,
+  };
+}
+
+// Closes one tab the user picked and reports only what the browser confirms.
+export async function closeTab(tabsApi, tabId) {
+  if (!Number.isInteger(tabId) || tabId < 0) {
+    throw new TypeError("A tab ID is required");
+  }
+  try {
+    await tabsApi.remove(tabId);
+  } catch {
+    // Fall through: the check below decides.
+  }
+  try {
+    await tabsApi.get(tabId);
+    return false;
+  } catch {
+    return true;
+  }
+}

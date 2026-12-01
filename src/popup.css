@@ -97,7 +97,7 @@ header p {
 
 label {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   color: var(--text-muted);
   font-size: 13px;
   font-weight: 650;
@@ -170,10 +170,38 @@ button:hover:not(:disabled) {
 }
 
 button:focus-visible,
-input:focus-visible,
 summary:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* Text fields: the ring sits on the border so it never covers the label above. */
+input:focus-visible {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 45%, transparent);
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.field-label {
+  display: block;
+  margin: 0 0 8px;
+}
+
+.field-label-spaced {
+  margin-top: 14px;
+}
+
+.tab-summary {
+  margin: 2px 0 0;
+  color: var(--text-faint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
 button:disabled,
@@ -191,8 +219,6 @@ input:disabled {
 }
 
 .result-list {
-  max-height: 210px;
-  overflow: auto;
   margin: 8px 0 0;
   padding: 0;
   border-top: 1px solid var(--border);
@@ -227,6 +253,54 @@ input:disabled {
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--dot, #8a8f94);
+}
+
+#search-results {
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tab-result .tab-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.tab-url {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-button {
+  display: inline-grid;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--input-border);
+  color: var(--text-muted);
+  background: var(--surface);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.icon-button:hover:not(:disabled) {
+  filter: none;
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 .tab-detail {

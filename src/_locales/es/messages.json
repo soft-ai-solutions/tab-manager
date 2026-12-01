@@ -22,9 +22,6 @@
   "searchPlaceholder": {
     "message": "Escribe un título o una dirección"
   },
-  "searchHint": {
-    "message": "Pulsa Intro para abrir el primer resultado."
-  },
   "searchBusy": {
     "message": "Buscando pestañas…"
   },
@@ -709,5 +706,44 @@
         "content": "$1"
       }
     }
+  },
+  "windowCount_one": {
+    "message": "1 ventana"
+  },
+  "windowCount_other": {
+    "message": "$arg1$ ventanas",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveWindow": {
+    "message": "Guardar todas las pestañas de esta ventana"
+  },
+  "savedWindowTitle": {
+    "message": "Ventana, $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeTabLabel": {
+    "message": "Cerrar pestaña: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabClosed": {
+    "message": "Pestaña cerrada."
+  },
+  "tabCloseFailed": {
+    "message": "No se pudo cerrar la pestaña."
+  },
+  "searchKeysHint": {
+    "message": "Intro abre el primer resultado. Las flechas se mueven y Supr cierra la pestaña elegida."
   }
 }

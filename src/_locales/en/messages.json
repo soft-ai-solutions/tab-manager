@@ -26,9 +26,6 @@
   "searchPlaceholder": {
     "message": "Type a title or address"
   },
-  "searchHint": {
-    "message": "Press Enter to open the first match."
-  },
   "searchBusy": {
     "message": "Searching tabs…"
   },
@@ -790,5 +787,50 @@
       }
     },
     "description": "$1 = date"
+  },
+  "windowCount_one": {
+    "message": "1 window",
+    "description": "$1 = count"
+  },
+  "windowCount_other": {
+    "message": "$arg1$ windows",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "saveWindow": {
+    "message": "Save all tabs in this window",
+    "description": "Button that saves every tab of the current window"
+  },
+  "savedWindowTitle": {
+    "message": "Window, $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "Name of a saved window, $1 = date and time"
+  },
+  "closeTabLabel": {
+    "message": "Close tab: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "Accessible name of the close button, $1 = tab title"
+  },
+  "tabClosed": {
+    "message": "Tab closed."
+  },
+  "tabCloseFailed": {
+    "message": "Could not close the tab."
+  },
+  "searchKeysHint": {
+    "message": "Enter opens the first match. Arrow keys move, Delete closes the selected tab.",
+    "description": "Keyboard help under the search box"
   }
 }

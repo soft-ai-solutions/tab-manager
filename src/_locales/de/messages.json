@@ -22,9 +22,6 @@
   "searchPlaceholder": {
     "message": "Titel oder Adresse eingeben"
   },
-  "searchHint": {
-    "message": "Enter öffnet den ersten Treffer."
-  },
   "searchBusy": {
     "message": "Tabs werden durchsucht…"
   },
@@ -709,5 +706,44 @@
         "content": "$1"
       }
     }
+  },
+  "windowCount_one": {
+    "message": "1 Fenster"
+  },
+  "windowCount_other": {
+    "message": "$arg1$ Fenster",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveWindow": {
+    "message": "Alle Tabs dieses Fensters speichern"
+  },
+  "savedWindowTitle": {
+    "message": "Fenster, $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeTabLabel": {
+    "message": "Tab schließen: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabClosed": {
+    "message": "Tab geschlossen."
+  },
+  "tabCloseFailed": {
+    "message": "Tab konnte nicht geschlossen werden."
+  },
+  "searchKeysHint": {
+    "message": "Enter öffnet den ersten Treffer. Pfeiltasten wechseln, Entf schließt den gewählten Tab."
   }
 }

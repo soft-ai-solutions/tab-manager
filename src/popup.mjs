@@ -1,6 +1,7 @@
 import {
   activateTab,
   closeDuplicateTabs,
+  closeTab,
   closeStaleTabs,
   deleteSavedSession,
   findDuplicateGroups,
@@ -9,11 +10,13 @@ import {
   findSiteGroups,
   findStaleTabs,
   findTabsBySearch,
+  formatDisplayUrl,
   getSavedSessionsReport,
   groupTabsBySite,
   restoreSavedSession,
   saveTabSession,
   saveSiteGroupsAsBookmarks,
+  summarizeTabs,
   ungroupTabGroup,
 } from "./core.mjs";
 import { formatDateTime, localizeDocument, plural, t } from "./i18n.mjs";
@@ -25,6 +28,8 @@ const searchInput = $("#search-input");
 const searchStatus = $("#search-status");
 const searchResults = $("#search-results");
 const shortcutHint = $("#shortcut-hint");
+const tabSummary = $("#tab-summary");
+const saveWindowButton = $("#save-window-button");
 const savedSessionsPanel = $("#saved-sessions-panel");
 const savedSessionsSearchInput = $("#saved-sessions-search");
 const savedSessionsStatus = $("#saved-sessions-status");
@@ -51,6 +56,8 @@ const inactiveCloseButton = $("#inactive-close-button");
 
 const BOOKMARK_SYNC_ENABLED_KEY = "bookmarkSyncEnabled";
 const BOOKMARK_FOLDER_ID_KEY = "bookmarkSyncFolderId";
+const OPEN_PANELS_KEY = "openPanels";
+const STALE_DAYS_KEY = "staleDays";
 const MAX_SEARCH_RESULTS = 50;
 const MAX_DAYS = 3650;
 const DELETE_CONFIRM_MS = 4000;
@@ -72,7 +79,7 @@ let savedInvalidCount = 0;
 let windowNumbers = new Map();
 
 localizeDocument(document);
-searchStatus.textContent = t("searchHint");
+searchStatus.textContent = t("searchKeysHint");
 savedSessionsStatus.textContent = t("savedLoading");
 
 // ---------- helpers ----------
@@ -131,10 +138,28 @@ function joinSentences(parts) {
   return parts.filter(Boolean).join(" ");
 }
 
+function showTabSummary(tabs) {
+  const summary = summarizeTabs(tabs);
+  tabSummary.textContent = `${plural("tabCount", summary.tabs)} · ${plural("windowCount", summary.windows)}`;
+}
+
 async function queryAllTabs() {
   const tabs = await extensionApi.tabs.query({});
   rememberWindows(tabs);
+  showTabSummary(tabs);
   return tabs;
+}
+
+function createUrlLine(url) {
+  const line = createElement(
+    "span",
+    "tab-detail tab-url",
+    formatDisplayUrl(url) || t("noAddress"),
+  );
+  if (url) {
+    line.title = url;
+  }
+  return line;
 }
 
 async function showShortcutHint() {
@@ -467,51 +492,78 @@ function scheduleSearch() {
   if (!query) {
     searchResults.replaceChildren();
     searchResults.hidden = true;
-    searchStatus.textContent = t("searchHint");
+    searchStatus.textContent = t("searchKeysHint");
     return;
   }
 
   searchStatus.textContent = t("searchBusy");
-  searchTimer = setTimeout(async () => {
-    try {
-      const tabs = await queryAllTabs();
-      if (request !== searchRequest) {
-        return;
-      }
+  searchTimer = setTimeout(() => renderSearch(request, query), 100);
+}
 
-      const matches = findTabsBySearch(tabs, query);
-      const visibleMatches = matches.slice(0, MAX_SEARCH_RESULTS);
-      firstSearchMatchId = visibleMatches[0]?.id ?? null;
-      searchResults.replaceChildren();
-      for (const tab of visibleMatches) {
-        const item = createElement("li");
-        const row = createElement("div", "tab-result-row");
-        const button = createButton("tab-result", undefined, () =>
-          openTab(tab.id),
-        );
-        button.dataset.tabId = String(tab.id);
-        button.append(
-          createElement("strong", "tab-title", tabTitle(tab)),
-          createElement("span", "tab-detail", tab.url || t("noAddress")),
-        );
-        row.append(button, createTabSaveButton(tab));
-        item.append(row);
-        searchResults.append(item);
-      }
-
-      searchResults.hidden = visibleMatches.length === 0;
-      searchStatus.textContent =
-        matches.length === 0
-          ? t("searchNoMatches")
-          : matches.length > MAX_SEARCH_RESULTS
-            ? t("searchTruncated", matches.length, MAX_SEARCH_RESULTS)
-            : plural("searchMatches", matches.length);
-    } catch {
-      if (request === searchRequest) {
-        searchStatus.textContent = t("tabsReadError");
-      }
+async function renderSearch(request, query) {
+  try {
+    const tabs = await queryAllTabs();
+    if (request !== searchRequest) {
+      return;
     }
-  }, 100);
+
+    const matches = findTabsBySearch(tabs, query);
+    const visibleMatches = matches.slice(0, MAX_SEARCH_RESULTS);
+    firstSearchMatchId = visibleMatches[0]?.id ?? null;
+    searchResults.replaceChildren();
+    for (const tab of visibleMatches) {
+      const item = createElement("li");
+      const row = createElement("div", "tab-result-row");
+      const button = createButton("tab-result", undefined, () =>
+        openTab(tab.id),
+      );
+      button.dataset.tabId = String(tab.id);
+      button.append(
+        createElement("strong", "tab-title", tabTitle(tab)),
+        createUrlLine(tab.url),
+      );
+      const actions = createElement("div", "result-actions");
+      const closeButton = createButton("icon-button", "\u00d7", () =>
+        closeTabFromSearch(tab.id),
+      );
+      closeButton.setAttribute("aria-label", t("closeTabLabel", tabTitle(tab)));
+      closeButton.title = t("closeTabLabel", tabTitle(tab));
+      actions.append(createTabSaveButton(tab), closeButton);
+      row.append(button, actions);
+      item.append(row);
+      searchResults.append(item);
+    }
+
+    searchResults.hidden = visibleMatches.length === 0;
+    searchStatus.textContent =
+      matches.length === 0
+        ? t("searchNoMatches")
+        : matches.length > MAX_SEARCH_RESULTS
+          ? t("searchTruncated", matches.length, MAX_SEARCH_RESULTS)
+          : plural("searchMatches", matches.length);
+  } catch {
+    if (request === searchRequest) {
+      searchStatus.textContent = t("tabsReadError");
+    }
+  }
+}
+
+async function closeTabFromSearch(tabId) {
+  const buttons = [...searchResults.querySelectorAll(".tab-result")];
+  const index = buttons.findIndex(
+    (button) => button.dataset.tabId === String(tabId),
+  );
+  const closed = await closeTab(extensionApi.tabs, tabId).catch(() => false);
+  clearTimeout(searchTimer);
+  await renderSearch(++searchRequest, searchInput.value.trim());
+  const remaining = [...searchResults.querySelectorAll(".tab-result")];
+  if (remaining.length > 0) {
+    remaining[Math.min(Math.max(index, 0), remaining.length - 1)].focus();
+  } else {
+    searchInput.focus();
+  }
+  const outcome = closed ? t("tabClosed") : t("tabCloseFailed");
+  searchStatus.textContent = `${outcome} ${searchStatus.textContent}`;
 }
 
 function handleSearchKeys(event) {
@@ -530,12 +582,17 @@ function handleSearchKeys(event) {
 }
 
 function handleResultKeys(event) {
-  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
-    return;
-  }
   const buttons = [...searchResults.querySelectorAll(".tab-result")];
   const index = buttons.indexOf(document.activeElement);
   if (index === -1) {
+    return;
+  }
+  if (event.key === "Delete" || event.key === "Backspace") {
+    event.preventDefault();
+    closeTabFromSearch(Number(buttons[index].dataset.tabId));
+    return;
+  }
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
     return;
   }
   event.preventDefault();
@@ -893,7 +950,7 @@ function renderInactiveTabs(tabs) {
     time.dateTime = new Date(tab.lastAccessed).toISOString();
     details.append(
       createElement("strong", "tab-title", tabTitle(tab)),
-      createElement("span", "tab-detail", tab.url || t("noAddress")),
+      createUrlLine(tab.url),
       time,
     );
     row.append(details, createTabSaveButton(tab));
@@ -977,6 +1034,49 @@ async function closeInactiveTabs() {
   }
 }
 
+// ---------- save window ----------
+
+async function saveCurrentWindow() {
+  try {
+    const tabs = await extensionApi.tabs.query({ currentWindow: true });
+    await saveSessionFromPopup(
+      {
+        kind: "group",
+        title: t("savedWindowTitle", formatDateTime(Date.now())),
+        color: "grey",
+        tabs,
+      },
+      saveWindowButton,
+    );
+  } catch {
+    savedSessionsStatus.textContent = t("saveFailed");
+  }
+}
+
+// ---------- remembered view state (this browser profile, best effort) ----------
+
+function restoreViewState() {
+  try {
+    const open = JSON.parse(readLocalPreference(OPEN_PANELS_KEY) || "[]");
+    for (const details of document.querySelectorAll("details[id]")) {
+      details.open = Array.isArray(open) && open.includes(details.id);
+    }
+  } catch {
+    // Damaged state: keep the default (all panels closed).
+  }
+  const days = Number(readLocalPreference(STALE_DAYS_KEY));
+  if (Number.isInteger(days) && days >= 1 && days <= MAX_DAYS) {
+    daysInput.value = String(days);
+  }
+}
+
+function rememberOpenPanels() {
+  const open = [...document.querySelectorAll("details[id]")]
+    .filter((details) => details.open)
+    .map((details) => details.id);
+  writeLocalPreference(OPEN_PANELS_KEY, JSON.stringify(open));
+}
+
 // ---------- wiring ----------
 
 searchInput.addEventListener("input", scheduleSearch);
@@ -986,6 +1086,12 @@ savedSessionsSearchInput.addEventListener("input", () =>
   renderSavedSessions(savedSessions),
 );
 bookmarkSyncToggle.addEventListener("change", changeBookmarkSyncPreference);
+saveWindowButton.addEventListener("click", saveCurrentWindow);
+for (const details of document.querySelectorAll("details[id]")) {
+  details.addEventListener("toggle", rememberOpenPanels);
+}
+// The popup can close before a queued "toggle" event runs: save once more on the way out.
+window.addEventListener("pagehide", rememberOpenPanels);
 bookmarkSyncButton.addEventListener("click", mirrorSiteBookmarks);
 siteScanButton.addEventListener("click", scanSites);
 siteGroupButton.addEventListener("click", createSiteGroups);
@@ -995,6 +1101,10 @@ inactiveScanButton.addEventListener("click", scanInactiveTabs);
 inactiveCloseButton.addEventListener("click", closeInactiveTabs);
 daysInput.addEventListener("input", () => {
   setDaysError("");
+  const days = daysInput.valueAsNumber;
+  if (Number.isInteger(days) && days >= 1 && days <= MAX_DAYS) {
+    writeLocalPreference(STALE_DAYS_KEY, String(days));
+  }
   inactiveResults.replaceChildren();
   inactiveResults.hidden = true;
   inactiveCloseButton.hidden = true;
@@ -1015,7 +1125,11 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+restoreViewState();
 searchInput.focus();
+void queryAllTabs().catch(() => {
+  tabSummary.textContent = "";
+});
 void showShortcutHint();
 void restoreBookmarkSyncPreference();
 void refreshSavedSessions();

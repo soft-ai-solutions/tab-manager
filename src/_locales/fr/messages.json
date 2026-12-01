@@ -22,9 +22,6 @@
   "searchPlaceholder": {
     "message": "Saisissez un titre ou une adresse"
   },
-  "searchHint": {
-    "message": "Appuyez sur Entrée pour ouvrir le premier résultat."
-  },
   "searchBusy": {
     "message": "Recherche dans les onglets…"
   },
@@ -859,5 +856,49 @@
         "content": "$1"
       }
     }
+  },
+  "windowCount_one": {
+    "message": "$arg1$ fenêtre",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "windowCount_other": {
+    "message": "$arg1$ fenêtres",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveWindow": {
+    "message": "Enregistrer tous les onglets de cette fenêtre"
+  },
+  "savedWindowTitle": {
+    "message": "Fenêtre, $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeTabLabel": {
+    "message": "Fermer l’onglet : $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabClosed": {
+    "message": "Onglet fermé."
+  },
+  "tabCloseFailed": {
+    "message": "Impossible de fermer l’onglet."
+  },
+  "searchKeysHint": {
+    "message": "Entrée ouvre le premier résultat. Les flèches naviguent, Suppr ferme l’onglet choisi."
   }
 }

@@ -1,11 +1,20 @@
 import { MESSAGES, expect, site, test } from "./fixtures.mjs";
 
+// Panels are remembered between openings, so open one only when it is closed.
+async function openPanel(popup, id) {
+  const panel = popup.locator(`#${id}`);
+  if ((await panel.getAttribute("open")) === null) {
+    await panel.locator("summary").click();
+  }
+  await expect(panel).toHaveAttribute("open", "");
+}
+
 const msg = (key, ...values) =>
   MESSAGES[key].message.replace(/\$arg(\d)\$/g, (_, n) => String(values[n - 1]));
 
 test.describe("popup", () => {
   test("renders every string in English with no leftover keys", async ({ popup }) => {
-    await expect(popup.locator("#search-status")).toHaveText(msg("searchHint"));
+    await expect(popup.locator("#search-status")).toHaveText(msg("searchKeysHint"));
     await expect(popup.locator("#search-input")).toHaveAttribute("placeholder", msg("searchPlaceholder"));
     await expect(popup.locator("#search-input")).toBeFocused();
     await expect(popup.locator("html")).toHaveAttribute("lang", /^en/);
@@ -94,6 +103,59 @@ test.describe("search", () => {
   });
 });
 
+test.describe("design", () => {
+  test("the focus ring of a text field never covers its label", async ({ popup }) => {
+    for (const scheme of ["light", "dark"]) {
+      await popup.emulateMedia({ colorScheme: scheme });
+      await popup.locator("#search-input").focus();
+      const gap = await popup.evaluate(() => {
+        const label = document.querySelector('label[for="search-input"]').getBoundingClientRect();
+        const input = document.querySelector("#search-input");
+        const box = input.getBoundingClientRect();
+        const style = getComputedStyle(input);
+        const ring = style.outlineStyle === "none" ? 0 : parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+        const shadow = Math.max(0, ...[...style.boxShadow.matchAll(/(-?\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1])));
+        return box.top - Math.max(ring, shadow) - label.bottom;
+      });
+      expect(gap, `${scheme}: space between label and focus ring`).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  test("shows readable, single-line addresses and a tab and window count", async ({ popup, browserApi }) => {
+    await browserApi.openTabs([site("wiki", "/wiki/%C4%B0stanbul", "Istanbul article")]);
+    await popup.reload();
+    await expect(popup.locator("#tab-summary")).toHaveText(/\d+ tabs · 1 window/);
+    await popup.locator("#search-input").fill("istanbul");
+    const url = popup.locator("#search-results .tab-url").first();
+    await expect(url).toHaveText(/^wiki\.test\/wiki\/İstanbul\?title=Istanbul article$/);
+    const lines = await url.evaluate((element) => element.scrollHeight / parseFloat(getComputedStyle(element).lineHeight));
+    expect(Math.round(lines)).toBe(1);
+  });
+});
+
+test.describe("closing a tab from search", () => {
+  test("the close button and the Delete key close the tab and keep focus in the list", async ({ popup, browserApi }) => {
+    await browserApi.openTabs([
+      site("zeta", "/1", "Zeta one"),
+      site("zeta", "/2", "Zeta two"),
+      site("zeta", "/3", "Zeta three"),
+    ]);
+    await popup.locator("#search-input").fill("zeta");
+    await expect(popup.locator("#search-results .tab-result")).toHaveCount(3);
+
+    await popup.getByRole("button", { name: msg("closeTabLabel", "Zeta two") }).click();
+    await expect(popup.locator("#search-results .tab-result")).toHaveCount(2);
+    await expect(popup.locator("#search-status")).toHaveText(`${msg("tabClosed")} ${msg("searchMatches_other", 2)}`);
+    expect((await browserApi.webTabs()).map((tab) => tab.title).sort()).toEqual(["Zeta one", "Zeta three"]);
+
+    await popup.locator("#search-input").press("ArrowDown");
+    await popup.keyboard.press("Delete");
+    await expect(popup.locator("#search-results .tab-result")).toHaveCount(1);
+    await expect(popup.locator("#search-results .tab-result").first()).toBeFocused();
+    expect((await browserApi.webTabs())).toHaveLength(1);
+  });
+});
+
 test.describe("saved tabs and groups", () => {
   test("saves a tab, survives a reload, reopens it and deletes it in two steps", async ({ popup, browserApi, extensionId }) => {
     const url = site("delta", "/doc?id=7", "Delta document");
@@ -104,7 +166,7 @@ test.describe("saved tabs and groups", () => {
     await expect(popup.locator("#saved-sessions-status")).toHaveText(msg("savedTabDone"));
 
     await popup.goto(`chrome-extension://${extensionId}/popup.html`);
-    await popup.locator("#saved-sessions-panel summary").click();
+    await openPanel(popup, "saved-sessions-panel");
     await expect(popup.locator("#saved-sessions-status")).toHaveText(msg("savedCount_one"));
     const item = popup.locator("#saved-sessions-results > li");
     await expect(item.locator(".group-title")).toHaveText("Delta document");
@@ -129,6 +191,16 @@ test.describe("saved tabs and groups", () => {
     expect((await browserApi.tabs()).filter((tab) => tab.url === url)).toHaveLength(2);
   });
 
+  test("saves every web tab of the current window as one group", async ({ popup, browserApi }) => {
+    await browserApi.openTabs([site("eta", "/1", "Eta one"), site("eta", "/2", "Eta two")]);
+    await openPanel(popup, "saved-sessions-panel");
+    await popup.getByRole("button", { name: msg("saveWindow") }).click();
+    await expect(popup.locator("#saved-sessions-status")).toContainText(msg("savedGroupDone_other", 2));
+    const item = popup.locator("#saved-sessions-results > li");
+    await expect(item.locator(".group-title")).toHaveText(/^Window, /);
+    await expect(item.locator(".tab-detail")).toContainText(msg("tabCount_other", 2));
+  });
+
   test("the delete confirmation expires on its own", async ({ popup, browserApi }) => {
     await browserApi.openTabs([site("epsilon", "/", "Epsilon")]);
     await popup.locator("#search-input").fill("epsilon");
@@ -150,7 +222,7 @@ test.describe("group by site", () => {
       site("shop", "/b", "Shop B"),
       site("solo", "/", "Solo page"),
     ]);
-    await popup.locator("#site-panel summary").click();
+    await openPanel(popup, "site-panel");
     await popup.getByRole("button", { name: msg("siteScan") }).click();
     await expect(popup.locator("#site-status")).toHaveText(msg("siteCandidates_other", 2));
     await expect(popup.locator("#site-results .group-title")).toHaveText(["news.test", "shop.test"]);
@@ -190,7 +262,7 @@ test.describe("group by site", () => {
 
   test("copies site groups into the bookmarks bar in Chromium, once", async ({ popup, browserApi }) => {
     await browserApi.openTabs([site("docs", "/a", "Docs A"), site("docs", "/b", "Docs B")]);
-    await popup.locator("#site-panel summary").click();
+    await openPanel(popup, "site-panel");
     await popup.locator("#bookmark-sync-toggle").check();
     await expect(popup.locator("#bookmark-sync-status")).toHaveText(msg("bookmarkOnScanFirst"));
     await popup.getByRole("button", { name: msg("siteScan") }).click();
@@ -216,9 +288,22 @@ test.describe("group by site", () => {
     // The choice is remembered across popup openings.
     await popup.goto(popup.url());
     await expect(popup.locator("#bookmark-sync-toggle")).toBeChecked();
-    await popup.locator("#site-panel summary").click();
+    await openPanel(popup, "site-panel");
     await popup.locator("#bookmark-sync-toggle").uncheck();
     await expect(popup.locator("#bookmark-sync-status")).toHaveText(msg("bookmarkOffKept"));
+  });
+});
+
+test.describe("remembered view", () => {
+  test("open panels and the day threshold survive closing the popup", async ({ popup }) => {
+    await openPanel(popup, "duplicate-panel");
+    await openPanel(popup, "inactive-panel");
+    await popup.locator("#days-input").fill("14");
+    await popup.reload();
+    await expect(popup.locator("#duplicate-panel")).toHaveAttribute("open", "");
+    await expect(popup.locator("#inactive-panel")).toHaveAttribute("open", "");
+    await expect(popup.locator("#site-panel")).not.toHaveAttribute("open", "");
+    await expect(popup.locator("#days-input")).toHaveValue("14");
   });
 });
 
@@ -231,7 +316,7 @@ test.describe("cleanup", () => {
       await chrome.tabs.update(first.id, { pinned: true });
     }, page);
 
-    await popup.locator("#duplicate-panel summary").click();
+    await openPanel(popup, "duplicate-panel");
     await popup.getByRole("button", { name: msg("dupScan") }).click();
     await expect(popup.locator("#duplicate-status")).toHaveText(msg("dupFound_other", 2));
     await popup.getByRole("button", { name: msg("dupCloseButton_other", 2) }).click();
@@ -248,7 +333,7 @@ test.describe("cleanup", () => {
 
   test("inactive tabs: explains bad input under the field and never touches recent tabs", async ({ popup, browserApi }) => {
     await browserApi.openTabs([site("recent", "/", "Recent page")]);
-    await popup.locator("#inactive-panel summary").click();
+    await openPanel(popup, "inactive-panel");
     const days = popup.locator("#days-input");
 
     for (const bad of ["0", "3651", "1.5"]) {
