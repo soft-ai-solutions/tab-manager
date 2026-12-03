@@ -260,6 +260,35 @@ test.describe("group by site", () => {
     expect(restored[0].color).toBe("blue");
   });
 
+  test("adds new tabs to the site's existing group and leaves bookmarks alone while the option is off", async ({ popup, browserApi }) => {
+    await browserApi.openTabs([site("news", "/1", "News one"), site("news", "/2", "News two")]);
+    await openPanel(popup, "site-panel");
+    await expect(popup.locator("#bookmark-sync-toggle")).not.toBeChecked();
+    await popup.getByRole("button", { name: msg("siteScan") }).click();
+    await popup.getByRole("button", { name: msg("siteCreateButton_one", 1) }).click();
+    await expect(popup.locator("#site-status")).toHaveText(msg("siteCreated_one", 1));
+
+    await browserApi.openTabs([site("news", "/3", "News three"), site("news", "/4", "News four")]);
+    await popup.getByRole("button", { name: msg("siteScan") }).click();
+    const candidate = popup.locator("#site-results > li");
+    await expect(candidate.locator(".group-title")).toHaveText(["news.test"]);
+    await expect(candidate).toContainText(msg("siteJoinsExisting"));
+    await popup.getByRole("button", { name: msg("siteCreateButton_one", 1) }).click();
+    await expect(popup.locator("#site-status")).toHaveText(msg("siteJoined_other", 2));
+
+    const groups = await browserApi.evaluate(() => chrome.tabGroups.query({}));
+    expect(groups.map((group) => group.title)).toEqual(["news.test"]);
+    const webTabs = await browserApi.webTabs();
+    expect(new Set(webTabs.map((tab) => tab.groupId))).toEqual(new Set([groups[0].id]));
+
+    const barTitles = await browserApi.evaluate(async () => {
+      const [root] = await chrome.bookmarks.getTree();
+      const bar = root.children.find((node) => node.id === "1" || node.folderType === "bookmarks-bar");
+      return (bar.children || []).map((node) => node.title);
+    });
+    expect(barTitles).not.toContain(msg("bookmarkFolderTitle"));
+  });
+
   test("copies site groups into the bookmarks bar in Chromium, once", async ({ popup, browserApi }) => {
     await browserApi.openTabs([site("docs", "/a", "Docs A"), site("docs", "/b", "Docs B")]);
     await openPanel(popup, "site-panel");

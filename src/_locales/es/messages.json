@@ -268,7 +268,7 @@
     "message": "Agrupar por sitio"
   },
   "siteNote": {
-    "message": "Agrupa las pestañas sin grupo y sin fijar del mismo sitio en la misma ventana."
+    "message": "Agrupa las pestañas sin grupo y sin fijar del mismo sitio en la misma ventana. Si el sitio ya tiene un grupo, las pestañas se añaden a él."
   },
   "bookmarkToggle": {
     "message": "Copiar también los grupos a la barra de marcadores"
@@ -377,10 +377,10 @@
     "message": "No hay pestañas sin grupo para agrupar."
   },
   "siteCreateButton_one": {
-    "message": "Crear 1 grupo por sitio"
+    "message": "Agrupar 1 sitio"
   },
   "siteCreateButton_other": {
-    "message": "Crear $arg1$ grupos por sitio",
+    "message": "Agrupar $arg1$ sitios",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -435,10 +435,10 @@
     }
   },
   "siteRetryButton_one": {
-    "message": "Crear el grupo restante"
+    "message": "Agrupar el sitio restante"
   },
   "siteRetryButton_other": {
-    "message": "Crear los $arg1$ grupos restantes",
+    "message": "Agrupar los $arg1$ sitios restantes",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -745,5 +745,49 @@
   },
   "searchKeysHint": {
     "message": "Intro abre el primer resultado. Las flechas se mueven y Supr cierra la pestaña elegida."
+  },
+  "siteJoined_one": {
+    "message": "1 pestaña añadida a su grupo existente."
+  },
+  "siteJoined_other": {
+    "message": "$arg1$ pestañas añadidas a sus grupos existentes.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteMerged_one": {
+    "message": "1 grupo duplicado combinado."
+  },
+  "siteMerged_other": {
+    "message": "$arg1$ grupos duplicados combinados.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteJoinsExisting": {
+    "message": "Se añade al grupo existente"
+  },
+  "siteMergesGroups_one": {
+    "message": "Se combinará $arg1$ grupo de este sitio",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteMergesGroups_other": {
+    "message": "Se combinarán en uno $arg1$ grupos de este sitio",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarkBrowserPins": {
+    "message": "Tu navegador también puede fijar por sí mismo los grupos de pestañas nuevos en la barra de marcadores. Es un ajuste del navegador, no de esta extensión: busca «grupos de pestañas» en los ajustes del navegador para desactivarlo."
   }
 }

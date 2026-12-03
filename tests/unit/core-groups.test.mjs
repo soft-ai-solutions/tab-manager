@@ -6,6 +6,7 @@ import {
   findNativeTabGroups,
   findSiteGroups,
   groupTabsBySite,
+  planSiteGrouping,
   isBookmarkFolder,
   isBookmarkItem,
   saveSiteGroupsAsBookmarks,
@@ -161,6 +162,162 @@ describe("groupTabsBySite", () => {
     };
     const result = await groupTabsBySite(api, createFakeTabGroups(api));
     assert.equal(result.created, 0);
+  });
+});
+
+describe("site groups reuse existing groups", () => {
+  const withGroup = (tabs, groups) => {
+    const api = createFakeTabs(tabs);
+    for (const group of groups) {
+      api.groups.set(group.id, { color: "blue", ...group });
+    }
+    return api;
+  };
+
+  it("adds new tabs of a site to its existing group instead of creating another", async () => {
+    const api = withGroup(
+      [
+        makeTab({ id: 1, index: 0, groupId: 7, url: "https://github.com/a" }),
+        makeTab({ id: 2, index: 1, groupId: 7, url: "https://github.com/b" }),
+        makeTab({ id: 3, index: 2, url: "https://www.github.com/c" }),
+        makeTab({ id: 4, index: 3, url: "https://github.com/d" }),
+      ],
+      [{ id: 7, title: "github.com" }],
+    );
+    const result = await groupTabsBySite(api, createFakeTabGroups(api));
+    assert.equal(result.created, 0);
+    assert.equal(result.joined, 2);
+    assert.equal(api.groups.size, 1);
+    assert.deepEqual(api.all.map((tab) => tab.groupId), [7, 7, 7, 7]);
+    assert.deepEqual(result.remaining, []);
+  });
+
+  it("joins even a single loose tab and matches titles without case or www", async () => {
+    const api = withGroup(
+      [
+        makeTab({ id: 1, index: 0, groupId: 7, url: "https://github.com/a" }),
+        makeTab({ id: 2, index: 1, url: "https://github.com/b" }),
+      ],
+      [{ id: 7, title: " WWW.GitHub.com " }],
+    );
+    const plan = planSiteGrouping(api.all, [...api.groups.values()]);
+    assert.equal(plan.length, 1);
+    assert.equal(plan[0].groupId, 7);
+    assert.deepEqual(plan[0].moveTabIds, [2]);
+    const result = await groupTabsBySite(api, createFakeTabGroups(api));
+    assert.equal(result.joined, 1);
+    assert.equal(api.all[1].groupId, 7);
+    // The existing group keeps its own name.
+    assert.equal(api.groups.get(7).title, " WWW.GitHub.com ");
+  });
+
+  it("merges duplicate groups of the same site into the leftmost one", async () => {
+    const api = withGroup(
+      [
+        makeTab({ id: 1, index: 0, groupId: 8, url: "https://github.com/a" }),
+        makeTab({ id: 2, index: 1, groupId: 9, url: "https://github.com/b" }),
+        makeTab({ id: 3, index: 2, groupId: 9, url: "https://github.com/c" }),
+      ],
+      [
+        { id: 8, title: "github.com" },
+        { id: 9, title: "github.com" },
+      ],
+    );
+    const result = await groupTabsBySite(api, createFakeTabGroups(api));
+    assert.equal(result.merged, 1);
+    assert.equal(result.joined, 0);
+    assert.equal(result.created, 0);
+    assert.deepEqual(api.all.map((tab) => tab.groupId), [8, 8, 8]);
+  });
+
+  it("adopts an untitled group whose tabs are all from one site", () => {
+    const tabs = [
+      makeTab({ id: 1, index: 0, groupId: 7, url: "https://a.example/1" }),
+      makeTab({ id: 2, index: 1, url: "https://a.example/2" }),
+    ];
+    const [entry] = planSiteGrouping(tabs, [{ id: 7, title: "" }]);
+    assert.equal(entry.groupId, 7);
+    assert.equal(entry.joinCount, 1);
+    // Without any group details the same rule applies.
+    assert.equal(planSiteGrouping(tabs).at(0).groupId, 7);
+  });
+
+  it("leaves groups with their own names, mixed groups and other windows alone", () => {
+    const tabs = [
+      makeTab({ id: 1, index: 0, groupId: 7, url: "https://a.example/1" }),
+      makeTab({ id: 2, index: 1, groupId: 8, url: "https://a.example/2" }),
+      makeTab({ id: 3, index: 2, groupId: 8, url: "https://b.example/" }),
+      makeTab({ id: 4, index: 0, windowId: 2, groupId: 9, url: "https://a.example/3" }),
+      makeTab({ id: 5, index: 3, url: "https://a.example/4" }),
+      makeTab({ id: 6, index: 4, url: "https://a.example/5" }),
+    ];
+    const plan = planSiteGrouping(tabs, [
+      { id: 7, title: "Work" },
+      { id: 8, title: "" },
+      { id: 9, title: "a.example" },
+    ]);
+    assert.equal(plan.length, 1);
+    assert.equal(plan[0].groupId, null);
+    assert.deepEqual(plan[0].moveTabIds, [5, 6]);
+  });
+
+  it("falls back to tab contents when group details cannot be read", async () => {
+    const api = withGroup(
+      [
+        makeTab({ id: 1, index: 0, groupId: 7, url: "https://a.example/1" }),
+        makeTab({ id: 2, index: 1, url: "https://a.example/2" }),
+      ],
+      [{ id: 7, title: "" }],
+    );
+    const tabGroups = createFakeTabGroups(api);
+    tabGroups.query = async () => {
+      throw new Error("no access");
+    };
+    const result = await groupTabsBySite(api, tabGroups);
+    assert.equal(result.joined, 1);
+    const noQuery = createFakeTabGroups(api);
+    delete noQuery.query;
+    assert.equal((await groupTabsBySite(api, noQuery)).joined, 0);
+  });
+
+  it("counts a failed join and an invalid new group id as failures", async () => {
+    const joinFails = createFakeTabs(
+      [
+        makeTab({ id: 1, index: 0, groupId: 7, url: "https://a.example/1" }),
+        makeTab({ id: 2, index: 1, url: "https://a.example/2" }),
+      ],
+      { failOn: { group: true } },
+    );
+    joinFails.groups.set(7, { id: 7, title: "a.example" });
+    const failed = await groupTabsBySite(joinFails, createFakeTabGroups(joinFails));
+    assert.equal(failed.failed, 1);
+    assert.equal(failed.remaining.length, 1);
+
+    const invalid = createFakeTabs(
+      [
+        makeTab({ id: 1, url: "https://a.example/1" }),
+        makeTab({ id: 2, url: "https://a.example/2" }),
+      ],
+      { failOn: { groupInvalid: true } },
+    );
+    const result = await groupTabsBySite(invalid, createFakeTabGroups(invalid));
+    assert.equal(result.created, 0);
+    assert.equal(result.failed, 1);
+  });
+
+  it("running it twice never creates a second group for the same site", async () => {
+    const api = createFakeTabs([
+      makeTab({ id: 1, index: 0, url: "https://a.example/1" }),
+      makeTab({ id: 2, index: 1, url: "https://a.example/2" }),
+    ]);
+    const tabGroups = createFakeTabGroups(api);
+    assert.equal((await groupTabsBySite(api, tabGroups)).created, 1);
+    await api.create({ url: "https://a.example/3" });
+    await api.create({ url: "https://a.example/4" });
+    const second = await groupTabsBySite(api, tabGroups);
+    assert.equal(second.created, 0);
+    assert.equal(second.joined, 2);
+    assert.equal(api.groups.size, 1);
   });
 });
 

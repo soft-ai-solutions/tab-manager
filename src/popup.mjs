@@ -13,6 +13,7 @@ import {
   formatDisplayUrl,
   getSavedSessionsReport,
   groupTabsBySite,
+  planSiteGrouping,
   restoreSavedSession,
   saveTabSession,
   saveSiteGroupsAsBookmarks,
@@ -218,6 +219,13 @@ async function changeBookmarkSyncPreference() {
     writeLocalPreference(BOOKMARK_SYNC_ENABLED_KEY, "false");
     bookmarkSyncStatus.textContent = t("bookmarkOffKept");
     updateBookmarkSyncButton();
+    // Give the optional permission back: while the option is off the
+    // extension cannot touch bookmarks at all.
+    try {
+      await extensionApi.permissions.remove({ permissions: ["bookmarks"] });
+    } catch {
+      // Builds that require the permission up front cannot drop it.
+    }
     return;
   }
 
@@ -252,7 +260,11 @@ async function changeBookmarkSyncPreference() {
 }
 
 async function mirrorSiteBookmarks() {
-  if (!bookmarkSyncToggle.checked || lastSiteBookmarkGroups.length === 0) {
+  if (
+    !bookmarkSyncToggle.checked ||
+    readLocalPreference(BOOKMARK_SYNC_ENABLED_KEY) !== "true" ||
+    lastSiteBookmarkGroups.length === 0
+  ) {
     return;
   }
 
@@ -634,8 +646,19 @@ function renderSiteGroups(groups) {
         `${plural("tabCount", group.tabs.length)} · ${windowLabel(group.windowId)}`,
       ),
       createElement("span", "tab-detail", examples),
-      saveButton,
     );
+    if (group.mergeGroupIds?.length > 0) {
+      item.append(
+        createElement(
+          "span",
+          "tab-detail",
+          plural("siteMergesGroups", group.mergeGroupIds.length + 1),
+        ),
+      );
+    } else if (Number.isInteger(group.groupId)) {
+      item.append(createElement("span", "tab-detail", t("siteJoinsExisting")));
+    }
+    item.append(saveButton);
     siteResults.append(item);
   }
   siteResults.hidden = groups.length === 0;
@@ -705,10 +728,11 @@ function renderNativeGroups(groups, details) {
 }
 
 async function renderAllGroups(tabs) {
-  const candidates = findSiteGroups(tabs);
+  const details = await readGroupDetails();
+  const candidates = planSiteGrouping(tabs, details);
   lastSiteBookmarkGroups = findSiteGroups(tabs, { includeGrouped: true });
   renderSiteGroups(candidates);
-  renderNativeGroups(findNativeTabGroups(tabs), await readGroupDetails());
+  renderNativeGroups(findNativeTabGroups(tabs), details);
   updateBookmarkSyncButton();
   return candidates;
 }
@@ -790,7 +814,11 @@ async function createSiteGroups() {
     const remaining = await renderAllGroups(await queryAllTabs());
     showSiteGroupButton(remaining, true);
     siteStatus.textContent = joinSentences([
-      plural("siteCreated", result.created),
+      result.created > 0 || (result.joined === 0 && result.merged === 0)
+        ? plural("siteCreated", result.created)
+        : "",
+      result.joined > 0 ? plural("siteJoined", result.joined) : "",
+      result.merged > 0 ? plural("siteMerged", result.merged) : "",
       result.failed > 0 ? plural("siteCreateFailed", result.failed) : "",
       result.renameFailed > 0
         ? plural("siteRenameFailed", result.renameFailed)

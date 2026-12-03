@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.7.1] - 2026-12-03
+
+### Fixed
+
+- Group by site created a second group for a site that already had one. Tabs now join the site's existing group (even a single new tab), duplicate groups of the same site in a window are merged into the leftmost one, and groups you named yourself are never touched. Running it again never creates another group for the same site.
+- Turning off "Also copy groups to the bookmarks bar" now gives the bookmarks permission back, so the extension cannot change bookmarks while the option is off. Copying also checks the saved setting, not only the checkbox.
+- The Group by site section explains that a browser can pin new tab groups to the bookmarks bar by itself, and where to switch that off.
+
+### Changed
+
+- The group button now reads "Group N sites", since it can create groups and add tabs to existing ones.
+
 ## [2.7.0] - 2026-11-30
 
 ### Added

@@ -26,7 +26,7 @@ Tab Manager keeps a busy browser under control, without sending anything anywher
 • Group tabs by site in one click, see existing groups with their real names and ungroup them.
 • Close duplicate tabs. Active and pinned tabs are always kept.
 • Close tabs you have not used for a number of days. Active, pinned and sound-playing tabs are never closed, and every close is confirmed by the browser before it is reported.
-• Optional: copy site groups to a folder on your bookmarks bar. Off by default; the bookmarks permission is requested only when you turn it on.
+• Optional: copy site groups to a folder on your bookmarks bar. Off by default; the bookmarks permission is requested only when you turn it on and given back when you turn it off.
 
 Private by design: no account, no server, no analytics, no network requests. Saved items stay in your browser profile.
 
@@ -40,7 +40,7 @@ Sekme Yöneticisi kalabalık bir tarayıcıyı hiçbir yere veri göndermeden d�
 
 • Tüm açık sekmeleri başlık veya adrese göre ara. Aksan ve büyük harf fark etmez. Enter ilk sonuca gider; sekmeyi sonuçtan doğrudan kapatabilirsin.
 • Bir sekmeyi, bütün sekme grubunu veya penceredeki tüm sekmeleri kaydet, sonra aynı ad ve renkle geri aç.
-• Sekmeleri tek tıkla siteye göre grupla, var olan grupları gerçek adlarıyla gör ve ayır.
+• Sekmeleri tek tıkla siteye göre grupla (sitenin grubu varsa sekmeler ona eklenir), var olan grupları gerçek adlarıyla gör ve ayır.
 • Yinelenen sekmeleri kapat. Etkin ve sabitlenmiş sekmeler her zaman korunur.
 • Belirli gündür kullanmadığın sekmeleri kapat. Etkin, sabitlenmiş ve ses çalan sekmeler asla kapatılmaz; her kapanış tarayıcı doğruladıktan sonra bildirilir.
 • İsteğe bağlı: site gruplarını yer işaretleri çubuğundaki bir klasöre kopyala. Varsayılan kapalı; yer işareti izni yalnız açtığında istenir.

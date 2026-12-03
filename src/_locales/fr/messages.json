@@ -313,7 +313,7 @@
     "message": "Regrouper par site"
   },
   "siteNote": {
-    "message": "Regroupe les onglets non groupés et non épinglés d’un même site dans la même fenêtre."
+    "message": "Regroupe les onglets non groupés et non épinglés d’un même site dans la même fenêtre. Si le site a déjà un groupe, les onglets y sont ajoutés."
   },
   "bookmarkToggle": {
     "message": "Copier aussi les groupes dans la barre de favoris"
@@ -442,7 +442,7 @@
     "message": "Aucun onglet non groupé à regrouper."
   },
   "siteCreateButton_one": {
-    "message": "Créer $arg1$ groupe de site",
+    "message": "Regrouper $arg1$ site",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -450,7 +450,7 @@
     }
   },
   "siteCreateButton_other": {
-    "message": "Créer $arg1$ groupes de sites",
+    "message": "Regrouper $arg1$ sites",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -525,10 +525,10 @@
     }
   },
   "siteRetryButton_one": {
-    "message": "Créer le groupe restant"
+    "message": "Regrouper le site restant"
   },
   "siteRetryButton_other": {
-    "message": "Créer les $arg1$ groupes restants",
+    "message": "Regrouper les $arg1$ sites restants",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -900,5 +900,59 @@
   },
   "searchKeysHint": {
     "message": "Entrée ouvre le premier résultat. Les flèches naviguent, Suppr ferme l’onglet choisi."
+  },
+  "siteJoined_one": {
+    "message": "$arg1$ onglet ajouté à son groupe existant.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteJoined_other": {
+    "message": "$arg1$ onglets ajoutés à leurs groupes existants.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteMerged_one": {
+    "message": "$arg1$ groupe en double fusionné.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteMerged_other": {
+    "message": "$arg1$ groupes en double fusionnés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteJoinsExisting": {
+    "message": "Rejoint le groupe existant"
+  },
+  "siteMergesGroups_one": {
+    "message": "$arg1$ groupe de ce site sera fusionné",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteMergesGroups_other": {
+    "message": "$arg1$ groupes de ce site seront fusionnés en un seul",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarkBrowserPins": {
+    "message": "Votre navigateur peut aussi épingler lui-même les nouveaux groupes d’onglets dans la barre de favoris. C’est un réglage du navigateur, pas de cette extension : cherchez « groupes d’onglets » dans ses paramètres pour le désactiver."
   }
 }

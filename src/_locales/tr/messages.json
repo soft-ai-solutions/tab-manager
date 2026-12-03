@@ -313,7 +313,7 @@
     "message": "Siteye göre grupla"
   },
   "siteNote": {
-    "message": "Aynı penceredeki, henüz grupta olmayan ve sabitlenmemiş sekmeleri site adına göre gruplar."
+    "message": "Aynı penceredeki, grupta olmayan ve sabitlenmemiş sekmeleri site adına göre gruplar. Sitenin zaten bir grubu varsa sekmeler o gruba eklenir."
   },
   "bookmarkToggle": {
     "message": "Grupları Yer İşaretleri çubuğuna da kopyala"
@@ -442,7 +442,7 @@
     "message": "Gruplanacak uygun sekme yok."
   },
   "siteCreateButton_one": {
-    "message": "$arg1$ site grubunu oluştur",
+    "message": "$arg1$ siteyi grupla",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -450,7 +450,7 @@
     }
   },
   "siteCreateButton_other": {
-    "message": "$arg1$ site grubunu oluştur",
+    "message": "$arg1$ siteyi grupla",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -525,7 +525,7 @@
     }
   },
   "siteRetryButton_one": {
-    "message": "Kalan $arg1$ grubu oluştur",
+    "message": "Kalan $arg1$ siteyi grupla",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -533,7 +533,7 @@
     }
   },
   "siteRetryButton_other": {
-    "message": "Kalan $arg1$ grubu oluştur",
+    "message": "Kalan $arg1$ siteyi grupla",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -915,5 +915,59 @@
   },
   "searchKeysHint": {
     "message": "Enter ilk sonucu açar. Ok tuşları gezer, Delete seçili sekmeyi kapatır."
+  },
+  "siteJoined_one": {
+    "message": "$arg1$ sekme var olan grubuna eklendi.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteJoined_other": {
+    "message": "$arg1$ sekme var olan gruplarına eklendi.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteMerged_one": {
+    "message": "$arg1$ tekrar eden grup birleştirildi.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteMerged_other": {
+    "message": "$arg1$ tekrar eden grup birleştirildi.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteJoinsExisting": {
+    "message": "Var olan gruba eklenir"
+  },
+  "siteMergesGroups_one": {
+    "message": "Bu sitenin $arg1$ grubu birleştirilecek",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteMergesGroups_other": {
+    "message": "Bu sitenin $arg1$ grubu tek grupta birleştirilecek",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarkBrowserPins": {
+    "message": "Tarayıcınız yeni sekme gruplarını yer işareti çubuğuna kendisi de sabitleyebilir. Bu, uzantının değil tarayıcının ayarıdır: kapatmak için tarayıcı ayarlarında “sekme grupları” diye arayın."
   }
 }

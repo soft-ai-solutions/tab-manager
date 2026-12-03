@@ -106,7 +106,7 @@ export function findSavedSessionsBySearch(sessions, query) {
   });
 }
 
-export function findSiteGroups(tabs, { includeGrouped = false } = {}) {
+function collectSiteTabs(tabs, includeGrouped) {
   const groups = new Map();
 
   for (const tab of tabs) {
@@ -133,16 +133,113 @@ export function findSiteGroups(tabs, { includeGrouped = false } = {}) {
     groups.set(key, group);
   }
 
-  return [...groups.values()]
+  return groups;
+}
+
+function sortByIndex(tabs) {
+  return [...tabs].sort((left, right) => left.index - right.index);
+}
+
+function compareSiteGroups(left, right) {
+  return left.windowId - right.windowId || left.site.localeCompare(right.site);
+}
+
+export function findSiteGroups(tabs, { includeGrouped = false } = {}) {
+  return [...collectSiteTabs(tabs, includeGrouped).values()]
     .filter((group) => group.tabs.length > 1)
-    .map((group) => ({
+    .map((group) => ({ ...group, tabs: sortByIndex(group.tabs) }))
+    .sort(compareSiteGroups);
+}
+
+function normalizeGroupTitle(title) {
+  return typeof title === "string"
+    ? title.trim().toLowerCase().replace(/^www\./, "")
+    : "";
+}
+
+function toGroupDetails(groupDetails) {
+  if (groupDetails instanceof Map) {
+    return groupDetails;
+  }
+  const details = new Map();
+  for (const group of Array.isArray(groupDetails) ? groupDetails : []) {
+    if (Number.isInteger(group?.id)) {
+      details.set(group.id, group);
+    }
+  }
+  return details;
+}
+
+// The site a native group stands for: its title when that is a site name
+// ("github.com"), or, for an untitled group, the one site all its tabs share.
+function getNativeGroupSite(group, details) {
+  const title = normalizeGroupTitle(details.get(group.groupId)?.title);
+  if (title) {
+    return title;
+  }
+  const sites = new Set(group.tabs.map((tab) => getSiteName(tab.url)));
+  return sites.size === 1 && !sites.has(null) ? [...sites][0] : null;
+}
+
+/**
+ * Plans "group by site" so that each site ends up in one group per window:
+ * loose tabs join the site's existing group, duplicate groups of the same
+ * site are merged into the leftmost one, and a new group is created only
+ * when the site has no group yet and at least two loose tabs.
+ * `groupDetails` is a Map or array of tabGroups records ({ id, title }).
+ */
+export function planSiteGrouping(tabs, groupDetails = new Map()) {
+  const details = toGroupDetails(groupDetails);
+  const existing = new Map();
+  for (const group of findNativeTabGroups(tabs)) {
+    const site = getNativeGroupSite(group, details);
+    if (!site) {
+      continue;
+    }
+    const key = `${group.windowId}:${site}`;
+    const list = existing.get(key) || [];
+    list.push(group);
+    existing.set(key, list);
+  }
+
+  const loose = collectSiteTabs(tabs, false);
+  const plan = [];
+
+  for (const [key, groups] of existing) {
+    const [target, ...duplicates] = groups;
+    const looseTabs = loose.get(key)?.tabs ?? [];
+    const duplicateTabs = duplicates.flatMap((group) => group.tabs);
+    if (looseTabs.length === 0 && duplicateTabs.length === 0) {
+      continue;
+    }
+    const site = key.slice(key.indexOf(":") + 1);
+    plan.push({
+      key,
+      windowId: target.windowId,
+      site,
+      groupId: target.groupId,
+      mergeGroupIds: duplicates.map((group) => group.groupId),
+      moveTabIds: [...looseTabs, ...duplicateTabs].map((tab) => tab.id),
+      joinCount: looseTabs.length,
+      tabs: sortByIndex([...target.tabs, ...duplicateTabs, ...looseTabs]),
+    });
+  }
+
+  for (const [key, group] of loose) {
+    if (existing.has(key) || group.tabs.length < 2) {
+      continue;
+    }
+    plan.push({
       ...group,
-      tabs: group.tabs.sort((left, right) => left.index - right.index),
-    }))
-    .sort(
-      (left, right) =>
-        left.windowId - right.windowId || left.site.localeCompare(right.site),
-    );
+      groupId: null,
+      mergeGroupIds: [],
+      moveTabIds: group.tabs.map((tab) => tab.id),
+      joinCount: 0,
+      tabs: sortByIndex(group.tabs),
+    });
+  }
+
+  return plan.sort(compareSiteGroups);
 }
 
 export function findNativeTabGroups(tabs) {
@@ -221,64 +318,92 @@ export async function ungroupTabGroup(tabsApi, groupId) {
   };
 }
 
+async function readTabGroupDetails(tabGroupsApi) {
+  if (typeof tabGroupsApi?.query !== "function") {
+    return new Map();
+  }
+  try {
+    return toGroupDetails(await tabGroupsApi.query({}));
+  } catch {
+    return new Map();
+  }
+}
+
 export async function groupTabsBySite(tabsApi, tabGroupsApi) {
+  const result = {
+    supported: false,
+    created: 0,
+    joined: 0,
+    merged: 0,
+    failed: 0,
+    renameFailed: 0,
+    remaining: [],
+  };
   if (
-    typeof tabsApi.group !== "function" ||
+    typeof tabsApi?.group !== "function" ||
     typeof tabGroupsApi?.update !== "function"
   ) {
-    return {
-      supported: false,
-      created: 0,
-      failed: 0,
-      renameFailed: 0,
-      remaining: [],
-    };
+    return result;
   }
+  result.supported = true;
 
-  const initialTabs = await tabsApi.query({});
-  const candidates = findSiteGroups(initialTabs);
-  let created = 0;
-  let failed = 0;
-  let renameFailed = 0;
-
-  for (const candidate of candidates) {
-    const currentTabs = await tabsApi.query({});
-    const currentGroup = findSiteGroups(currentTabs).find(
-      (group) => group.key === candidate.key,
+  const readPlan = async () =>
+    planSiteGrouping(
+      await tabsApi.query({}),
+      await readTabGroupDetails(tabGroupsApi),
     );
-    if (!currentGroup) {
+
+  for (const candidate of await readPlan()) {
+    // Re-plan before each step: tabs may have moved or closed meanwhile.
+    const current = (await readPlan()).find(
+      (entry) => entry.key === candidate.key,
+    );
+    if (!current) {
+      continue;
+    }
+
+    if (current.groupId !== null) {
+      try {
+        await tabsApi.group({
+          groupId: current.groupId,
+          tabIds: current.moveTabIds,
+        });
+        result.joined += current.joinCount;
+        result.merged += current.mergeGroupIds.length;
+      } catch {
+        result.failed += 1;
+      }
       continue;
     }
 
     let groupId;
     try {
       groupId = await tabsApi.group({
-        tabIds: currentGroup.tabs.map((tab) => tab.id),
-        createProperties: { windowId: currentGroup.windowId },
+        tabIds: current.moveTabIds,
+        createProperties: { windowId: current.windowId },
       });
-      created += 1;
     } catch {
-      failed += 1;
+      result.failed += 1;
       continue;
     }
+    if (!Number.isInteger(groupId) || groupId < 0) {
+      result.failed += 1;
+      continue;
+    }
+    result.created += 1;
 
     try {
       await tabGroupsApi.update(groupId, {
-        title: currentGroup.site,
+        title: current.site,
         color: "blue",
       });
     } catch {
-      renameFailed += 1;
+      result.renameFailed += 1;
     }
   }
 
-  return {
-    supported: true,
-    created,
-    failed,
-    renameFailed,
-    remaining: findSiteGroups(await tabsApi.query({})),
-  };
+  result.remaining = await readPlan();
+  return result;
 }
 
 export function isBookmarkFolder(node) {

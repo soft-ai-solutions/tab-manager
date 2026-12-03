@@ -170,7 +170,7 @@
     <body>
         <header>
             <div>
-                <p class="eyebrow">Ekip Kurulum Rehberi · Sürüm 2.7.0</p>
+                <p class="eyebrow">Ekip Kurulum Rehberi · Sürüm 2.7.1</p>
                 <h1>Sekme Yöneticisi</h1>
                 <p>
                     Chrome, Edge, Brave ve Firefox için yerel sekme arama,
@@ -222,8 +222,8 @@
                     <li>
                         Kullandığınız tarayıcıya uygun ZIP’i alın: Chromium
                         tabanlı tarayıcılar için
-                        <code>tab-manager-chromium-2.7.0.zip</code>, Firefox
-                        için <code>tab-manager-firefox-2.7.0.zip</code>.
+                        <code>tab-manager-chromium-2.7.1.zip</code>, Firefox
+                        için <code>tab-manager-firefox-2.7.1.zip</code>.
                     </li>
                     <li>
                         ZIP’i normal bir klasöre tamamen çıkarın. Kurulumda,
@@ -370,7 +370,10 @@
                     <strong>Gruplanmamış sekmeleri tara</strong> düğmesine
                     basın. Yalnızca aynı penceredeki, sabitlenmemiş ve henüz
                     grupta olmayan uygun sekmeler aday listesine gelir. Aday
-                    yoksa boş liste gösterilmez. Yeni grupları oluşturun; mevcut
+                    yoksa boş liste gösterilmez. Sitenin zaten bir grubu varsa
+                    yeni grup açılmaz, sekmeler o gruba eklenir; aynı sitenin
+                    tekrar eden grupları tek grupta birleştirilir. Kendi
+                    adınızı verdiğiniz gruplara dokunulmaz. Yeni grupları oluşturun; mevcut
                     gruplar kendi adı ve rengiyle ayrı listede görünür ve
                     <strong>Grubu ayır</strong> ile tek tek çözülebilir.
                 </p>
@@ -386,7 +389,14 @@
                     eklenir (İngilizce arayüzde
                     <strong>Tab Manager (Extension)</strong>; daha önce
                     oluşturulmuş klasör dil değişse de yeniden kullanılır). Var olan bookmark’lar silinmez; seçeneği kapatmak
-                    yalnızca sonraki kopyalamaları durdurur.
+                    sonraki kopyalamaları durdurur ve bookmark iznini
+                    tarayıcıya geri verir.
+                </p>
+                <p>
+                    Brave ve Chrome, yeni sekme gruplarını yer işareti
+                    çubuğuna kendileri de sabitleyebilir. Bu uzantının değil
+                    tarayıcının ayarıdır: kapatmak için tarayıcı ayarlarında
+                    “sekme grupları” diye arayın.
                 </p>
 
                 <h3>Yinelenen ve eski sekmeler</h3>
@@ -439,7 +449,7 @@
 
         <footer>
             <div>
-                Sekme Yöneticisi 2.7.0 · Yerel paket · Çevrimdışı açılabilir
+                Sekme Yöneticisi 2.7.1 · Yerel paket · Çevrimdışı açılabilir
                 kurulum kılavuzu
             </div>
         </footer>

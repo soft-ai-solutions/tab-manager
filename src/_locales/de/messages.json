@@ -268,7 +268,7 @@
     "message": "Nach Website gruppieren"
   },
   "siteNote": {
-    "message": "Gruppiert ungruppierte, nicht angeheftete Tabs derselben Website im selben Fenster."
+    "message": "Gruppiert ungruppierte, nicht angeheftete Tabs derselben Website im selben Fenster. Hat die Website schon eine Gruppe, kommen die Tabs dort hinein."
   },
   "bookmarkToggle": {
     "message": "Gruppen auch in die Lesezeichenleiste kopieren"
@@ -377,10 +377,10 @@
     "message": "Keine ungruppierten Tabs zum Gruppieren."
   },
   "siteCreateButton_one": {
-    "message": "1 Website-Gruppe erstellen"
+    "message": "1 Website gruppieren"
   },
   "siteCreateButton_other": {
-    "message": "$arg1$ Website-Gruppen erstellen",
+    "message": "$arg1$ Websites gruppieren",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -435,10 +435,10 @@
     }
   },
   "siteRetryButton_one": {
-    "message": "Verbleibende Gruppe erstellen"
+    "message": "Verbleibende Website gruppieren"
   },
   "siteRetryButton_other": {
-    "message": "$arg1$ verbleibende Gruppen erstellen",
+    "message": "$arg1$ verbleibende Websites gruppieren",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -745,5 +745,49 @@
   },
   "searchKeysHint": {
     "message": "Enter öffnet den ersten Treffer. Pfeiltasten wechseln, Entf schließt den gewählten Tab."
+  },
+  "siteJoined_one": {
+    "message": "1 Tab zur bestehenden Gruppe hinzugefügt."
+  },
+  "siteJoined_other": {
+    "message": "$arg1$ Tabs zu bestehenden Gruppen hinzugefügt.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteMerged_one": {
+    "message": "1 doppelte Gruppe zusammengeführt."
+  },
+  "siteMerged_other": {
+    "message": "$arg1$ doppelte Gruppen zusammengeführt.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteJoinsExisting": {
+    "message": "Kommt in die bestehende Gruppe"
+  },
+  "siteMergesGroups_one": {
+    "message": "$arg1$ Gruppe dieser Website wird zusammengeführt",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteMergesGroups_other": {
+    "message": "$arg1$ Gruppen dieser Website werden zu einer zusammengeführt",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarkBrowserPins": {
+    "message": "Dein Browser kann neue Tabgruppen auch selbst an die Lesezeichenleiste anheften. Das ist eine Browser-Einstellung, nicht diese Erweiterung: Suche in den Browser-Einstellungen nach „Tabgruppen“, um es abzuschalten."
   }
 }

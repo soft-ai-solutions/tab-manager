@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 1 December 2026 · applies to Tab Manager 2.7.0 and later_
+_Last updated: 3 December 2026 · applies to Tab Manager 2.7.1 and later_
 
 Tab Manager does not collect, send, sell or share any data. It has no server, no account, no analytics and makes no network requests.
 
@@ -8,7 +8,7 @@ Tab Manager does not collect, send, sell or share any data. It has no server, no
 
 - **Open tabs** (title, address, window, pinned/active/audible state, last-used time) to search, group, find duplicates and find inactive tabs. This is read on your device when you open the popup and is never stored, except as described below.
 - **Tab groups** (name and colour) to list, save and restore them.
-- **Bookmarks**, only if you turn on "Also copy groups to the bookmarks bar". The extension then reads the bookmarks bar to find or create its own folder and writes bookmarks into it. It never deletes bookmarks.
+- **Bookmarks**, only if you turn on "Also copy groups to the bookmarks bar". The extension then reads the bookmarks bar to find or create its own folder and writes bookmarks into it. It never deletes bookmarks. Turning the option off gives the bookmarks permission back to the browser.
 
 ## What the extension stores
 

@@ -1,6 +1,6 @@
 {
   "name": "tab-manager",
-  "version": "2.7.0",
+  "version": "2.7.1",
   "private": true,
   "description": "Browser extension to search, save, group and clean up open tabs. Local only, no tracking.",
   "license": "MIT",

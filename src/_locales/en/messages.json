@@ -296,7 +296,7 @@
     "message": "Group by site"
   },
   "siteNote": {
-    "message": "Groups ungrouped, unpinned tabs from the same site in the same window."
+    "message": "Groups ungrouped, unpinned tabs from the same site in the same window. If the site already has a group, the tabs join it."
   },
   "bookmarkToggle": {
     "message": "Also copy groups to the bookmarks bar"
@@ -415,11 +415,11 @@
     "message": "No ungrouped tabs to group."
   },
   "siteCreateButton_one": {
-    "message": "Create 1 site group",
+    "message": "Group 1 site",
     "description": "$1 = count"
   },
   "siteCreateButton_other": {
-    "message": "Create $arg1$ site groups",
+    "message": "Group $arg1$ sites",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -483,11 +483,11 @@
     "description": "$1 = count"
   },
   "siteRetryButton_one": {
-    "message": "Create the remaining group",
+    "message": "Group the remaining site",
     "description": "$1 = count"
   },
   "siteRetryButton_other": {
-    "message": "Create the $arg1$ remaining groups",
+    "message": "Group the $arg1$ remaining sites",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -832,5 +832,57 @@
   "searchKeysHint": {
     "message": "Enter opens the first match. Arrow keys move, Delete closes the selected tab.",
     "description": "Keyboard help under the search box"
+  },
+  "siteJoined_one": {
+    "message": "1 tab added to its existing group.",
+    "description": "$1 = count"
+  },
+  "siteJoined_other": {
+    "message": "$arg1$ tabs added to their existing groups.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "siteMerged_one": {
+    "message": "1 duplicate group merged.",
+    "description": "$1 = count"
+  },
+  "siteMerged_other": {
+    "message": "$arg1$ duplicate groups merged.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "siteJoinsExisting": {
+    "message": "Joins the existing group",
+    "description": "Shown under a site whose tabs will join a group that already exists"
+  },
+  "siteMergesGroups_one": {
+    "message": "$arg1$ group with this site will be merged",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = number of groups"
+  },
+  "siteMergesGroups_other": {
+    "message": "$arg1$ groups with this site will be merged into one",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = number of groups"
+  },
+  "bookmarkBrowserPins": {
+    "message": "Your browser can also pin new tab groups to the bookmarks bar by itself. That is a browser setting, not this extension: search for “tab groups” in the browser’s settings to turn it off.",
+    "description": "Explains that pinning tab groups to the bookmarks bar is a browser setting"
   }
 }
