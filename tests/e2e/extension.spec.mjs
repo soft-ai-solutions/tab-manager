@@ -87,6 +87,27 @@ test.describe("search", () => {
       .toBe(true);
   });
 
+  test("Enter works right after typing, before the result list is drawn", async ({ popup, browserApi }) => {
+    const quick = site("quick", "/", "Quick switch target");
+    await browserApi.openTabs([quick, site("other", "/", "Other page")]);
+    // Both events in one step: no time for the delayed search to run in between.
+    await popup
+      .locator("#search-input")
+      .evaluate((input) => {
+        input.value = "quick switch";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      })
+      .catch((error) => {
+        if (!/closed/i.test(String(error))) {
+          throw error;
+        }
+      });
+    await expect
+      .poll(async () => (await browserApi.tabs()).find((tab) => tab.url === quick)?.active)
+      .toBe(true);
+  });
+
   test("arrow keys move from the search box into the results and back", async ({ popup, browserApi }) => {
     await browserApi.openTabs([site("gamma", "/1", "Gamma one"), site("gamma", "/2", "Gamma two")]);
     await popup.locator("#search-input").fill("gamma");
@@ -214,6 +235,44 @@ test.describe("saved tabs and groups", () => {
 });
 
 test.describe("group by site", () => {
+  test("reopens a whole group from the real popup, which closes when another tab is shown", async ({ popup, browserApi }) => {
+    await popup.close();
+    const urls = ["/1", "/2", "/3"].map((path) => site("again", path));
+    // Fake sites are only served to pages the test opened, so the saved tabs fail to load; their order and group count.
+    await browserApi.evaluate(async (list) => {
+      await chrome.storage.local.set({
+        "savedSession:real-popup": {
+          id: "real-popup",
+          kind: "group",
+          title: "Again",
+          color: "green",
+          createdAt: Date.now(),
+          tabs: list.map((url) => ({ title: url, url })),
+        },
+      });
+      await chrome.action.openPopup();
+    }, urls);
+    const popupCount = () =>
+      browserApi.evaluate(() => chrome.extension.getViews({ type: "popup" }).length);
+    await expect
+      .poll(() =>
+        browserApi.evaluate(() => {
+          const [view] = chrome.extension.getViews({ type: "popup" });
+          const button = view?.document.querySelector("#saved-sessions-results .primary-button");
+          button?.click();
+          return Boolean(button);
+        }),
+      )
+      .toBe(true);
+    await expect.poll(popupCount).toBe(0);
+    const reopened = await browserApi.evaluate(async () => {
+      const [group] = await chrome.tabGroups.query({ title: "Again" });
+      const tabs = group ? await chrome.tabs.query({ groupId: group.id }) : [];
+      return { color: group?.color, active: tabs.map((tab) => tab.active) };
+    });
+    expect(reopened).toEqual({ color: "green", active: [true, false, false] });
+  });
+
   test("creates named groups, lists them, saves one, ungroups it and restores it as a group", async ({ popup, browserApi }) => {
     await browserApi.openTabs([
       site("news", "/1", "News one"),

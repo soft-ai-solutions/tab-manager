@@ -66,6 +66,33 @@
         </div>
       </details>
 
+      <details id="capture-panel">
+        <summary data-i18n="capturePanel">Screenshot</summary>
+        <div class="panel-content">
+          <p class="panel-note" data-i18n="captureNote"></p>
+          <button id="capture-full-button" class="primary-button" type="button" data-i18n="captureFull"></button>
+          <button id="capture-visible-button" class="secondary-button" type="button" data-i18n="captureVisible"></button>
+          <div
+            id="capture-progress"
+            class="progress"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            data-i18n-aria-label="captureProgressLabel"
+            hidden
+          ><span></span></div>
+          <button id="capture-cancel-button" class="secondary-button" type="button" data-i18n="captureCancel" hidden></button>
+          <p id="capture-status" class="status" role="status" aria-live="polite"></p>
+          <figure id="capture-result" class="capture-result" hidden>
+            <img id="capture-preview" data-i18n-alt="capturePreviewAlt" alt="" />
+            <figcaption id="capture-details" class="tab-detail"></figcaption>
+            <button id="capture-save-button" class="primary-button" type="button" data-i18n="captureSave"></button>
+            <button id="capture-pdf-button" class="secondary-button" type="button" data-i18n="captureSavePdf"></button>
+            <button id="capture-copy-button" class="secondary-button" type="button" data-i18n="captureCopy"></button>
+          </figure>
+        </div>
+      </details>
+
       <details id="site-panel">
         <summary data-i18n="sitePanel">Group by site</summary>
         <div class="panel-content">

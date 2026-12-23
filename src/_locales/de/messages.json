@@ -3,7 +3,7 @@
     "message": "Tab-Manager"
   },
   "extDescription": {
-    "message": "Offene Tabs durchsuchen, speichern, gruppieren und aufräumen. Alles bleibt auf deinem Gerät."
+    "message": "Offene Tabs durchsuchen, speichern, gruppieren, aufräumen und als Screenshot aufnehmen. Alles bleibt auf deinem Gerät."
   },
   "tagline": {
     "message": "Suchen, ordnen, speichern"
@@ -263,6 +263,94 @@
   },
   "deleteFailed": {
     "message": "Löschen fehlgeschlagen. Versuche es erneut."
+  },
+  "capturePanel": {
+    "message": "Screenshot"
+  },
+  "captureNote": {
+    "message": "Nimmt den Tab auf, in dem du gerade bist. Lass dieses Fenster offen, bis das Bild fertig ist. Das Bild bleibt auf deinem Gerät."
+  },
+  "captureFull": {
+    "message": "Ganze Seite aufnehmen"
+  },
+  "captureVisible": {
+    "message": "Sichtbaren Bereich aufnehmen"
+  },
+  "captureCancel": {
+    "message": "Abbrechen"
+  },
+  "captureProgressLabel": {
+    "message": "Fortschritt der Aufnahme"
+  },
+  "captureWorking": {
+    "message": "Screenshot wird aufgenommen…"
+  },
+  "captureJoining": {
+    "message": "Bild wird zusammengesetzt…"
+  },
+  "captureDone": {
+    "message": "Der Screenshot ist fertig."
+  },
+  "captureTruncated": {
+    "message": "Der Screenshot ist fertig. Die Seite ist sehr lang, deshalb ist nur ihr erster Teil enthalten."
+  },
+  "captureCancelled": {
+    "message": "Aufnahme abgebrochen."
+  },
+  "captureChanged": {
+    "message": "Die Seite oder der Tab hat sich während der Aufnahme geändert. Versuche es noch einmal."
+  },
+  "captureRestricted": {
+    "message": "Der Browser lässt Erweiterungen diese Seite nicht scrollen. Nimm stattdessen den sichtbaren Bereich auf."
+  },
+  "captureFailed": {
+    "message": "Von dieser Seite konnte kein Screenshot aufgenommen werden."
+  },
+  "captureDetails": {
+    "message": "$arg1$ × $arg2$ Pixel",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "capturePreviewAlt": {
+    "message": "Vorschau des Screenshots"
+  },
+  "captureSave": {
+    "message": "Als PNG speichern"
+  },
+  "captureSavePdf": {
+    "message": "Als PDF speichern"
+  },
+  "capturePdfWorking": {
+    "message": "PDF wird erstellt…"
+  },
+  "captureReduced": {
+    "message": "Der Screenshot ist fertig. Die Seite ist sehr lang, deshalb wurde das PNG verkleinert. Das PDF bleibt gestochen scharf."
+  },
+  "capturePdfFailed": {
+    "message": "Das PDF konnte nicht erstellt werden. Versuche es noch einmal oder speichere das Bild als PNG."
+  },
+  "captureSaved": {
+    "message": "Download gestartet: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureCopy": {
+    "message": "Bild kopieren"
+  },
+  "captureCopied": {
+    "message": "Bild kopiert."
+  },
+  "captureCopyFailed": {
+    "message": "Das Bild konnte nicht kopiert werden. Speichere es stattdessen als PNG."
   },
   "sitePanel": {
     "message": "Nach Website gruppieren"

@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.8.0] - 2026-12-23
+
+### Added
+
+- **Screenshot:** a new section in the popup photographs the whole page from top to bottom, or only the visible area. The picture can be saved as PNG or copied. It works on long pages, on web apps that scroll inside a box, and on high-density screens; bars that stay on screen appear once instead of in every part, pictures that load while scrolling are included, and the page is put back exactly as it was, even if the popup closes halfway.
+- **Long pages as PDF:** the picture can be saved as an A4 PDF. It is cut between lines instead of through them, every page keeps the sharpness of the screen, and nothing is uploaded. Pages up to 60,000 pixels long are captured. If the computer stalls during a long capture, it goes on where it was.
+- Two permissions without an install warning: `activeTab` (photograph the tab you are on after you press the button) and `scripting` (scroll that tab for a full-page screenshot).
+
+### Fixed
+
+- Reopening a saved group could stop after the first tab, because the browser closes the popup as soon as another tab becomes active. All tabs are now opened and grouped in the background, and the first one is shown at the end.
+- Pressing `Enter` right after typing in the search box did nothing until the result list appeared. It now opens the first match at once.
+
 ## [2.7.1] - 2026-12-03
 
 ### Fixed

@@ -4,7 +4,7 @@
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "Search, save, group and clean up your open tabs. Everything stays on your device.",
+    "message": "Search, save, group, clean up and screenshot your tabs. Everything stays on your device.",
     "description": "Store/extension description, max 132 chars"
   },
   "tagline": {
@@ -291,6 +291,94 @@
   },
   "deleteFailed": {
     "message": "Could not delete. Try again."
+  },
+  "capturePanel": {
+    "message": "Screenshot"
+  },
+  "captureNote": {
+    "message": "Takes a picture of the tab you are on. Keep this window open until it is ready. The picture stays on your device."
+  },
+  "captureFull": {
+    "message": "Capture the full page"
+  },
+  "captureVisible": {
+    "message": "Capture the visible area"
+  },
+  "captureCancel": {
+    "message": "Cancel"
+  },
+  "captureProgressLabel": {
+    "message": "Screenshot progress"
+  },
+  "captureWorking": {
+    "message": "Taking the screenshot…"
+  },
+  "captureJoining": {
+    "message": "Putting the picture together…"
+  },
+  "captureDone": {
+    "message": "The screenshot is ready."
+  },
+  "captureTruncated": {
+    "message": "The screenshot is ready. The page is very long, so only its first part is included."
+  },
+  "captureCancelled": {
+    "message": "Screenshot cancelled."
+  },
+  "captureChanged": {
+    "message": "The page or tab changed during the screenshot. Try again."
+  },
+  "captureRestricted": {
+    "message": "The browser does not let extensions scroll this page. Try capturing the visible area."
+  },
+  "captureFailed": {
+    "message": "Could not take a screenshot of this page."
+  },
+  "captureDetails": {
+    "message": "$arg1$ × $arg2$ pixels",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "capturePreviewAlt": {
+    "message": "Preview of the screenshot"
+  },
+  "captureSave": {
+    "message": "Save as PNG"
+  },
+  "captureSavePdf": {
+    "message": "Save as PDF"
+  },
+  "capturePdfWorking": {
+    "message": "Making the PDF…"
+  },
+  "captureReduced": {
+    "message": "The screenshot is ready. The page is very long, so the PNG is smaller than the page. The PDF keeps the full sharpness."
+  },
+  "capturePdfFailed": {
+    "message": "Could not make the PDF. Try again, or save the picture as PNG."
+  },
+  "captureSaved": {
+    "message": "Download started: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureCopy": {
+    "message": "Copy picture"
+  },
+  "captureCopied": {
+    "message": "Picture copied."
+  },
+  "captureCopyFailed": {
+    "message": "Could not copy the picture. Save it as PNG instead."
   },
   "sitePanel": {
     "message": "Group by site"

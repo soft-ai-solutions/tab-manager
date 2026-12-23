@@ -3,7 +3,7 @@
     "message": "Sekme Yöneticisi"
   },
   "extDescription": {
-    "message": "Açık sekmeleri ara, kaydet, grupla ve temizle. Her şey cihazında kalır."
+    "message": "Açık sekmeleri ara, kaydet, grupla, temizle ve ekran görüntüsü al. Her şey cihazında kalır."
   },
   "tagline": {
     "message": "Ara, düzenle, kaydet"
@@ -308,6 +308,94 @@
   },
   "deleteFailed": {
     "message": "Kayıt silinemedi. Tekrar deneyin."
+  },
+  "capturePanel": {
+    "message": "Ekran görüntüsü"
+  },
+  "captureNote": {
+    "message": "Açık olan sekmenin görüntüsünü alır. Hazır olana kadar bu pencereyi kapatmayın. Görüntü cihazınızda kalır."
+  },
+  "captureFull": {
+    "message": "Tüm sayfanın görüntüsünü al"
+  },
+  "captureVisible": {
+    "message": "Yalnızca görünen alanı al"
+  },
+  "captureCancel": {
+    "message": "Vazgeç"
+  },
+  "captureProgressLabel": {
+    "message": "Ekran görüntüsü ilerlemesi"
+  },
+  "captureWorking": {
+    "message": "Ekran görüntüsü alınıyor…"
+  },
+  "captureJoining": {
+    "message": "Görüntü birleştiriliyor…"
+  },
+  "captureDone": {
+    "message": "Ekran görüntüsü hazır."
+  },
+  "captureTruncated": {
+    "message": "Ekran görüntüsü hazır. Sayfa çok uzun olduğu için yalnızca ilk bölümü alındı."
+  },
+  "captureCancelled": {
+    "message": "Ekran görüntüsünden vazgeçildi."
+  },
+  "captureChanged": {
+    "message": "Görüntü alınırken sayfa ya da sekme değişti. Yeniden deneyin."
+  },
+  "captureRestricted": {
+    "message": "Tarayıcı, uzantıların bu sayfayı kaydırmasına izin vermiyor. Görünen alanı almayı deneyin."
+  },
+  "captureFailed": {
+    "message": "Bu sayfanın ekran görüntüsü alınamadı."
+  },
+  "captureDetails": {
+    "message": "$arg1$ × $arg2$ piksel",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "capturePreviewAlt": {
+    "message": "Ekran görüntüsünün önizlemesi"
+  },
+  "captureSave": {
+    "message": "PNG olarak kaydet"
+  },
+  "captureSavePdf": {
+    "message": "PDF olarak kaydet"
+  },
+  "capturePdfWorking": {
+    "message": "PDF hazırlanıyor…"
+  },
+  "captureReduced": {
+    "message": "Ekran görüntüsü hazır. Sayfa çok uzun olduğu için PNG küçültüldü. PDF tam netlikte kaydedilir."
+  },
+  "capturePdfFailed": {
+    "message": "PDF hazırlanamadı. Yeniden deneyin ya da görüntüyü PNG olarak kaydedin."
+  },
+  "captureSaved": {
+    "message": "İndirme başladı: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureCopy": {
+    "message": "Görüntüyü kopyala"
+  },
+  "captureCopied": {
+    "message": "Görüntü kopyalandı."
+  },
+  "captureCopyFailed": {
+    "message": "Görüntü kopyalanamadı. PNG olarak kaydedebilirsiniz."
   },
   "sitePanel": {
     "message": "Siteye göre grupla"

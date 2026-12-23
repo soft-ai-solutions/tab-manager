@@ -284,6 +284,34 @@ describe("restoreSavedSession", () => {
     assert.equal(group.color, "red");
   });
 
+  it("switches to the first tab only after every tab is open and grouped", async () => {
+    // The browser closes the popup when the active tab changes, which stops the restore.
+    const tabs = createFakeTabs([]);
+    const groups = createFakeTabGroups(tabs);
+    let renamedBeforeSwitch = false;
+    const update = tabs.update.bind(tabs);
+    tabs.update = (tabId, props) => {
+      renamedBeforeSwitch = groups.calls.length === 1;
+      return update(tabId, props);
+    };
+    await restoreSavedSession(storageWith(groupRecord), tabs, groups, "g");
+    const steps = tabs.calls.filter(([name]) => ["create", "group", "update"].includes(name));
+    assert.deepEqual(
+      steps.map(([name]) => name),
+      ["create", "create", "create", "group", "update"],
+    );
+    assert.ok(steps.slice(0, 3).every(([, props]) => props.active === false));
+    assert.deepEqual(steps.at(-1), ["update", tabs.all[0].id, { active: true }]);
+    assert.equal(renamedBeforeSwitch, true);
+  });
+
+  it("still reports the opened tabs when switching to the first one fails", async () => {
+    const tabs = createFakeTabs([], { failOn: { update: true } });
+    const result = await restoreSavedSession(storageWith(record("t")), tabs, undefined, "t");
+    assert.equal(result.opened, 1);
+    assert.equal(result.failed, 0);
+  });
+
   it("reopens a single tab without grouping", async () => {
     const tabs = createFakeTabs([]);
     const result = await restoreSavedSession(storageWith(record("t")), tabs, undefined, "t");

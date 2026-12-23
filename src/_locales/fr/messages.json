@@ -3,7 +3,7 @@
     "message": "Gestionnaire d’onglets"
   },
   "extDescription": {
-    "message": "Recherchez, enregistrez, regroupez et nettoyez vos onglets ouverts. Tout reste sur votre appareil."
+    "message": "Recherchez, enregistrez, regroupez, nettoyez et capturez vos onglets. Tout reste sur votre appareil."
   },
   "tagline": {
     "message": "Cherchez, organisez, enregistrez"
@@ -308,6 +308,94 @@
   },
   "deleteFailed": {
     "message": "Suppression impossible. Réessayez."
+  },
+  "capturePanel": {
+    "message": "Capture d’écran"
+  },
+  "captureNote": {
+    "message": "Capture l’onglet où vous êtes. Gardez cette fenêtre ouverte jusqu’à la fin. L’image reste sur votre appareil."
+  },
+  "captureFull": {
+    "message": "Capturer la page entière"
+  },
+  "captureVisible": {
+    "message": "Capturer la partie visible"
+  },
+  "captureCancel": {
+    "message": "Annuler"
+  },
+  "captureProgressLabel": {
+    "message": "Progression de la capture"
+  },
+  "captureWorking": {
+    "message": "Capture en cours…"
+  },
+  "captureJoining": {
+    "message": "Assemblage de l’image…"
+  },
+  "captureDone": {
+    "message": "La capture est prête."
+  },
+  "captureTruncated": {
+    "message": "La capture est prête. La page est très longue : seule la première partie est incluse."
+  },
+  "captureCancelled": {
+    "message": "Capture annulée."
+  },
+  "captureChanged": {
+    "message": "La page ou l’onglet a changé pendant la capture. Réessayez."
+  },
+  "captureRestricted": {
+    "message": "Le navigateur n’autorise pas les extensions à faire défiler cette page. Essayez de capturer la partie visible."
+  },
+  "captureFailed": {
+    "message": "Impossible de capturer cette page."
+  },
+  "captureDetails": {
+    "message": "$arg1$ × $arg2$ pixels",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "capturePreviewAlt": {
+    "message": "Aperçu de la capture"
+  },
+  "captureSave": {
+    "message": "Enregistrer en PNG"
+  },
+  "captureSavePdf": {
+    "message": "Enregistrer en PDF"
+  },
+  "capturePdfWorking": {
+    "message": "Création du PDF…"
+  },
+  "captureReduced": {
+    "message": "La capture est prête. La page est très longue : le PNG a été réduit. Le PDF garde toute sa netteté."
+  },
+  "capturePdfFailed": {
+    "message": "Impossible de créer le PDF. Réessayez ou enregistrez l’image en PNG."
+  },
+  "captureSaved": {
+    "message": "Téléchargement lancé : $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureCopy": {
+    "message": "Copier l’image"
+  },
+  "captureCopied": {
+    "message": "Image copiée."
+  },
+  "captureCopyFailed": {
+    "message": "Impossible de copier l’image. Enregistrez-la en PNG."
   },
   "sitePanel": {
     "message": "Regrouper par site"

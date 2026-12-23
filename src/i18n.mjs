@@ -73,15 +73,16 @@ export function formatDateTime(timestamp) {
 }
 
 // Fills static text: data-i18n (textContent), data-i18n-placeholder,
-// data-i18n-aria-label and data-i18n-title.
+// data-i18n-aria-label, data-i18n-title and data-i18n-alt.
 export function localizeDocument(root = document) {
   const attributes = [
     ["i18nPlaceholder", "placeholder"],
     ["i18nAriaLabel", "aria-label"],
     ["i18nTitle", "title"],
+    ["i18nAlt", "alt"],
   ];
   for (const element of root.querySelectorAll(
-    "[data-i18n],[data-i18n-placeholder],[data-i18n-aria-label],[data-i18n-title]",
+    "[data-i18n],[data-i18n-placeholder],[data-i18n-aria-label],[data-i18n-title],[data-i18n-alt]",
   )) {
     if (element.dataset.i18n) {
       element.textContent = t(element.dataset.i18n);

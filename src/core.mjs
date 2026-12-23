@@ -879,13 +879,16 @@ export async function restoreSavedSession(
     throw new Error("Saved session was not found");
   }
 
+  // The browser closes the popup, and stops this code, as soon as another tab
+  // becomes active: open and group everything in the background first and show
+  // the first tab as the very last step.
   const openedTabs = [];
   let failed = 0;
   for (const savedTab of session.tabs) {
     try {
       const openedTab = await tabsApi.create({
         url: savedTab.url,
-        active: openedTabs.length === 0,
+        active: false,
       });
       if (!Number.isInteger(openedTab?.id) || openedTab.id < 0) {
         failed += 1;
@@ -928,6 +931,14 @@ export async function restoreSavedSession(
       } catch {
         groupFailed = true;
       }
+    }
+  }
+
+  if (openedTabs.length > 0) {
+    try {
+      await tabsApi.update(openedTabs[0].id, { active: true });
+    } catch {
+      // The tabs are open; only the switch to the first one failed.
     }
   }
 

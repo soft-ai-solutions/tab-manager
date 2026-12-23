@@ -3,7 +3,7 @@
     "message": "Gestor de pestañas"
   },
   "extDescription": {
-    "message": "Busca, guarda, agrupa y limpia tus pestañas abiertas. Todo se queda en tu dispositivo."
+    "message": "Busca, guarda, agrupa, limpia y captura tus pestañas abiertas. Todo se queda en tu dispositivo."
   },
   "tagline": {
     "message": "Busca, organiza, guarda"
@@ -263,6 +263,94 @@
   },
   "deleteFailed": {
     "message": "No se pudo eliminar. Inténtalo de nuevo."
+  },
+  "capturePanel": {
+    "message": "Captura de pantalla"
+  },
+  "captureNote": {
+    "message": "Captura la pestaña en la que estás. Mantén abierta esta ventana hasta que termine. La imagen se queda en tu dispositivo."
+  },
+  "captureFull": {
+    "message": "Capturar la página completa"
+  },
+  "captureVisible": {
+    "message": "Capturar la parte visible"
+  },
+  "captureCancel": {
+    "message": "Cancelar"
+  },
+  "captureProgressLabel": {
+    "message": "Progreso de la captura"
+  },
+  "captureWorking": {
+    "message": "Haciendo la captura…"
+  },
+  "captureJoining": {
+    "message": "Uniendo la imagen…"
+  },
+  "captureDone": {
+    "message": "La captura está lista."
+  },
+  "captureTruncated": {
+    "message": "La captura está lista. La página es muy larga, así que solo incluye la primera parte."
+  },
+  "captureCancelled": {
+    "message": "Captura cancelada."
+  },
+  "captureChanged": {
+    "message": "La página o la pestaña cambió durante la captura. Inténtalo de nuevo."
+  },
+  "captureRestricted": {
+    "message": "El navegador no permite que las extensiones desplacen esta página. Prueba a capturar la parte visible."
+  },
+  "captureFailed": {
+    "message": "No se pudo capturar esta página."
+  },
+  "captureDetails": {
+    "message": "$arg1$ × $arg2$ píxeles",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "capturePreviewAlt": {
+    "message": "Vista previa de la captura"
+  },
+  "captureSave": {
+    "message": "Guardar como PNG"
+  },
+  "captureSavePdf": {
+    "message": "Guardar como PDF"
+  },
+  "capturePdfWorking": {
+    "message": "Creando el PDF…"
+  },
+  "captureReduced": {
+    "message": "La captura está lista. La página es muy larga, por eso el PNG se ha reducido. El PDF conserva toda la nitidez."
+  },
+  "capturePdfFailed": {
+    "message": "No se pudo crear el PDF. Inténtalo de nuevo o guarda la imagen como PNG."
+  },
+  "captureSaved": {
+    "message": "Descarga iniciada: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureCopy": {
+    "message": "Copiar imagen"
+  },
+  "captureCopied": {
+    "message": "Imagen copiada."
+  },
+  "captureCopyFailed": {
+    "message": "No se pudo copiar la imagen. Guárdala como PNG."
   },
   "sitePanel": {
     "message": "Agrupar por sitio"

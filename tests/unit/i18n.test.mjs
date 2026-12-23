@@ -182,15 +182,17 @@ describe("i18n.mjs", () => {
     const heading = make({ i18n: "extName" });
     const input = make({ i18nPlaceholder: "searchPlaceholder", i18nAriaLabel: "searchLabel" });
     const link = make({ i18nTitle: "saveTab" });
+    const image = make({ i18nAlt: "capturePreviewAlt" });
     const root = {
       documentElement: { lang: "", dir: "" },
-      querySelectorAll: () => [heading, input, link],
+      querySelectorAll: () => [heading, input, link, image],
     };
     localizeDocument(root);
     assert.equal(heading.textContent, "Tab Manager");
     assert.equal(input.attributes.placeholder, "Type a title or address");
     assert.equal(input.attributes["aria-label"], "Search open tabs");
     assert.equal(link.attributes.title, "Save tab");
+    assert.equal(image.attributes.alt, "Preview of the screenshot");
     assert.equal(root.documentElement.lang, "en");
     assert.equal(root.documentElement.dir, "ltr");
   });

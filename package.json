@@ -1,6 +1,6 @@
 {
   "name": "tab-manager",
-  "version": "2.7.1",
+  "version": "2.8.0",
   "private": true,
   "description": "Browser extension to search, save, group and clean up open tabs. Local only, no tracking.",
   "license": "MIT",
@@ -22,7 +22,7 @@
     "lint": "eslint . && npm run lint:firefox",
     "lint:firefox": "node scripts/build.mjs && web-ext lint --source-dir dist/firefox",
     "test": "node --test --test-reporter=spec \"tests/unit/**/*.test.mjs\"",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=90 --test-coverage-functions=90 --test-coverage-branches=80 \"tests/unit/**/*.test.mjs\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-exclude=\"src/capture-page.mjs\" --test-coverage-lines=90 --test-coverage-functions=90 --test-coverage-branches=80 \"tests/unit/**/*.test.mjs\"",
     "test:e2e": "node scripts/build.mjs --e2e && playwright test",
     "check": "npm run lint && npm run test:coverage && npm run test:e2e"
   },

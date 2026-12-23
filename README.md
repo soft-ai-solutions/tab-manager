@@ -1,6 +1,6 @@
 # Tab Manager
 
-Search, save, group and clean up your open browser tabs. Everything stays on your device: no account, no server, no tracking.
+Search, save, group, clean up and screenshot your open browser tabs. Everything stays on your device: no account, no server, no tracking.
 
 Works in **Chrome, Edge, Brave and other Chromium browsers (121+)** and **Firefox (140+)** on Windows, macOS and Linux. The interface follows the browser language: English, Turkish, German, Spanish and French.
 
@@ -12,6 +12,7 @@ Works in **Chrome, Edge, Brave and other Chromium browsers (121+)** and **Firefo
 | --- | --- | --- |
 | **Search** | Finds open tabs in every window by title or address. Ignores case and accents (`cafe` finds `Café`, `istanbul` finds `İstanbul`). `Enter` opens the first match, arrow keys move through results, × or `Delete` closes a tab. The header shows how many tabs and windows are open. | Closing reports success only after the browser confirms it. |
 | **Saved** | Saves a single tab, a whole group or every tab of the current window, and reopens it later as a tab group with the same name and colour. | Only `http`/`https` addresses without a password are saved. Delete asks for a second press. A damaged record never hides the others. |
+| **Screenshot** | Takes a picture of the whole page, from top to bottom, or of the visible area. Save it as a PNG, or as an A4 PDF that keeps very long pages sharp, or copy it. | Starts only when you press the button and only reads the tab you are on. The page is put back exactly as it was. The picture never leaves your device. |
 | **Group by site** | Puts ungrouped tabs of the same site and window into a named tab group. If that site already has a group, the tabs join it, and duplicate groups of one site are merged. Lists existing groups with their real names and colours; each can be ungrouped. | Pinned tabs are never grouped. Groups you named yourself are left alone. |
 | **Bookmarks (optional)** | Copies site groups into a folder on the bookmarks bar. | Off by default; asks for the bookmarks permission only when you turn it on and gives it back when you turn it off. Never deletes bookmarks; running it twice adds nothing twice. Group chips the browser itself pins to the bookmarks bar are a browser setting, not this extension. |
 | **Duplicates** | Finds tabs with the same address (ignoring `#fragment`) and closes the extra copies. | Active and pinned tabs are always kept. Each tab is re-checked right before it is closed. |
@@ -47,9 +48,11 @@ Load `dist/chromium` (or `src/` directly) as an unpacked extension, or `dist/fir
 | `tabs` | Read tab titles and addresses for search, duplicates, inactive tabs and grouping; activate, open and close tabs you choose. |
 | `tabGroups` | Create, name, colour and ungroup tab groups. |
 | `storage` | Keep your saved tabs and groups in the browser profile. |
+| `activeTab` | Photograph the tab you opened the popup on, only after you press a screenshot button. |
+| `scripting` | Scroll that one tab for a full-page screenshot and put it back afterwards. |
 | `bookmarks` (optional) | Only when you turn on "Also copy groups to the bookmarks bar". |
 
-No host permissions, no content scripts, no background worker, no remote code, no network requests. Details: [PRIVACY.md](PRIVACY.md).
+No host permissions, no content scripts that run on their own, no background worker, no remote code, no network requests. Details: [PRIVACY.md](PRIVACY.md).
 
 ## Development
 

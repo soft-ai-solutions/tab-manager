@@ -82,7 +82,7 @@ describe("popup wiring", () => {
     assert.doesNotMatch(popupHtml, /<script(?![^>]*src="popup\.mjs")/);
     assert.doesNotMatch(popupHtml, /https?:\/\//);
     assert.doesNotMatch(popupHtml, /\son[a-z]+=/i, "inline event handler");
-    for (const file of ["src/popup.mjs", "src/core.mjs", "src/i18n.mjs"]) {
+    for (const file of ["src/popup.mjs", "src/core.mjs", "src/i18n.mjs", "src/capture.mjs", "src/capture-page.mjs"]) {
       const source = read(file);
       assert.doesNotMatch(source, /innerHTML|outerHTML|insertAdjacentHTML|eval\(|new Function/, file);
       assert.doesNotMatch(source, /console\.|debugger/, file);
@@ -101,7 +101,7 @@ describe("popup wiring", () => {
 describe("manifest", () => {
   it("is Manifest V3 with the smallest permission set", () => {
     assert.equal(manifest.manifest_version, 3);
-    assert.deepEqual(manifest.permissions, ["tabs", "tabGroups", "storage"]);
+    assert.deepEqual(manifest.permissions, ["tabs", "tabGroups", "storage", "activeTab", "scripting"]);
     assert.deepEqual(manifest.optional_permissions, ["bookmarks"]);
     assert.equal(manifest.host_permissions, undefined);
     assert.equal(manifest.content_scripts, undefined);
@@ -166,10 +166,12 @@ describe("browser-specific manifests", () => {
     assert.ok(manifest.key, "source manifest is untouched");
   });
 
-  it("the test build grants bookmarks up front and nothing else", () => {
+  it("only the test build gets bookmarks and site access up front", () => {
     const testing = e2eManifest(manifest);
-    assert.deepEqual(testing.permissions, ["tabs", "tabGroups", "storage", "bookmarks"]);
+    assert.deepEqual(testing.permissions, ["tabs", "tabGroups", "storage", "activeTab", "scripting", "bookmarks"]);
     assert.deepEqual(testing.optional_permissions, []);
+    assert.deepEqual(testing.host_permissions, ["<all_urls>"]);
+    assert.equal(firefoxManifest(manifest).host_permissions, undefined);
   });
 });
 

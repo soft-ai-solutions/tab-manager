@@ -23,6 +23,7 @@ Tab Manager keeps a busy browser under control, without sending anything anywher
 
 • Search every open tab by title or address. Accents and capital letters do not matter. Press Enter to jump to the first match, or close a tab right from the results.
 • Save a tab, a whole tab group or every tab in the window, and reopen it later with the same name and colour.
+• Take a screenshot of the whole page, from top to bottom, or of the visible area. Save it as a PNG, or as an A4 PDF that keeps very long pages sharp, or copy it.
 • Group tabs by site in one click, see existing groups with their real names and ungroup them.
 • Close duplicate tabs. Active and pinned tabs are always kept.
 • Close tabs you have not used for a number of days. Active, pinned and sound-playing tabs are never closed, and every close is confirmed by the browser before it is reported.
@@ -63,6 +64,8 @@ Find, organise, save and close the user's open browser tabs.
 | tabs | `Reads tab titles and addresses to search open tabs, find duplicates and inactive tabs, and group tabs by site; activates, opens and closes only the tabs the user chooses.` |
 | tabGroups | `Creates, names, colours and ungroups tab groups when the user groups tabs by site or restores a saved group.` |
 | storage | `Stores the tabs and groups the user explicitly saves, locally in the browser profile.` |
+| activeTab | `Takes a picture of the current tab, only when the user presses a screenshot button in the popup.` |
+| scripting | `Scrolls the current tab step by step for a full-page screenshot and restores its position and styles afterwards. Only packaged code is used.` |
 | bookmarks (optional) | `Requested only when the user turns on copying site groups to the bookmarks bar; writes bookmarks into the extension's own folder and never deletes bookmarks.` |
 | Remote code | `No, I am not using remote code.` |
 

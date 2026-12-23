@@ -20,6 +20,18 @@ import {
   summarizeTabs,
   ungroupTabGroup,
 } from "./core.mjs";
+import {
+  canvasToBlob,
+  captureFileName,
+  captureFullPage,
+  captureVisibleArea,
+  composeImage,
+  dataUrlToBlob,
+  describePicture,
+  describeScreen,
+  findCaptureTab,
+} from "./capture.mjs";
+import { buildPdf } from "./pdf.mjs";
 import { formatDateTime, localizeDocument, plural, t } from "./i18n.mjs";
 
 const extensionApi = globalThis.browser ?? globalThis.chrome;
@@ -35,6 +47,17 @@ const savedSessionsPanel = $("#saved-sessions-panel");
 const savedSessionsSearchInput = $("#saved-sessions-search");
 const savedSessionsStatus = $("#saved-sessions-status");
 const savedSessionsResults = $("#saved-sessions-results");
+const captureFullButton = $("#capture-full-button");
+const captureVisibleButton = $("#capture-visible-button");
+const captureCancelButton = $("#capture-cancel-button");
+const captureProgress = $("#capture-progress");
+const captureStatus = $("#capture-status");
+const captureResult = $("#capture-result");
+const capturePreview = $("#capture-preview");
+const captureDetails = $("#capture-details");
+const captureSaveButton = $("#capture-save-button");
+const capturePdfButton = $("#capture-pdf-button");
+const captureCopyButton = $("#capture-copy-button");
 const siteScanButton = $("#site-scan-button");
 const siteStatus = $("#site-status");
 const siteResults = $("#site-results");
@@ -472,6 +495,193 @@ async function removeSavedSessionFromPopup(session, button) {
   }
 }
 
+// ---------- screenshot ----------
+
+let captureAbort = null;
+let capturedImage = null;
+
+function setCaptureBusy(isBusy) {
+  captureFullButton.disabled = isBusy;
+  captureVisibleButton.disabled = isBusy;
+  capturePdfButton.disabled = isBusy;
+  if (!isBusy) {
+    captureProgress.hidden = true;
+    captureCancelButton.hidden = true;
+  }
+}
+
+function showCaptureProgress(fraction) {
+  const percent = String(Math.round(fraction * 100));
+  captureProgress.setAttribute("aria-valuenow", percent);
+  captureProgress.style.setProperty("--done", `${percent}%`);
+}
+
+function clearCapturedImage() {
+  captureResult.hidden = true;
+  capturePreview.removeAttribute("src");
+  if (capturedImage) {
+    URL.revokeObjectURL(capturedImage.url);
+    if (capturedImage.pdfUrl) {
+      URL.revokeObjectURL(capturedImage.pdfUrl);
+    }
+    capturedImage = null;
+  }
+}
+
+async function showCapturedImage({ blob, picture, reduced = false }, tab) {
+  const url = URL.createObjectURL(blob);
+  const date = new Date();
+  capturedImage = {
+    blob,
+    url,
+    picture,
+    date,
+    title: tab.title || tab.url || "",
+    name: captureFileName(tab.url, date),
+    pdfName: captureFileName(tab.url, date, "pdf"),
+    pdfUrl: "",
+  };
+  capturePreview.src = url;
+  await capturePreview.decode();
+  captureDetails.textContent = t(
+    "captureDetails",
+    capturePreview.naturalWidth,
+    capturePreview.naturalHeight,
+  );
+  capturedImage.picture ??= describeScreen({
+    shot: url,
+    width: capturePreview.naturalWidth / devicePixelRatio,
+    height: capturePreview.naturalHeight / devicePixelRatio,
+  });
+  captureResult.hidden = false;
+  capturePdfButton.disabled = false;
+  (reduced ? capturePdfButton : captureSaveButton).focus();
+}
+
+async function takeFullPage(tab) {
+  captureAbort = new AbortController();
+  captureStatus.textContent = t("captureWorking");
+  showCaptureProgress(0);
+  captureProgress.hidden = false;
+  captureCancelButton.hidden = false;
+  const capture = await captureFullPage({
+    tabs: extensionApi.tabs,
+    scripting: extensionApi.scripting,
+    tab,
+    signal: captureAbort.signal,
+    onProgress: showCaptureProgress,
+  });
+  captureCancelButton.hidden = true;
+  captureStatus.textContent = t("captureJoining");
+  const picture = describePicture(capture);
+  const { canvas, reduced } = await composeImage(picture);
+  const blob = await canvasToBlob(canvas);
+  return { blob, picture, reduced, truncated: capture.truncated };
+}
+
+async function takeVisibleArea(tab) {
+  captureStatus.textContent = t("captureWorking");
+  const blob = dataUrlToBlob(
+    await captureVisibleArea({ tabs: extensionApi.tabs, tab }),
+  );
+  return { blob, truncated: false };
+}
+
+function captureErrorText(error, isFullPage) {
+  switch (error?.code) {
+    case "cancelled":
+      return t("captureCancelled");
+    case "changed":
+      return t("captureChanged");
+    case "restricted":
+      return isFullPage ? t("captureRestricted") : t("captureFailed");
+    default:
+      return t("captureFailed");
+  }
+}
+
+async function runCapture(isFullPage) {
+  setCaptureBusy(true);
+  clearCapturedImage();
+  try {
+    const tab = await findCaptureTab(extensionApi.tabs);
+    const result = isFullPage
+      ? await takeFullPage(tab)
+      : await takeVisibleArea(tab);
+    await showCapturedImage(result, tab);
+    captureStatus.textContent = result.truncated
+      ? t("captureTruncated")
+      : t(result.reduced ? "captureReduced" : "captureDone");
+  } catch (error) {
+    clearCapturedImage();
+    captureStatus.textContent = captureErrorText(error, isFullPage);
+  } finally {
+    captureAbort = null;
+    setCaptureBusy(false);
+  }
+}
+
+function cancelCapture() {
+  captureAbort?.abort();
+  captureCancelButton.hidden = true;
+}
+
+function downloadFile(url, name) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  captureStatus.textContent = t("captureSaved", name);
+}
+
+function saveCapturedImage() {
+  if (capturedImage) {
+    downloadFile(capturedImage.url, capturedImage.name);
+  }
+}
+
+async function saveCapturedPdf() {
+  if (!capturedImage) {
+    return;
+  }
+  const image = capturedImage;
+  if (!image.pdfUrl) {
+    setCaptureBusy(true);
+    captureStatus.textContent = t("capturePdfWorking");
+    showCaptureProgress(0);
+    captureProgress.hidden = false;
+    try {
+      const { blob } = await buildPdf(image.picture, {
+        title: image.title,
+        date: image.date,
+        onProgress: showCaptureProgress,
+      });
+      image.pdfUrl = URL.createObjectURL(blob);
+    } catch {
+      captureStatus.textContent = t("capturePdfFailed");
+      return;
+    } finally {
+      setCaptureBusy(false);
+      capturePdfButton.focus();
+    }
+  }
+  downloadFile(image.pdfUrl, image.pdfName);
+}
+
+async function copyCapturedImage() {
+  if (!capturedImage) {
+    return;
+  }
+  try {
+    await navigator.clipboard.write([
+      new ClipboardItem({ "image/png": capturedImage.blob }),
+    ]);
+    captureStatus.textContent = t("captureCopied");
+  } catch {
+    captureStatus.textContent = t("captureCopyFailed");
+  }
+}
+
 // ---------- search ----------
 
 async function openTab(tabId) {
@@ -578,12 +788,26 @@ async function closeTabFromSearch(tabId) {
   searchStatus.textContent = `${outcome} ${searchStatus.textContent}`;
 }
 
+async function openFirstMatch() {
+  const query = searchInput.value.trim();
+  if (firstSearchMatchId === null && query) {
+    // Enter came before the delayed search ran: search now.
+    clearTimeout(searchTimer);
+    const request = ++searchRequest;
+    await renderSearch(request, query);
+    if (request !== searchRequest) {
+      return;
+    }
+  }
+  if (firstSearchMatchId !== null) {
+    await openTab(firstSearchMatchId);
+  }
+}
+
 function handleSearchKeys(event) {
   if (event.key === "Enter" && !event.isComposing) {
     event.preventDefault();
-    if (firstSearchMatchId !== null) {
-      openTab(firstSearchMatchId);
-    }
+    void openFirstMatch();
   } else if (event.key === "ArrowDown") {
     const first = searchResults.querySelector(".tab-result");
     if (first) {
@@ -1120,6 +1344,12 @@ for (const details of document.querySelectorAll("details[id]")) {
 }
 // The popup can close before a queued "toggle" event runs: save once more on the way out.
 window.addEventListener("pagehide", rememberOpenPanels);
+captureFullButton.addEventListener("click", () => runCapture(true));
+captureVisibleButton.addEventListener("click", () => runCapture(false));
+captureCancelButton.addEventListener("click", cancelCapture);
+captureSaveButton.addEventListener("click", saveCapturedImage);
+capturePdfButton.addEventListener("click", saveCapturedPdf);
+captureCopyButton.addEventListener("click", copyCapturedImage);
 bookmarkSyncButton.addEventListener("click", mirrorSiteBookmarks);
 siteScanButton.addEventListener("click", scanSites);
 siteGroupButton.addEventListener("click", createSiteGroups);

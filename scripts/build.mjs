@@ -2,7 +2,7 @@
 // Builds browser-specific packages from src/ with no third-party tools.
 //
 //   node scripts/build.mjs          -> dist/chromium, dist/firefox and three ZIPs
-//   node scripts/build.mjs --e2e    -> also dist/e2e-chromium (bookmarks granted up front, for tests only)
+//   node scripts/build.mjs --e2e    -> also dist/e2e-chromium (bookmarks and site access granted up front, for tests only)
 //
 // ZIPs are deterministic: same sources, same bytes.
 import fs from "node:fs";
@@ -61,6 +61,8 @@ export function firefoxManifest(source) {
 export function e2eManifest(source) {
   const manifest = chromiumManifest(source);
   manifest.permissions = [...manifest.permissions, "bookmarks"];
+  // Tests open the popup as a page, so no toolbar click grants "activeTab".
+  manifest.host_permissions = ["<all_urls>"];
   manifest.optional_permissions = (manifest.optional_permissions || []).filter(
     (permission) => permission !== "bookmarks",
   );
