@@ -10,3 +10,26 @@ coverage/
 *.xpi
 .env
 .env.*
+
+# Secret files never go into git
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.secrets/
+.secret-env
+*-deploy.env
+.ops-credentials*
+ops-credentials*
+DEPLOY.local.md
+*.key
+*.p12
+*.p8
+*.pfx
+*.ppk
+*.jks
+*.keystore
+*.mobileprovision
+key.properties
+keystore.properties
+*.tfstate
+*.tfstate.*
