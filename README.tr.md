@@ -6,6 +6,8 @@ Açık tarayıcı sekmelerinizi arayın, kaydedin, gruplayın ve temizleyin, kul
 
 [English README](README.md)
 
+![Sekme Yöneticisi: bir sözcük yazın, aradığınız açık sekmeyi bulun](docs/media/tab-manager-tr.webp)
+
 ## Özellikler
 
 - **Arama:** tüm pencerelerdeki sekmeleri başlık veya adrese göre bulur. Büyük/küçük harf ve aksan farkını yok sayar (`istanbul` yazınca `İstanbul` bulunur). `Enter` ilk sonucu açar, ok tuşları sonuçlarda gezer, × veya `Delete` sekmeyi kapatır. Üstte kaç sekme ve pencere açık olduğu görünür.

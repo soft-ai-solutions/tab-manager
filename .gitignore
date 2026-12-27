@@ -33,3 +33,4 @@ key.properties
 keystore.properties
 *.tfstate
 *.tfstate.*
+builds/

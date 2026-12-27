@@ -6,6 +6,8 @@ Works in **Chrome, Edge, Brave and other Chromium browsers (121+)** and **Firefo
 
 [Türkçe README](README.tr.md)
 
+![Tab Manager: type a word and find the open tab you are looking for](docs/media/tab-manager-en.webp)
+
 ## Features
 
 | | What it does | Safety rules |
