@@ -611,4 +611,29 @@ test.describe("cleanup", () => {
     await expect(popup.locator("#inactive-close-button")).toBeHidden();
     expect((await browserApi.webTabs()).map((tab) => tab.title)).toEqual(["Recent page"]);
   });
+
+  test("a list of a thousand tabs is complete, and only the rows near the window cost time", async ({ popup }) => {
+    await popup.evaluate(() => {
+      const lastAccessed = Date.now() - 90 * 24 * 60 * 60 * 1000;
+      const tabs = Array.from({ length: 1000 }, (_, n) => ({
+        id: 5000 + n, windowId: 1, index: n, title: `Old page ${n}`, url: `https://old.test/${n}`, active: false, pinned: false, audible: false, lastAccessed,
+      }));
+      chrome.tabs.query = async () => tabs;
+    });
+    await openPanel(popup, "inactive-panel");
+    await popup.locator("#days-input").fill("30");
+    await popup.getByRole("button", { name: msg("staleScan"), exact: true }).click();
+    const rows = popup.locator("#inactive-results > li");
+    await expect(rows).toHaveCount(1000);
+    const lazy = () => rows.evaluateAll((list) => list.filter((row) => getComputedStyle(row).contentVisibility === "auto").length);
+    expect(await lazy()).toBe(980);
+
+    const last = rows.last().getByRole("button");
+    await last.focus();
+    await expect(last).toBeInViewport();
+    expect(await lazy(), "the row with the focus shows its whole outline").toBe(979);
+    await expect(rows.last().locator("strong")).toHaveText("Old page 999");
+    await expect(rows.last()).toContainText("old.test/999");
+    expect((await rows.last().boundingBox()).height).toBeGreaterThan(50);
+  });
 });

@@ -52,6 +52,60 @@ Tasarım gereği gizli: hesap yok, sunucu yok, analiz yok, ağ isteği yok. Kay�
 Türkçe, İngilizce, Almanca, İspanyolca ve Fransızca. Açık ve koyu tema. Klavye kısayolu Alt+Shift+K.
 ```
 
+## Detailed description (German)
+
+```
+Tab-Manager bringt Ordnung in einen vollen Browser, ohne irgendetwas irgendwohin zu senden.
+
+• Durchsuche alle offenen Tabs nach Titel oder Adresse. Akzente und Großschreibung spielen keine Rolle. Mit Enter springst du zum ersten Treffer, und du kannst einen Tab direkt in den Ergebnissen schließen.
+• Speichere einen Tab, eine ganze Tabgruppe oder alle Tabs im Fenster und öffne sie später mit demselben Namen und derselben Farbe wieder.
+• Gruppiere Tabs mit einem Klick nach Website, sieh vorhandene Gruppen mit ihren echten Namen und löse sie wieder auf.
+• Schließe doppelte Tabs. Der aktuelle Tab und angeheftete Tabs bleiben immer erhalten.
+• Schließe Tabs, die du seit einer bestimmten Zahl von Tagen nicht benutzt hast. Der aktuelle Tab, angeheftete Tabs und Tabs mit Ton werden nie geschlossen, und jedes Schließen wird erst gemeldet, wenn der Browser es bestätigt hat.
+• Speicher freigeben: Lege Websites schlafen, die du seit 30 Minuten nicht benutzt hast. Sie bleiben in der Tableiste und laden neu, wenn du sie öffnest. Angeheftete Tabs und Tabs mit Ton bleiben wach.
+• Auf Wunsch: Kopiere Website-Gruppen in einen Ordner in deiner Lesezeichenleiste. Das ist zunächst aus; die Berechtigung für Lesezeichen wird erst beim Einschalten angefragt und beim Ausschalten zurückgegeben.
+
+Privat: kein Konto, kein Server, keine Analyse, keine Netzwerkanfragen. Gespeichertes bleibt in deinem Browserprofil.
+
+Auf Deutsch, Englisch, Türkisch, Spanisch und Französisch. Helles und dunkles Design. Tastenkürzel Alt+Shift+K.
+```
+
+## Detailed description (French)
+
+```
+Gestionnaire d’onglets met de l’ordre dans un navigateur chargé, sans rien envoyer nulle part.
+
+• Recherchez parmi tous les onglets ouverts par titre ou par adresse. Les accents et les majuscules ne comptent pas. Entrée ouvre le premier résultat, et vous pouvez fermer un onglet directement depuis les résultats.
+• Enregistrez un onglet, tout un groupe ou tous les onglets de la fenêtre, puis rouvrez-les plus tard avec le même nom et la même couleur.
+• Regroupez les onglets par site en un clic, retrouvez les groupes existants avec leur vrai nom et dissociez-les.
+• Fermez les onglets en double. L’onglet actuel et les onglets épinglés sont toujours conservés.
+• Fermez les onglets inutilisés depuis un certain nombre de jours. L’onglet actuel, les onglets épinglés et ceux qui émettent du son ne sont jamais fermés, et chaque fermeture n’est annoncée qu’une fois confirmée par le navigateur.
+• Libérez de la mémoire : mettez en veille les sites inutilisés depuis 30 minutes. Ils restent dans la barre d’onglets et se rechargent quand vous les ouvrez. Les onglets épinglés et ceux qui émettent du son restent actifs.
+• En option : copiez les groupes par site dans un dossier de votre barre de favoris. Désactivé au départ ; l’autorisation des favoris n’est demandée qu’à l’activation, et rendue à la désactivation.
+
+Privé : pas de compte, pas de serveur, pas de statistiques, aucune requête réseau. Vos enregistrements restent dans votre profil de navigateur.
+
+En français, anglais, turc, allemand et espagnol. Thèmes clair et sombre. Raccourci clavier Alt+Shift+K.
+```
+
+## Detailed description (Spanish)
+
+```
+Gestor de pestañas pone orden en un navegador lleno sin enviar nada a ninguna parte.
+
+• Busca entre todas las pestañas abiertas por título o dirección. No importan los acentos ni las mayúsculas. Pulsa Intro para ir al primer resultado o cierra una pestaña desde los propios resultados.
+• Guarda una pestaña, un grupo entero o todas las pestañas de la ventana y vuelve a abrirlas más tarde con el mismo nombre y color.
+• Agrupa las pestañas por sitio con un clic, mira los grupos existentes con su nombre real y desagrúpalos.
+• Cierra las pestañas duplicadas. La pestaña actual y las fijadas se conservan siempre.
+• Cierra las pestañas que no has usado en cierto número de días. La pestaña actual, las fijadas y las que tienen sonido no se cierran nunca, y cada cierre se comunica solo cuando el navegador lo confirma.
+• Libera memoria: suspende los sitios que no has usado en 30 minutos. Se quedan en la barra de pestañas y se vuelven a cargar al abrirlos. Las pestañas fijadas y las que tienen sonido siguen activas.
+• Opcional: copia los grupos por sitio a una carpeta de tu barra de marcadores. Viene desactivado; el permiso de marcadores se pide solo al activarlo y se devuelve al desactivarlo.
+
+Privado: sin cuenta, sin servidor, sin estadísticas y sin conexiones de red. Lo que guardas se queda en tu perfil del navegador.
+
+En español, inglés, turco, alemán y francés. Temas claro y oscuro. Atajo de teclado Alt+Shift+K.
+```
+
 ## Single purpose (Chrome Web Store)
 
 ```
@@ -70,7 +124,7 @@ Find, organise, save, put to sleep and close the user's open browser tabs.
 
 ## Data usage (Chrome Web Store privacy tab)
 
-- Data collected: **none of the listed types**. Tick no boxes.
+- Data types: tick **Web history** only (titles and addresses of open tabs, handled on the device). The official [user data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq) (item 3) asks for this even when data never leaves the device.
 - Certify all three statements (not sold, not used for unrelated purposes, not used for creditworthiness).
 - Privacy policy URL: `https://github.com/soft-ai-solutions/tab-manager/blob/main/PRIVACY.md`
 
@@ -81,6 +135,6 @@ Find, organise, save, put to sleep and close the user's open browser tabs.
 - Minimum Firefox: 140.
 - Platforms: tick **Firefox (desktop)** only. Do not tick Firefox for Android: it has no tab groups or windows API and the extension is not tested there. `web-ext lint` shows one warning about Android for this reason; it is expected.
 
-## Screenshots
+## Pictures
 
-Chrome Web Store needs at least one 1280×800 or 640×400 screenshot; AMO accepts any size. Suggested set: search results, Saved list, Group by site with existing groups, duplicate scan, inactive tabs, dark theme.
+Chrome Web Store: up to five of 1280×800, a small tile of 440×280 and a marquee of 1400×560. Edge: the same pictures and a 300×300 logo. AMO accepts any size. Three pictures exist in each of the five languages: search, saved tabs, sleeping tabs. The one of the search is also at the top of the README.

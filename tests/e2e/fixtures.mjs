@@ -110,7 +110,7 @@ export const test = base.extend({
     });
     await page.setViewportSize({ width: 360, height: 600 });
     await page.goto(`chrome-extension://${extensionId}/popup.html`);
-    await expect(page.locator("h1")).toHaveText(MESSAGES.extName.message);
+    await expect(page.locator("h1")).toHaveText(MESSAGES.appName.message);
     page.reload = async () => {
       await page.goto(`chrome-extension://${extensionId}/popup.html`);
     };

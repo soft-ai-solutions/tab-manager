@@ -1,7 +1,11 @@
 {
   "extName": {
+    "message": "Tab Manager: Save, Group & Sleep Tabs",
+    "description": "Name in the stores and in the list of extensions, max 45 chars"
+  },
+  "appName": {
     "message": "Tab Manager",
-    "description": "Extension name"
+    "description": "Short name: the popup and the icon's tooltip"
   },
   "extDescription": {
     "message": "Search, save, group and clean up your tabs, and put unused ones to sleep to free memory. Everything stays on your device.",

@@ -11,6 +11,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 
 - The screenshot has its own extension now: [Pagepic](https://github.com/soft-ai-solutions/pagepic). People who used an earlier version see one short note about it.
+- Long lists answer faster: in a browser with a thousand tabs only the rows near the window are laid out.
+- In the stores the name now says what it does: "Tab Manager: Save, Group & Sleep Tabs". The popup keeps the short name.
 - Two permissions fewer: `activeTab` and `scripting` are gone. Tab Manager can no longer run anything inside a page.
 
 ## [2.9.0] - 2026-12-27
