@@ -3,7 +3,7 @@
     "message": "Gestionnaire d’onglets"
   },
   "extDescription": {
-    "message": "Recherchez, enregistrez, regroupez, nettoyez et capturez vos onglets. Tout reste sur votre appareil."
+    "message": "Recherchez, enregistrez, regroupez, nettoyez vos onglets et mettez en veille les inutilisés. Tout reste sur votre appareil."
   },
   "tagline": {
     "message": "Cherchez, organisez, enregistrez"
@@ -309,105 +309,11 @@
   "deleteFailed": {
     "message": "Suppression impossible. Réessayez."
   },
-  "capturePanel": {
-    "message": "Capture d’écran"
-  },
-  "captureNote": {
-    "message": "Capture l’onglet où vous êtes. Gardez cette fenêtre ouverte jusqu’à la fin. L’image reste sur votre appareil."
-  },
-  "captureFull": {
-    "message": "Capturer la page entière"
-  },
-  "captureVisible": {
-    "message": "Capturer la partie visible"
-  },
-  "captureCancel": {
-    "message": "Annuler"
-  },
-  "captureProgressLabel": {
-    "message": "Progression de la capture"
-  },
-  "captureWorking": {
-    "message": "Capture en cours…"
-  },
-  "captureJoining": {
-    "message": "Assemblage de l’image…"
-  },
-  "captureDone": {
-    "message": "La capture est prête."
-  },
-  "captureTruncated": {
-    "message": "La capture est prête. La page est très longue : seule la première partie est incluse."
-  },
-  "captureCancelled": {
-    "message": "Capture annulée."
-  },
-  "captureChanged": {
-    "message": "La page ou l’onglet a changé pendant la capture. Réessayez."
-  },
-  "captureRestricted": {
-    "message": "Le navigateur n’autorise pas les extensions à faire défiler cette page. Essayez de capturer la partie visible."
-  },
-  "captureFailed": {
-    "message": "Impossible de capturer cette page."
-  },
-  "captureDetails": {
-    "message": "$arg1$ × $arg2$ pixels",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      },
-      "arg2": {
-        "content": "$2"
-      }
-    }
-  },
-  "capturePreviewAlt": {
-    "message": "Aperçu de la capture"
-  },
-  "captureSave": {
-    "message": "Enregistrer en PNG"
-  },
-  "captureSavePdf": {
-    "message": "Enregistrer en PDF"
-  },
-  "capturePdfWorking": {
-    "message": "Création du PDF…"
-  },
-  "captureReduced": {
-    "message": "La capture est prête. La page est très longue : le PNG a été réduit. Le PDF garde toute sa netteté."
-  },
-  "capturePdfFailed": {
-    "message": "Impossible de créer le PDF. Réessayez ou enregistrez l’image en PNG."
-  },
-  "captureSaved": {
-    "message": "Téléchargement lancé : $arg1$",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
-  "captureCopy": {
-    "message": "Copier l’image"
-  },
-  "captureCopied": {
-    "message": "Image copiée."
-  },
-  "captureCopyFailed": {
-    "message": "Impossible de copier l’image. Enregistrez-la en PNG."
-  },
   "feedbackCopied": {
     "message": "Copié"
   },
-  "feedbackCopyFailed": {
-    "message": "Copie impossible"
-  },
   "feedbackSaved": {
     "message": "Enregistré"
-  },
-  "feedbackDownloading": {
-    "message": "Téléchargement lancé"
   },
   "feedbackSaveFailed": {
     "message": "Enregistrement impossible"
@@ -847,6 +753,105 @@
   },
   "closeVerifyError": {
     "message": "Impossible de vérifier quels onglets ont été fermés. Relancez l’analyse."
+  },
+  "sleepPanel": {
+    "message": "Libérer de la mémoire"
+  },
+  "sleepNote": {
+    "message": "Met en veille les onglets inutilisés depuis 30 minutes. Ils restent à leur place et se rechargent quand vous les ouvrez. L’onglet actuel, les onglets épinglés et ceux qui émettent du son restent actifs. Le texte d’un formulaire non envoyé peut être perdu."
+  },
+  "sleepAgain": {
+    "message": "Vérifier à nouveau"
+  },
+  "sleepButton_one": {
+    "message": "Mettre $arg1$ onglet en veille",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepButton_other": {
+    "message": "Mettre $arg1$ onglets en veille",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepWorking": {
+    "message": "Mise en veille des onglets..."
+  },
+  "sleepNone": {
+    "message": "Aucun onglet n’est inutilisé depuis 30 minutes."
+  },
+  "sleepAsleep_one": {
+    "message": "$arg1$ onglet est en veille.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepAsleep_other": {
+    "message": "$arg1$ onglets sont en veille.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepDone_one": {
+    "message": "$arg1$ onglet mis en veille. Ouvrez-le quand vous en avez besoin.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepDone_other": {
+    "message": "$arg1$ onglets mis en veille. Ouvrez-les quand vous en avez besoin.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepKeptAwake_one": {
+    "message": "Le navigateur a gardé $arg1$ onglet actif.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepKeptAwake_other": {
+    "message": "Le navigateur a gardé $arg1$ onglets actifs.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepError": {
+    "message": "Impossible de mettre les onglets en veille. Réessayez."
+  },
+  "movedText": {
+    "message": "Les captures d’écran ont maintenant leur propre extension : Pagepic."
+  },
+  "movedLink": {
+    "message": "Obtenir Pagepic"
+  },
+  "movedClose": {
+    "message": "Masquer cette note"
   },
   "stalePanel": {
     "message": "Onglets inactifs"

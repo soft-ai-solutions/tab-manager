@@ -3,7 +3,7 @@
     "message": "Tab-Manager"
   },
   "extDescription": {
-    "message": "Offene Tabs durchsuchen, speichern, gruppieren, aufräumen und als Screenshot aufnehmen. Alles bleibt auf deinem Gerät."
+    "message": "Tabs durchsuchen, speichern, gruppieren, aufräumen und unbenutzte schlafen legen. Alles bleibt auf deinem Gerät."
   },
   "tagline": {
     "message": "Suchen, ordnen, speichern"
@@ -264,105 +264,11 @@
   "deleteFailed": {
     "message": "Löschen fehlgeschlagen. Versuche es erneut."
   },
-  "capturePanel": {
-    "message": "Screenshot"
-  },
-  "captureNote": {
-    "message": "Nimmt den Tab auf, in dem du gerade bist. Lass dieses Fenster offen, bis das Bild fertig ist. Das Bild bleibt auf deinem Gerät."
-  },
-  "captureFull": {
-    "message": "Ganze Seite aufnehmen"
-  },
-  "captureVisible": {
-    "message": "Sichtbaren Bereich aufnehmen"
-  },
-  "captureCancel": {
-    "message": "Abbrechen"
-  },
-  "captureProgressLabel": {
-    "message": "Fortschritt der Aufnahme"
-  },
-  "captureWorking": {
-    "message": "Screenshot wird aufgenommen…"
-  },
-  "captureJoining": {
-    "message": "Bild wird zusammengesetzt…"
-  },
-  "captureDone": {
-    "message": "Der Screenshot ist fertig."
-  },
-  "captureTruncated": {
-    "message": "Der Screenshot ist fertig. Die Seite ist sehr lang, deshalb ist nur ihr erster Teil enthalten."
-  },
-  "captureCancelled": {
-    "message": "Aufnahme abgebrochen."
-  },
-  "captureChanged": {
-    "message": "Die Seite oder der Tab hat sich während der Aufnahme geändert. Versuche es noch einmal."
-  },
-  "captureRestricted": {
-    "message": "Der Browser lässt Erweiterungen diese Seite nicht scrollen. Nimm stattdessen den sichtbaren Bereich auf."
-  },
-  "captureFailed": {
-    "message": "Von dieser Seite konnte kein Screenshot aufgenommen werden."
-  },
-  "captureDetails": {
-    "message": "$arg1$ × $arg2$ Pixel",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      },
-      "arg2": {
-        "content": "$2"
-      }
-    }
-  },
-  "capturePreviewAlt": {
-    "message": "Vorschau des Screenshots"
-  },
-  "captureSave": {
-    "message": "Als PNG speichern"
-  },
-  "captureSavePdf": {
-    "message": "Als PDF speichern"
-  },
-  "capturePdfWorking": {
-    "message": "PDF wird erstellt…"
-  },
-  "captureReduced": {
-    "message": "Der Screenshot ist fertig. Die Seite ist sehr lang, deshalb wurde das PNG verkleinert. Das PDF bleibt gestochen scharf."
-  },
-  "capturePdfFailed": {
-    "message": "Das PDF konnte nicht erstellt werden. Versuche es noch einmal oder speichere das Bild als PNG."
-  },
-  "captureSaved": {
-    "message": "Download gestartet: $arg1$",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
-  "captureCopy": {
-    "message": "Bild kopieren"
-  },
-  "captureCopied": {
-    "message": "Bild kopiert."
-  },
-  "captureCopyFailed": {
-    "message": "Das Bild konnte nicht kopiert werden. Speichere es stattdessen als PNG."
-  },
   "feedbackCopied": {
     "message": "Kopiert"
   },
-  "feedbackCopyFailed": {
-    "message": "Nicht kopiert"
-  },
   "feedbackSaved": {
     "message": "Gespeichert"
-  },
-  "feedbackDownloading": {
-    "message": "Download gestartet"
   },
   "feedbackSaveFailed": {
     "message": "Nicht gespeichert"
@@ -717,6 +623,81 @@
   },
   "closeVerifyError": {
     "message": "Konnte nicht prüfen, welche Tabs geschlossen wurden. Suche erneut."
+  },
+  "sleepPanel": {
+    "message": "Speicher freigeben"
+  },
+  "sleepNote": {
+    "message": "Legt Tabs schlafen, die du seit 30 Minuten nicht benutzt hast. Sie bleiben an ihrem Platz und laden neu, wenn du sie öffnest. Der aktuelle Tab, angeheftete Tabs und Tabs mit Ton bleiben wach. Text in einem noch nicht gesendeten Formular kann verloren gehen."
+  },
+  "sleepAgain": {
+    "message": "Noch einmal prüfen"
+  },
+  "sleepButton_one": {
+    "message": "1 Tab schlafen legen"
+  },
+  "sleepButton_other": {
+    "message": "$arg1$ Tabs schlafen legen",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepWorking": {
+    "message": "Tabs werden schlafen gelegt..."
+  },
+  "sleepNone": {
+    "message": "Kein Tab ist seit 30 Minuten unbenutzt."
+  },
+  "sleepAsleep_one": {
+    "message": "1 Tab schläft."
+  },
+  "sleepAsleep_other": {
+    "message": "$arg1$ Tabs schlafen.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepDone_one": {
+    "message": "1 Tab schläft jetzt. Öffne ihn, wann immer du ihn brauchst."
+  },
+  "sleepDone_other": {
+    "message": "$arg1$ Tabs schlafen jetzt. Öffne sie, wann immer du sie brauchst.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepKeptAwake_one": {
+    "message": "Der Browser hat 1 Tab wach gehalten."
+  },
+  "sleepKeptAwake_other": {
+    "message": "Der Browser hat $arg1$ Tabs wach gehalten.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepError": {
+    "message": "Die Tabs konnten nicht schlafen gelegt werden. Versuch es noch einmal."
+  },
+  "movedText": {
+    "message": "Screenshots haben jetzt eine eigene Erweiterung: Pagepic."
+  },
+  "movedLink": {
+    "message": "Pagepic holen"
+  },
+  "movedClose": {
+    "message": "Hinweis ausblenden"
   },
   "stalePanel": {
     "message": "Inaktive Tabs"

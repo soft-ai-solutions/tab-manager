@@ -80,9 +80,10 @@ describe("popup wiring", () => {
 
   it("loads only local scripts and styles and never injects HTML", () => {
     assert.doesNotMatch(popupHtml, /<script(?![^>]*src="boot\.mjs")/);
-    assert.doesNotMatch(popupHtml, /https?:\/\//);
+    // One plain link, opened by the reader: where the screenshot of earlier versions went.
+    assert.deepEqual(popupHtml.match(/\S*https?:\/\/[^"]*"/g), ['href="https://github.com/soft-ai-solutions/pagepic#install"']);
     assert.doesNotMatch(popupHtml, /\son[a-z]+=/i, "inline event handler");
-    for (const file of ["src/boot.mjs", "src/popup.mjs", "src/core.mjs", "src/i18n.mjs", "src/capture.mjs", "src/capture-page.mjs"]) {
+    for (const file of ["src/boot.mjs", "src/popup.mjs", "src/core.mjs", "src/i18n.mjs", "src/background.js"]) {
       const source = read(file);
       assert.doesNotMatch(source, /innerHTML|outerHTML|insertAdjacentHTML|eval\(|new Function/, file);
       assert.doesNotMatch(source, /console\.|debugger/, file);
@@ -98,11 +99,7 @@ describe("popup wiring", () => {
     assert.deepEqual(staticImports("src/boot.mjs"), ["./i18n.mjs"]);
     assert.deepEqual(staticImports("src/i18n.mjs"), []);
     assert.doesNotMatch(read("src/popup.css"), /@import|url\("(?!data:)/);
-    // Screenshot and PDF code is loaded by the people who use it.
-    for (const file of ["./capture.mjs", "./pdf.mjs"]) {
-      assert.ok(!staticImports("src/popup.mjs").includes(file), file);
-      assert.ok(popupJs.includes(`import("${file}")`), file);
-    }
+    assert.deepEqual(staticImports("src/popup.mjs"), ["./core.mjs", "./boot.mjs", "./i18n.mjs"]);
   });
 
   it("dark mode and focus styles exist", () => {
@@ -116,7 +113,7 @@ describe("popup wiring", () => {
 describe("manifest", () => {
   it("is Manifest V3 with the smallest permission set", () => {
     assert.equal(manifest.manifest_version, 3);
-    assert.deepEqual(manifest.permissions, ["tabs", "tabGroups", "storage", "activeTab", "scripting"]);
+    assert.deepEqual(manifest.permissions, ["tabs", "tabGroups", "storage"]);
     assert.deepEqual(manifest.optional_permissions, ["bookmarks"]);
     assert.equal(manifest.host_permissions, undefined);
     assert.equal(manifest.content_scripts, undefined);
@@ -169,7 +166,7 @@ describe("manifest", () => {
     assert.match(read("CHANGELOG.md"), new RegExp(`## \\[${manifest.version.replaceAll(".", "\\.")}\\]`));
     const guide = read("docs/TEAM-INSTALL.html");
     assert.match(guide, new RegExp(manifest.version.replaceAll(".", "\\.")));
-    const otherVersions = [...guide.matchAll(/\b2\.\d+\.\d+\b/g)].map((m) => m[0]);
+    const otherVersions = [...guide.matchAll(/\b[23]\.\d+\.\d+\b/g)].map((m) => m[0]);
     assert.deepEqual([...new Set(otherVersions)], [manifest.version]);
   });
 
@@ -196,11 +193,11 @@ describe("browser-specific manifests", () => {
     assert.ok(manifest.key, "source manifest is untouched");
   });
 
-  it("only the test build gets bookmarks and site access up front", () => {
+  it("only the test build gets bookmarks up front, and no build gets site access", () => {
     const testing = e2eManifest(manifest);
-    assert.deepEqual(testing.permissions, ["tabs", "tabGroups", "storage", "activeTab", "scripting", "bookmarks"]);
+    assert.deepEqual(testing.permissions, ["tabs", "tabGroups", "storage", "bookmarks"]);
     assert.deepEqual(testing.optional_permissions, []);
-    assert.deepEqual(testing.host_permissions, ["<all_urls>"]);
+    assert.equal(testing.host_permissions, undefined);
     assert.equal(firefoxManifest(manifest).host_permissions, undefined);
   });
 });

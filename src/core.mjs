@@ -35,6 +35,64 @@ export function findStaleTabs(tabs, { now, days, extensionId }) {
     .sort((left, right) => left.lastAccessed - right.lastAccessed);
 }
 
+// A tab sleeps after this much time without use.
+export const SLEEP_AFTER_MS = 30 * 60 * 1000;
+
+/**
+ * Tabs whose memory can be given back: loaded websites that nobody used for a while.
+ * The tab in front of a window, pinned tabs, tabs with sound and tabs that a site or another
+ * extension asked the browser to keep are left alone.
+ */
+export function findSleepableTabs(tabs, { now, after = SLEEP_AFTER_MS }) {
+  if (!Number.isFinite(now)) {
+    throw new TypeError("now must be a finite timestamp");
+  }
+  return tabs.filter(
+    (tab) =>
+      Number.isInteger(tab.id) &&
+      tab.id >= 0 &&
+      tab.active === false &&
+      tab.pinned !== true &&
+      tab.audible !== true &&
+      tab.discarded !== true &&
+      tab.autoDiscardable !== false &&
+      tab.status === "complete" &&
+      Number.isFinite(tab.lastAccessed) &&
+      tab.lastAccessed <= now - after &&
+      parseWebUrl(tab.url) !== null,
+  );
+}
+
+/** Puts them to sleep one by one. Counts a tab only when the browser confirms it. */
+export async function sleepTabs(tabsApi, { now = Date.now, after = SLEEP_AFTER_MS } = {}) {
+  const candidates = findSleepableTabs(await tabsApi.query({}), { now: now(), after });
+  let asleep = 0;
+  let awake = 0;
+  for (const { id } of candidates) {
+    try {
+      // Time passed since the list was made: the tab may be in use now.
+      if (findSleepableTabs([await tabsApi.get(id)], { now: now(), after }).length === 0) {
+        continue;
+      }
+    } catch {
+      continue;
+    }
+    try {
+      // Chromium answers with the tab, which can have a new number; Firefox answers nothing.
+      const answer = await tabsApi.discard(id);
+      const tab = answer ?? (await tabsApi.get(id));
+      if (tab.discarded === true) {
+        asleep += 1;
+      } else {
+        awake += 1;
+      }
+    } catch {
+      awake += 1;
+    }
+  }
+  return { asleep, awake };
+}
+
 function parseWebUrl(value) {
   try {
     const url = new URL(value);

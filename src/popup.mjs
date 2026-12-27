@@ -8,6 +8,7 @@ import {
   findNativeTabGroups,
   findSavedSessionsBySearch,
   findSiteGroups,
+  findSleepableTabs,
   findStaleTabs,
   findTabsBySearch,
   formatDisplayUrl,
@@ -17,11 +18,13 @@ import {
   restoreSavedSession,
   saveTabSession,
   saveSiteGroupsAsBookmarks,
+  sleepTabs,
   summarizeTabs,
   ungroupTabGroup,
 } from "./core.mjs";
 import {
   readLocalPreference,
+  isKnownProfile,
   rememberOpenPanels,
   takeEarlyInput,
   writeLocalPreference,
@@ -41,18 +44,6 @@ const savedSessionsPanel = $("#saved-sessions-panel");
 const savedSessionsSearchInput = $("#saved-sessions-search");
 const savedSessionsStatus = $("#saved-sessions-status");
 const savedSessionsResults = $("#saved-sessions-results");
-const capturePanel = $("#capture-panel");
-const captureFullButton = $("#capture-full-button");
-const captureVisibleButton = $("#capture-visible-button");
-const captureCancelButton = $("#capture-cancel-button");
-const captureProgress = $("#capture-progress");
-const captureStatus = $("#capture-status");
-const captureResult = $("#capture-result");
-const capturePreview = $("#capture-preview");
-const captureDetails = $("#capture-details");
-const captureSaveButton = $("#capture-save-button");
-const capturePdfButton = $("#capture-pdf-button");
-const captureCopyButton = $("#capture-copy-button");
 const siteScanButton = $("#site-scan-button");
 const siteStatus = $("#site-status");
 const siteResults = $("#site-results");
@@ -66,6 +57,10 @@ const duplicateScanButton = $("#duplicate-scan-button");
 const duplicateStatus = $("#duplicate-status");
 const duplicateResults = $("#duplicate-results");
 const duplicateCloseButton = $("#duplicate-close-button");
+const sleepPanel = $("#sleep-panel");
+const sleepButton = $("#sleep-button");
+const sleepStatus = $("#sleep-status");
+const movedNote = $("#moved-note");
 const daysInput = $("#days-input");
 const daysError = $("#days-error");
 const inactiveScanButton = $("#inactive-scan-button");
@@ -76,6 +71,7 @@ const inactiveCloseButton = $("#inactive-close-button");
 const BOOKMARK_SYNC_ENABLED_KEY = "bookmarkSyncEnabled";
 const BOOKMARK_FOLDER_ID_KEY = "bookmarkSyncFolderId";
 const STALE_DAYS_KEY = "staleDays";
+const MOVED_NOTE_KEY = "movedNote";
 const MAX_SEARCH_RESULTS = 50;
 const MAX_DAYS = 3650;
 const DELETE_CONFIRM_MS = 4000;
@@ -539,223 +535,6 @@ async function removeSavedSessionFromPopup(session, button) {
   } catch {
     say(savedSessionsStatus, t("deleteFailed"), "error");
     button.disabled = false;
-  }
-}
-
-// ---------- screenshot ----------
-
-let captureAbort = null;
-let capturedImage = null;
-let captureTools = null;
-
-// Only people who take a screenshot wait for its code.
-function loadCaptureTools() {
-  captureTools ??= Promise.all([
-    import("./capture.mjs"),
-    import("./pdf.mjs"),
-  ]).then(([capture, pdf]) => ({ ...capture, ...pdf }));
-  return captureTools;
-}
-
-function setCaptureBusy(isBusy) {
-  captureFullButton.disabled = isBusy;
-  captureVisibleButton.disabled = isBusy;
-  capturePdfButton.disabled = isBusy;
-  if (!isBusy) {
-    captureProgress.hidden = true;
-    captureCancelButton.hidden = true;
-  }
-}
-
-function showCaptureProgress(fraction) {
-  const percent = String(Math.round(fraction * 100));
-  captureProgress.setAttribute("aria-valuenow", percent);
-  captureProgress.style.setProperty("--done", `${percent}%`);
-}
-
-function clearCapturedImage() {
-  captureResult.hidden = true;
-  capturePreview.removeAttribute("src");
-  if (capturedImage) {
-    URL.revokeObjectURL(capturedImage.url);
-    if (capturedImage.pdfUrl) {
-      URL.revokeObjectURL(capturedImage.pdfUrl);
-    }
-    capturedImage = null;
-  }
-}
-
-async function showCapturedImage({ blob, picture, reduced = false }, tab) {
-  const { captureFileName, describeScreen } = await loadCaptureTools();
-  const url = URL.createObjectURL(blob);
-  const date = new Date();
-  capturedImage = {
-    blob,
-    url,
-    picture,
-    date,
-    title: tab.title || tab.url || "",
-    name: captureFileName(tab.url, date),
-    pdfName: captureFileName(tab.url, date, "pdf"),
-    pdfUrl: "",
-  };
-  capturePreview.src = url;
-  await capturePreview.decode();
-  captureDetails.textContent = t(
-    "captureDetails",
-    capturePreview.naturalWidth,
-    capturePreview.naturalHeight,
-  );
-  capturedImage.picture ??= describeScreen({
-    shot: url,
-    width: capturePreview.naturalWidth / devicePixelRatio,
-    height: capturePreview.naturalHeight / devicePixelRatio,
-  });
-  captureResult.hidden = false;
-  capturePdfButton.disabled = false;
-  (reduced ? capturePdfButton : captureSaveButton).focus();
-}
-
-async function takeFullPage(tab) {
-  const { canvasToBlob, captureFullPage, composeImage, describePicture } =
-    await loadCaptureTools();
-  captureAbort = new AbortController();
-  say(captureStatus, t("captureWorking"));
-  showCaptureProgress(0);
-  captureProgress.hidden = false;
-  captureCancelButton.hidden = false;
-  const capture = await captureFullPage({
-    tabs: extensionApi.tabs,
-    scripting: extensionApi.scripting,
-    tab,
-    signal: captureAbort.signal,
-    onProgress: showCaptureProgress,
-  });
-  captureCancelButton.hidden = true;
-  say(captureStatus, t("captureJoining"));
-  const picture = describePicture(capture);
-  const { canvas, reduced } = await composeImage(picture);
-  const blob = await canvasToBlob(canvas);
-  return { blob, picture, reduced, truncated: capture.truncated };
-}
-
-async function takeVisibleArea(tab) {
-  const { captureVisibleArea, dataUrlToBlob } = await loadCaptureTools();
-  say(captureStatus, t("captureWorking"));
-  const blob = dataUrlToBlob(
-    await captureVisibleArea({ tabs: extensionApi.tabs, tab }),
-  );
-  return { blob, truncated: false };
-}
-
-function captureErrorText(error, isFullPage) {
-  switch (error?.code) {
-    case "cancelled":
-      return t("captureCancelled");
-    case "changed":
-      return t("captureChanged");
-    case "restricted":
-      return isFullPage ? t("captureRestricted") : t("captureFailed");
-    default:
-      return t("captureFailed");
-  }
-}
-
-async function runCapture(isFullPage) {
-  setCaptureBusy(true);
-  clearCapturedImage();
-  try {
-    const { findCaptureTab } = await loadCaptureTools();
-    const tab = await findCaptureTab(extensionApi.tabs);
-    const result = isFullPage
-      ? await takeFullPage(tab)
-      : await takeVisibleArea(tab);
-    await showCapturedImage(result, tab);
-    say(
-      captureStatus,
-      result.truncated
-        ? t("captureTruncated")
-        : t(result.reduced ? "captureReduced" : "captureDone"),
-      "success",
-    );
-  } catch (error) {
-    clearCapturedImage();
-    say(
-      captureStatus,
-      captureErrorText(error, isFullPage),
-      error?.code === "cancelled" ? "" : "error",
-    );
-  } finally {
-    captureAbort = null;
-    setCaptureBusy(false);
-  }
-}
-
-function cancelCapture() {
-  captureAbort?.abort();
-  captureCancelButton.hidden = true;
-}
-
-function downloadFile(url, name, button) {
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  say(captureStatus, t("captureSaved", name), "success");
-  flashButton(button, t("feedbackDownloading"));
-}
-
-function saveCapturedImage() {
-  if (capturedImage) {
-    downloadFile(capturedImage.url, capturedImage.name, captureSaveButton);
-  }
-}
-
-async function saveCapturedPdf() {
-  if (!capturedImage) {
-    return;
-  }
-  const image = capturedImage;
-  if (!image.pdfUrl) {
-    setCaptureBusy(true);
-    capturePdfButton.setAttribute("aria-busy", "true");
-    say(captureStatus, t("capturePdfWorking"));
-    showCaptureProgress(0);
-    captureProgress.hidden = false;
-    try {
-      const { buildPdf } = await loadCaptureTools();
-      const { blob } = await buildPdf(image.picture, {
-        title: image.title,
-        date: image.date,
-        onProgress: showCaptureProgress,
-      });
-      image.pdfUrl = URL.createObjectURL(blob);
-    } catch {
-      say(captureStatus, t("capturePdfFailed"), "error");
-      flashButton(capturePdfButton, t("feedbackSaveFailed"), "error");
-      return;
-    } finally {
-      setCaptureBusy(false);
-      capturePdfButton.removeAttribute("aria-busy");
-      capturePdfButton.focus();
-    }
-  }
-  downloadFile(image.pdfUrl, image.pdfName, capturePdfButton);
-}
-
-async function copyCapturedImage() {
-  if (!capturedImage) {
-    return;
-  }
-  try {
-    await navigator.clipboard.write([
-      new ClipboardItem({ "image/png": capturedImage.blob }),
-    ]);
-    say(captureStatus, t("captureCopied"), "success");
-    flashButton(captureCopyButton, t("feedbackCopied"));
-  } catch {
-    say(captureStatus, t("captureCopyFailed"), "error");
-    flashButton(captureCopyButton, t("feedbackCopyFailed"), "error");
   }
 }
 
@@ -1272,6 +1051,58 @@ async function closeDuplicates() {
   }
 }
 
+// ---------- sleeping tabs ----------
+
+function showSleepButton(tabs) {
+  const count = findSleepableTabs(tabs, { now: Date.now() }).length;
+  sleepButton.textContent = count > 0 ? plural("sleepButton", count) : t("sleepAgain");
+  return count;
+}
+
+function sleepingText(tabs) {
+  const asleep = tabs.filter((tab) => tab.discarded === true).length;
+  return asleep > 0 ? plural("sleepAsleep", asleep) : "";
+}
+
+async function refreshSleepPanel() {
+  if (!sleepPanel.open || sleepButton.disabled) {
+    return;
+  }
+  try {
+    const tabs = await queryAllTabs();
+    const count = showSleepButton(tabs);
+    say(sleepStatus, joinSentences([count > 0 ? "" : t("sleepNone"), sleepingText(tabs)]));
+  } catch {
+    say(sleepStatus, t("tabsReadError"), "error");
+  }
+}
+
+async function putTabsToSleep() {
+  sleepButton.disabled = true;
+  say(sleepStatus, t("sleepWorking"));
+  try {
+    const result = await sleepTabs(extensionApi.tabs);
+    const tabs = await queryAllTabs();
+    showSleepButton(tabs);
+    if (result.asleep === 0 && result.awake === 0) {
+      say(sleepStatus, joinSentences([t("sleepNone"), sleepingText(tabs)]));
+      return;
+    }
+    say(
+      sleepStatus,
+      joinSentences([
+        result.asleep > 0 ? plural("sleepDone", result.asleep) : "",
+        result.awake > 0 ? plural("sleepKeptAwake", result.awake) : "",
+      ]),
+      result.asleep > 0 ? "success" : "error",
+    );
+  } catch {
+    say(sleepStatus, t("sleepError"), "error");
+  } finally {
+    sleepButton.disabled = false;
+  }
+}
+
 // ---------- inactive tabs ----------
 
 function setDaysError(message) {
@@ -1428,6 +1259,21 @@ function restoreDays() {
   }
 }
 
+// People who used an earlier version look for the screenshot here: tell them once where it went.
+function showMovedNote() {
+  let state = readLocalPreference(MOVED_NOTE_KEY);
+  if (state === null) {
+    state = isKnownProfile() ? "show" : "done";
+    writeLocalPreference(MOVED_NOTE_KEY, state);
+  }
+  movedNote.hidden = state !== "show";
+}
+
+function hideMovedNote() {
+  writeLocalPreference(MOVED_NOTE_KEY, "done");
+  movedNote.hidden = true;
+}
+
 // ---------- wiring ----------
 
 searchInput.addEventListener("input", scheduleSearch);
@@ -1441,20 +1287,28 @@ saveWindowButton.addEventListener("click", saveCurrentWindow);
 for (const details of document.querySelectorAll("details[id]")) {
   details.addEventListener("toggle", rememberOpenPanels);
 }
-capturePanel.addEventListener("toggle", () => void loadCaptureTools());
+// A section that opens, or that gets longer with an answer, must not end below the window.
+let usedPanel = null;
+const panelGrowth = new ResizeObserver((entries) => {
+  if (entries.some(({ target }) => target === usedPanel)) {
+    usedPanel.scrollIntoView({ block: "nearest" });
+  }
+});
+for (const details of document.querySelectorAll(".panels > details")) {
+  details.addEventListener("click", () => (usedPanel = details));
+  panelGrowth.observe(details);
+}
 // The popup can close before a queued "toggle" event runs: save once more on the way out.
 window.addEventListener("pagehide", rememberOpenPanels);
-captureFullButton.addEventListener("click", () => runCapture(true));
-captureVisibleButton.addEventListener("click", () => runCapture(false));
-captureCancelButton.addEventListener("click", cancelCapture);
-captureSaveButton.addEventListener("click", saveCapturedImage);
-capturePdfButton.addEventListener("click", saveCapturedPdf);
-captureCopyButton.addEventListener("click", copyCapturedImage);
 bookmarkSyncButton.addEventListener("click", mirrorSiteBookmarks);
 siteScanButton.addEventListener("click", scanSites);
 siteGroupButton.addEventListener("click", createSiteGroups);
 duplicateScanButton.addEventListener("click", scanDuplicates);
 duplicateCloseButton.addEventListener("click", closeDuplicates);
+sleepPanel.addEventListener("toggle", () => void refreshSleepPanel());
+sleepButton.addEventListener("click", putTabsToSleep);
+$("#moved-link").addEventListener("click", hideMovedNote);
+$("#moved-close").addEventListener("click", hideMovedNote);
 inactiveScanButton.addEventListener("click", scanInactiveTabs);
 inactiveCloseButton.addEventListener("click", closeInactiveTabs);
 daysInput.addEventListener("input", () => {
@@ -1484,15 +1338,14 @@ document.addEventListener("keydown", (event) => {
 });
 
 restoreDays();
+showMovedNote();
 void queryAllTabs().catch(() => {
   tabSummary.textContent = "";
 });
 void showShortcutHint();
 void restoreBookmarkSyncPreference();
 void refreshSavedSessions();
-if (capturePanel.open) {
-  void loadCaptureTools();
-}
+void refreshSleepPanel();
 
 // What was typed or pressed while this file was still loading.
 const early = takeEarlyInput();

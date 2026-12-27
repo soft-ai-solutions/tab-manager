@@ -16,6 +16,8 @@ export function makeTab(overrides = {}) {
     title: "Example",
     url: "https://example.com/",
     lastAccessed: NOW - DAY,
+    status: "complete",
+    discarded: false,
     ...overrides,
   };
 }
@@ -80,6 +82,25 @@ export function createFakeTabs(initialTabs = [], { failOn = {} } = {}) {
         return;
       }
       tabs = tabs.filter((tab) => tab.id !== tabId);
+    },
+    // Chromium answers with the sleeping tab, which may have a new number; Firefox answers nothing.
+    async discard(tabId) {
+      calls.push(["discard", tabId]);
+      if (fail("discard", tabId)) {
+        throw new Error("discard failed");
+      }
+      const tab = tabs.find((candidate) => candidate.id === tabId);
+      if (!fail("discardIgnored", tabId)) {
+        tab.discarded = true;
+        tab.status = "unloaded";
+      }
+      if (fail("discardSilently", tabId)) {
+        return undefined;
+      }
+      if (fail("discardRenumbers", tabId)) {
+        tab.id = nextTabId++;
+      }
+      return { ...tab };
     },
     async create(props) {
       calls.push(["create", props]);

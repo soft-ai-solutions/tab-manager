@@ -2,12 +2,15 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   DAY_MS,
+  SLEEP_AFTER_MS,
   activateTab,
   closeDuplicateTabs,
   closeStaleTabs,
   findDuplicateGroups,
+  findSleepableTabs,
   findStaleTabs,
   findTabsBySearch,
+  sleepTabs,
 } from "../../src/core.mjs";
 import {
   DAY,
@@ -299,5 +302,91 @@ describe("activateTab", () => {
     });
     await assert.rejects(activateTab(api, createFakeWindows(), 99));
     await assert.rejects(activateTab(api, createFakeWindows(), 2), /did not activate/);
+  });
+});
+
+describe("findSleepableTabs", () => {
+  const unused = NOW - SLEEP_AFTER_MS;
+
+  it("needs a real time", () => {
+    assert.throws(() => findSleepableTabs([], { now: NaN }), TypeError);
+  });
+
+  it("takes websites that were not used for exactly 30 minutes or longer", () => {
+    assert.equal(SLEEP_AFTER_MS, 30 * 60 * 1000);
+    const tabs = [
+      makeTab({ id: 1, lastAccessed: unused }),
+      makeTab({ id: 2, lastAccessed: unused + 1 }),
+      makeTab({ id: 3, lastAccessed: unused, url: "http://plain.example/" }),
+    ];
+    assert.deepEqual(findSleepableTabs(tabs, { now: NOW }).map((tab) => tab.id), [1, 3]);
+  });
+
+  it("leaves alone what is in use, protected, already asleep or not a website", () => {
+    const tabs = [
+      makeTab({ id: 1, active: true }),
+      makeTab({ id: 2, active: undefined }),
+      makeTab({ id: 3, pinned: true }),
+      makeTab({ id: 4, audible: true }),
+      makeTab({ id: 5, discarded: true }),
+      makeTab({ id: 6, autoDiscardable: false }),
+      makeTab({ id: 7, status: "loading" }),
+      makeTab({ id: 8, lastAccessed: undefined }),
+      makeTab({ id: -1 }),
+      makeTab({ id: 9, url: "chrome://settings/" }),
+      makeTab({ id: 10, url: "file:///report.pdf" }),
+      makeTab({ id: 11, url: undefined }),
+      makeTab({ id: 12, autoDiscardable: true }),
+    ];
+    assert.deepEqual(findSleepableTabs(tabs, { now: NOW }).map((tab) => tab.id), [12]);
+  });
+});
+
+describe("sleepTabs", () => {
+  const now = () => NOW;
+  const discarded = (api) => api.calls.filter(([name]) => name === "discard").map(([, id]) => id);
+
+  it("puts unused tabs to sleep and touches nothing else", async () => {
+    const api = createFakeTabs([makeTab({ id: 1, active: true }), makeTab({ id: 2 }), makeTab({ id: 3, pinned: true }), makeTab({ id: 4 })]);
+    assert.deepEqual(await sleepTabs(api, { now }), { asleep: 2, awake: 0 });
+    assert.deepEqual(discarded(api), [2, 4]);
+    assert.deepEqual(api.all.map((tab) => tab.discarded), [false, true, false, true]);
+    assert.ok(!api.calls.some(([name]) => name === "remove"), "no tab is closed");
+  });
+
+  it("counts a tab that got a new number (Chromium) or no answer (Firefox)", async () => {
+    const chromium = createFakeTabs([makeTab({ id: 2 })], { failOn: { discardRenumbers: true } });
+    assert.deepEqual(await sleepTabs(chromium, { now }), { asleep: 1, awake: 0 });
+    const firefox = createFakeTabs([makeTab({ id: 2 })], { failOn: { discardSilently: true } });
+    assert.deepEqual(await sleepTabs(firefox, { now }), { asleep: 1, awake: 0 });
+  });
+
+  it("reports tabs the browser keeps awake, and goes on with the others", async () => {
+    const api = createFakeTabs([makeTab({ id: 2 }), makeTab({ id: 3 }), makeTab({ id: 4 })], {
+      failOn: { discard: (id) => id === 2, discardIgnored: (id) => id === 3 },
+    });
+    assert.deepEqual(await sleepTabs(api, { now }), { asleep: 1, awake: 2 });
+  });
+
+  it("looks again right before: a tab opened or closed meanwhile is left alone", async () => {
+    const api = createFakeTabs([makeTab({ id: 2 }), makeTab({ id: 3 }), makeTab({ id: 4 })]);
+    const get = api.get;
+    api.get = async (id) => {
+      if (id === 3) {
+        return { ...(await get(id)), active: true };
+      }
+      if (id === 4) {
+        throw new Error("No tab with id: 4");
+      }
+      return get(id);
+    };
+    assert.deepEqual(await sleepTabs(api, { now }), { asleep: 1, awake: 0 });
+    assert.deepEqual(discarded(api), [2]);
+  });
+
+  it("does nothing when every tab is in use", async () => {
+    const api = createFakeTabs([makeTab({ id: 1, active: true })]);
+    assert.deepEqual(await sleepTabs(api), { asleep: 0, awake: 0 });
+    assert.deepEqual(discarded(api), []);
   });
 });

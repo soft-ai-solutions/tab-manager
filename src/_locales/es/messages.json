@@ -3,7 +3,7 @@
     "message": "Gestor de pestañas"
   },
   "extDescription": {
-    "message": "Busca, guarda, agrupa, limpia y captura tus pestañas abiertas. Todo se queda en tu dispositivo."
+    "message": "Busca, guarda, agrupa y limpia tus pestañas, y suspende las que no usas. Todo se queda en tu dispositivo."
   },
   "tagline": {
     "message": "Busca, organiza, guarda"
@@ -264,105 +264,11 @@
   "deleteFailed": {
     "message": "No se pudo eliminar. Inténtalo de nuevo."
   },
-  "capturePanel": {
-    "message": "Captura de pantalla"
-  },
-  "captureNote": {
-    "message": "Captura la pestaña en la que estás. Mantén abierta esta ventana hasta que termine. La imagen se queda en tu dispositivo."
-  },
-  "captureFull": {
-    "message": "Capturar la página completa"
-  },
-  "captureVisible": {
-    "message": "Capturar la parte visible"
-  },
-  "captureCancel": {
-    "message": "Cancelar"
-  },
-  "captureProgressLabel": {
-    "message": "Progreso de la captura"
-  },
-  "captureWorking": {
-    "message": "Haciendo la captura…"
-  },
-  "captureJoining": {
-    "message": "Uniendo la imagen…"
-  },
-  "captureDone": {
-    "message": "La captura está lista."
-  },
-  "captureTruncated": {
-    "message": "La captura está lista. La página es muy larga, así que solo incluye la primera parte."
-  },
-  "captureCancelled": {
-    "message": "Captura cancelada."
-  },
-  "captureChanged": {
-    "message": "La página o la pestaña cambió durante la captura. Inténtalo de nuevo."
-  },
-  "captureRestricted": {
-    "message": "El navegador no permite que las extensiones desplacen esta página. Prueba a capturar la parte visible."
-  },
-  "captureFailed": {
-    "message": "No se pudo capturar esta página."
-  },
-  "captureDetails": {
-    "message": "$arg1$ × $arg2$ píxeles",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      },
-      "arg2": {
-        "content": "$2"
-      }
-    }
-  },
-  "capturePreviewAlt": {
-    "message": "Vista previa de la captura"
-  },
-  "captureSave": {
-    "message": "Guardar como PNG"
-  },
-  "captureSavePdf": {
-    "message": "Guardar como PDF"
-  },
-  "capturePdfWorking": {
-    "message": "Creando el PDF…"
-  },
-  "captureReduced": {
-    "message": "La captura está lista. La página es muy larga, por eso el PNG se ha reducido. El PDF conserva toda la nitidez."
-  },
-  "capturePdfFailed": {
-    "message": "No se pudo crear el PDF. Inténtalo de nuevo o guarda la imagen como PNG."
-  },
-  "captureSaved": {
-    "message": "Descarga iniciada: $arg1$",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
-  "captureCopy": {
-    "message": "Copiar imagen"
-  },
-  "captureCopied": {
-    "message": "Imagen copiada."
-  },
-  "captureCopyFailed": {
-    "message": "No se pudo copiar la imagen. Guárdala como PNG."
-  },
   "feedbackCopied": {
     "message": "Copiado"
   },
-  "feedbackCopyFailed": {
-    "message": "No se pudo copiar"
-  },
   "feedbackSaved": {
     "message": "Guardado"
-  },
-  "feedbackDownloading": {
-    "message": "Descarga iniciada"
   },
   "feedbackSaveFailed": {
     "message": "No se pudo guardar"
@@ -717,6 +623,81 @@
   },
   "closeVerifyError": {
     "message": "No se pudo comprobar qué pestañas se cerraron. Vuelve a buscar."
+  },
+  "sleepPanel": {
+    "message": "Liberar memoria"
+  },
+  "sleepNote": {
+    "message": "Suspende las pestañas que no has usado en 30 minutos. Se quedan en su sitio y se vuelven a cargar al abrirlas. La pestaña actual, las fijadas y las que tienen sonido siguen activas. Puede perderse el texto de un formulario sin enviar."
+  },
+  "sleepAgain": {
+    "message": "Comprobar de nuevo"
+  },
+  "sleepButton_one": {
+    "message": "Suspender 1 pestaña"
+  },
+  "sleepButton_other": {
+    "message": "Suspender $arg1$ pestañas",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepWorking": {
+    "message": "Suspendiendo pestañas..."
+  },
+  "sleepNone": {
+    "message": "Ninguna pestaña lleva 30 minutos sin usarse."
+  },
+  "sleepAsleep_one": {
+    "message": "Hay 1 pestaña suspendida."
+  },
+  "sleepAsleep_other": {
+    "message": "Hay $arg1$ pestañas suspendidas.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepDone_one": {
+    "message": "Se suspendió 1 pestaña. Ábrela cuando la necesites."
+  },
+  "sleepDone_other": {
+    "message": "Se suspendieron $arg1$ pestañas. Ábrelas cuando las necesites.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepKeptAwake_one": {
+    "message": "El navegador mantuvo activa 1 pestaña."
+  },
+  "sleepKeptAwake_other": {
+    "message": "El navegador mantuvo activas $arg1$ pestañas.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepError": {
+    "message": "No se pudieron suspender las pestañas. Inténtalo de nuevo."
+  },
+  "movedText": {
+    "message": "Las capturas ya tienen su propia extensión: Pagepic."
+  },
+  "movedLink": {
+    "message": "Obtener Pagepic"
+  },
+  "movedClose": {
+    "message": "Ocultar esta nota"
   },
   "stalePanel": {
     "message": "Pestañas inactivas"

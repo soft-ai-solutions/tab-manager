@@ -23,10 +23,10 @@ Tab Manager keeps a busy browser under control, without sending anything anywher
 
 • Search every open tab by title or address. Accents and capital letters do not matter. Press Enter to jump to the first match, or close a tab right from the results.
 • Save a tab, a whole tab group or every tab in the window, and reopen it later with the same name and colour.
-• Take a screenshot of the whole page, from top to bottom, or of the visible area. Save it as a PNG, or as an A4 PDF that keeps very long pages sharp, or copy it.
 • Group tabs by site in one click, see existing groups with their real names and ungroup them.
 • Close duplicate tabs. Active and pinned tabs are always kept.
 • Close tabs you have not used for a number of days. Active, pinned and sound-playing tabs are never closed, and every close is confirmed by the browser before it is reported.
+• Free up memory: put websites to sleep that you have not used for 30 minutes. They stay in the tab bar and load again when you open them. Pinned tabs and tabs with sound stay awake.
 • Optional: copy site groups to a folder on your bookmarks bar. Off by default; the bookmarks permission is requested only when you turn it on and given back when you turn it off.
 
 Private by design: no account, no server, no analytics, no network requests. Saved items stay in your browser profile.
@@ -44,6 +44,7 @@ Sekme Yöneticisi kalabalık bir tarayıcıyı hiçbir yere veri göndermeden d�
 • Sekmeleri tek tıkla siteye göre grupla (sitenin grubu varsa sekmeler ona eklenir), var olan grupları gerçek adlarıyla gör ve ayır.
 • Yinelenen sekmeleri kapat. Etkin ve sabitlenmiş sekmeler her zaman korunur.
 • Belirli gündür kullanmadığın sekmeleri kapat. Etkin, sabitlenmiş ve ses çalan sekmeler asla kapatılmaz; her kapanış tarayıcı doğruladıktan sonra bildirilir.
+• Belleği boşalt: 30 dakikadır kullanmadığın siteleri uyut. Sekme çubuğunda kalırlar, açtığında yeniden yüklenirler. Sabitlenmiş ve ses çalan sekmeler uyanık kalır.
 • İsteğe bağlı: site gruplarını yer işaretleri çubuğundaki bir klasöre kopyala. Varsayılan kapalı; yer işareti izni yalnız açtığında istenir.
 
 Tasarım gereği gizli: hesap yok, sunucu yok, analiz yok, ağ isteği yok. Kayıtlar tarayıcı profilinde kalır.
@@ -54,18 +55,16 @@ Türkçe, İngilizce, Almanca, İspanyolca ve Fransızca. Açık ve koyu tema. K
 ## Single purpose (Chrome Web Store)
 
 ```
-Find, organise, save and close the user's open browser tabs.
+Find, organise, save, put to sleep and close the user's open browser tabs.
 ```
 
 ## Permission justifications (Chrome Web Store)
 
 | Field | Text |
 | --- | --- |
-| tabs | `Reads tab titles and addresses to search open tabs, find duplicates and inactive tabs, and group tabs by site; activates, opens and closes only the tabs the user chooses.` |
+| tabs | `Reads tab titles and addresses to search open tabs, find duplicates and inactive tabs, and group tabs by site; activates, opens and closes only the tabs the user chooses, and puts unused tabs to sleep when the user presses the button.` |
 | tabGroups | `Creates, names, colours and ungroups tab groups when the user groups tabs by site or restores a saved group.` |
 | storage | `Stores the tabs and groups the user explicitly saves, locally in the browser profile.` |
-| activeTab | `Takes a picture of the current tab, only when the user presses a screenshot button in the popup.` |
-| scripting | `Scrolls the current tab step by step for a full-page screenshot and restores its position and styles afterwards. Only packaged code is used.` |
 | bookmarks (optional) | `Requested only when the user turns on copying site groups to the bookmarks bar; writes bookmarks into the extension's own folder and never deletes bookmarks.` |
 | Remote code | `No, I am not using remote code.` |
 

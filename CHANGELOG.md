@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] - 2026-12-27
+
+### Added
+
+- **Free up memory:** puts tabs to sleep that were not used for 30 minutes. They stay in the tab bar and load again when you open them. The tab you are on, pinned tabs and tabs with sound stay awake, and nothing is closed.
+
+### Changed
+
+- The screenshot has its own extension now: [Pagepic](https://github.com/soft-ai-solutions/pagepic). People who used an earlier version see one short note about it.
+- Two permissions fewer: `activeTab` and `scripting` are gone. Tab Manager can no longer run anything inside a page.
+
 ## [2.9.0] - 2026-12-27
 
 ### Fixed

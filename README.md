@@ -1,6 +1,6 @@
 # Tab Manager
 
-Search, save, group, clean up and screenshot your open browser tabs. Everything stays on your device: no account, no server, no tracking.
+Search, save, group and clean up your open browser tabs, and put unused ones to sleep. Everything stays on your device: no account, no server, no tracking.
 
 Works in **Chrome, Edge, Brave and other Chromium browsers (121+)** and **Firefox (140+)** on Windows, macOS and Linux. The interface follows the browser language: English, Turkish, German, Spanish and French.
 
@@ -12,10 +12,10 @@ Works in **Chrome, Edge, Brave and other Chromium browsers (121+)** and **Firefo
 | --- | --- | --- |
 | **Search** | Finds open tabs in every window by title or address. Ignores case and accents (`cafe` finds `Café`, `istanbul` finds `İstanbul`). `Enter` opens the first match, arrow keys move through results, × or `Delete` closes a tab. The header shows how many tabs and windows are open. | Closing reports success only after the browser confirms it. |
 | **Saved** | Saves a single tab, a whole group or every tab of the current window, and reopens it later as a tab group with the same name and colour. | Only `http`/`https` addresses without a password are saved. Delete asks for a second press. A damaged record never hides the others. |
-| **Screenshot** | Takes a picture of the whole page, from top to bottom, or of the visible area. Save it as a PNG, or as an A4 PDF that keeps very long pages sharp, or copy it. | Starts only when you press the button and only reads the tab you are on. The page is put back exactly as it was. The picture never leaves your device. |
 | **Group by site** | Puts ungrouped tabs of the same site and window into a named tab group. If that site already has a group, the tabs join it, and duplicate groups of one site are merged. Lists existing groups with their real names and colours; each can be ungrouped. | Pinned tabs are never grouped. Groups you named yourself are left alone. |
 | **Bookmarks (optional)** | Copies site groups into a folder on the bookmarks bar. | Off by default; asks for the bookmarks permission only when you turn it on and gives it back when you turn it off. Never deletes bookmarks; running it twice adds nothing twice. Group chips the browser itself pins to the bookmarks bar are a browser setting, not this extension. |
 | **Duplicates** | Finds tabs with the same address (ignoring `#fragment`) and closes the extra copies. | Active and pinned tabs are always kept. Each tab is re-checked right before it is closed. |
+| **Free up memory** | Puts websites to sleep that you have not used for 30 minutes. They stay in the tab bar and load again when you open them. | The tab you are on, pinned tabs and tabs with sound stay awake. Nothing is closed, and only tabs the browser confirms are counted. Text in a form you have not sent yet can be lost. |
 | **Inactive tabs** | Finds tabs you have not used for N days (1 to 3650) and closes them after you confirm. | Active, pinned and sound-playing tabs are never closed. Success is reported only after the browser confirms the tab is gone. |
 
 Keyboard: `Alt+Shift+K` (macOS: `Option+Shift+K`) opens the popup. Change it at `chrome://extensions/shortcuts` or, in Firefox, `about:addons` → gear → *Manage Extension Shortcuts*. Inside the popup, `Ctrl+K` / `⌘K` focuses search.
@@ -45,11 +45,9 @@ Load `dist/chromium` (or `src/` directly) as an unpacked extension, or `dist/fir
 
 | Permission | Why |
 | --- | --- |
-| `tabs` | Read tab titles and addresses for search, duplicates, inactive tabs and grouping; activate, open and close tabs you choose. |
+| `tabs` | Read tab titles and addresses for search, duplicates, inactive tabs and grouping; activate, open and close tabs you choose, and put unused ones to sleep. |
 | `tabGroups` | Create, name, colour and ungroup tab groups. |
 | `storage` | Keep your saved tabs and groups in the browser profile. |
-| `activeTab` | Photograph the tab you opened the popup on, only after you press a screenshot button. |
-| `scripting` | Scroll that one tab for a full-page screenshot and put it back afterwards. |
 | `bookmarks` (optional) | Only when you turn on "Also copy groups to the bookmarks bar". |
 
 No host permissions, no content scripts that run on their own, no remote code, no network requests. In Chromium a tiny background worker (`src/background.js`) reads and stores nothing; it only lets the browser keep the popup's process ready while you use your tabs. Details: [PRIVACY.md](PRIVACY.md).
@@ -76,8 +74,6 @@ src/                 the extension (load this folder unpacked)
   background.js      Chromium only: keeps the popup's process ready, does no work
   boot.mjs           first paint: texts and open sections, then loads the rest
   popup.html/.mjs    the popup UI
-  capture*.mjs       screenshots, loaded on use
-  pdf.mjs            PDF writer, loaded on use
   i18n.mjs           translations and plural rules
   _locales/          messages.json per language
 scripts/build.mjs    builds Chromium, Chrome Web Store and Firefox packages (no dependencies)
@@ -85,6 +81,8 @@ tests/unit/          fast tests against an in-memory browser model
 tests/e2e/           Playwright tests in real Chromium
 docs/                team install guide, store listing texts
 ```
+
+Pictures of web pages were part of versions 2.8 and 2.9. They now have their own extension, [Pagepic](https://github.com/soft-ai-solutions/pagepic), and Tab Manager needs two permissions fewer.
 
 ### Translations
 

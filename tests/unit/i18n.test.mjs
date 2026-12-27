@@ -182,7 +182,7 @@ describe("i18n.mjs", () => {
     const heading = make({ i18n: "extName" });
     const input = make({ i18nPlaceholder: "searchPlaceholder", i18nAriaLabel: "searchLabel" });
     const link = make({ i18nTitle: "saveTab" });
-    const image = make({ i18nAlt: "capturePreviewAlt" });
+    const image = make({ i18nAlt: "savedPanel" });
     const root = {
       documentElement: { lang: "", dir: "" },
       querySelectorAll: () => [heading, input, link, image],
@@ -192,7 +192,7 @@ describe("i18n.mjs", () => {
     assert.equal(input.attributes.placeholder, "Type a title or address");
     assert.equal(input.attributes["aria-label"], "Search open tabs");
     assert.equal(link.attributes.title, "Save tab");
-    assert.equal(image.attributes.alt, "Preview of the screenshot");
+    assert.equal(image.attributes.alt, "Saved");
     assert.equal(root.documentElement.lang, "en");
     assert.equal(root.documentElement.dir, "ltr");
   });

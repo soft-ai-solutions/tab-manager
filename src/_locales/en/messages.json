@@ -4,7 +4,7 @@
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "Search, save, group, clean up and screenshot your tabs. Everything stays on your device.",
+    "message": "Search, save, group and clean up your tabs, and put unused ones to sleep to free memory. Everything stays on your device.",
     "description": "Store/extension description, max 132 chars"
   },
   "tagline": {
@@ -292,105 +292,11 @@
   "deleteFailed": {
     "message": "Could not delete. Try again."
   },
-  "capturePanel": {
-    "message": "Screenshot"
-  },
-  "captureNote": {
-    "message": "Takes a picture of the tab you are on. Keep this window open until it is ready. The picture stays on your device."
-  },
-  "captureFull": {
-    "message": "Capture the full page"
-  },
-  "captureVisible": {
-    "message": "Capture the visible area"
-  },
-  "captureCancel": {
-    "message": "Cancel"
-  },
-  "captureProgressLabel": {
-    "message": "Screenshot progress"
-  },
-  "captureWorking": {
-    "message": "Taking the screenshot…"
-  },
-  "captureJoining": {
-    "message": "Putting the picture together…"
-  },
-  "captureDone": {
-    "message": "The screenshot is ready."
-  },
-  "captureTruncated": {
-    "message": "The screenshot is ready. The page is very long, so only its first part is included."
-  },
-  "captureCancelled": {
-    "message": "Screenshot cancelled."
-  },
-  "captureChanged": {
-    "message": "The page or tab changed during the screenshot. Try again."
-  },
-  "captureRestricted": {
-    "message": "The browser does not let extensions scroll this page. Try capturing the visible area."
-  },
-  "captureFailed": {
-    "message": "Could not take a screenshot of this page."
-  },
-  "captureDetails": {
-    "message": "$arg1$ × $arg2$ pixels",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      },
-      "arg2": {
-        "content": "$2"
-      }
-    }
-  },
-  "capturePreviewAlt": {
-    "message": "Preview of the screenshot"
-  },
-  "captureSave": {
-    "message": "Save as PNG"
-  },
-  "captureSavePdf": {
-    "message": "Save as PDF"
-  },
-  "capturePdfWorking": {
-    "message": "Making the PDF…"
-  },
-  "captureReduced": {
-    "message": "The screenshot is ready. The page is very long, so the PNG is smaller than the page. The PDF keeps the full sharpness."
-  },
-  "capturePdfFailed": {
-    "message": "Could not make the PDF. Try again, or save the picture as PNG."
-  },
-  "captureSaved": {
-    "message": "Download started: $arg1$",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
-  "captureCopy": {
-    "message": "Copy picture"
-  },
-  "captureCopied": {
-    "message": "Picture copied."
-  },
-  "captureCopyFailed": {
-    "message": "Could not copy the picture. Save it as PNG instead."
-  },
   "feedbackCopied": {
     "message": "Copied"
   },
-  "feedbackCopyFailed": {
-    "message": "Could not copy"
-  },
   "feedbackSaved": {
     "message": "Saved"
-  },
-  "feedbackDownloading": {
-    "message": "Download started"
   },
   "feedbackSaveFailed": {
     "message": "Could not save"
@@ -786,6 +692,81 @@
   },
   "closeVerifyError": {
     "message": "Could not verify which tabs closed. Scan again."
+  },
+  "sleepPanel": {
+    "message": "Free up memory"
+  },
+  "sleepNote": {
+    "message": "Puts tabs to sleep that you have not used for 30 minutes. They stay where they are and load again when you open them. The tab you are on, pinned tabs and tabs with sound stay awake. Text in a form you have not sent yet can be lost."
+  },
+  "sleepAgain": {
+    "message": "Check again"
+  },
+  "sleepButton_one": {
+    "message": "Put 1 tab to sleep"
+  },
+  "sleepButton_other": {
+    "message": "Put $arg1$ tabs to sleep",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepWorking": {
+    "message": "Putting tabs to sleep..."
+  },
+  "sleepNone": {
+    "message": "No tab has been unused for 30 minutes."
+  },
+  "sleepAsleep_one": {
+    "message": "1 tab is asleep."
+  },
+  "sleepAsleep_other": {
+    "message": "$arg1$ tabs are asleep.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepDone_one": {
+    "message": "1 tab went to sleep. Open it whenever you need it."
+  },
+  "sleepDone_other": {
+    "message": "$arg1$ tabs went to sleep. Open them whenever you need them.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepKeptAwake_one": {
+    "message": "The browser kept 1 tab awake."
+  },
+  "sleepKeptAwake_other": {
+    "message": "The browser kept $arg1$ tabs awake.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    },
+    "description": "$1 = count"
+  },
+  "sleepError": {
+    "message": "The tabs could not be put to sleep. Try again."
+  },
+  "movedText": {
+    "message": "Screenshots now have their own extension: Pagepic."
+  },
+  "movedLink": {
+    "message": "Get Pagepic"
+  },
+  "movedClose": {
+    "message": "Hide this note"
   },
   "stalePanel": {
     "message": "Inactive tabs"

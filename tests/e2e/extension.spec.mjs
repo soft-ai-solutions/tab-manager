@@ -18,7 +18,7 @@ test.describe("popup", () => {
     await expect(popup.locator("#search-input")).toHaveAttribute("placeholder", msg("searchPlaceholder"));
     await expect(popup.locator("#search-input")).toBeFocused();
     await expect(popup.locator("html")).toHaveAttribute("lang", /^en/);
-    for (const summary of ["savedPanel", "sitePanel", "dupPanel", "stalePanel"]) {
+    for (const summary of ["savedPanel", "sitePanel", "dupPanel", "sleepPanel", "stalePanel"]) {
       await expect(popup.getByText(msg(summary), { exact: true })).toBeVisible();
     }
     await expect(popup.locator("#saved-sessions-status")).toHaveText(msg("savedEmpty"));
@@ -80,7 +80,7 @@ test.describe("opening", () => {
       ["boot.mjs", "i18n.mjs", "icon-48.png", "popup.css", "popup.html"],
     );
     expect(order.slice(shown + 1)).toEqual(expect.arrayContaining(["popup.mjs", "core.mjs"]));
-    expect(order.join()).not.toMatch(/capture|pdf/);
+    expect([...new Set(order.slice(shown + 1))].sort()).toEqual(["core.mjs", "popup.mjs"]);
   });
 
   test("opens in under a second with many tabs and saved items", async ({ popup, browserApi }) => {
@@ -137,6 +137,93 @@ test.describe("opening", () => {
     await popup.reload();
     await expect(popup.locator("#search-results .tab-title")).toHaveText(["Early bird"]);
     await expect(popup.locator("#duplicate-status")).toHaveText(msg("dupNone"));
+  });
+});
+
+test.describe("sleeping tabs", () => {
+  // The popup lives 31 minutes in the future, so tabs opened by the test count as unused.
+  const later = () => {
+    const now = Date.now;
+    Date.now = () => now() + 31 * 60 * 1000;
+  };
+
+  test("puts unused websites to sleep, keeps pinned and used ones awake, and closes nothing", async ({ popup, browserApi }) => {
+    const [first, second, pinned] = [site("sleepy", "/1", "First"), site("sleepy", "/2", "Second"), site("sleepy", "/3", "Pinned")];
+    await browserApi.openTabs([first, second, pinned]);
+    await browserApi.evaluate(async (url) => {
+      const tab = (await chrome.tabs.query({})).find((entry) => entry.url === url);
+      await chrome.tabs.update(tab.id, { pinned: true });
+    }, pinned);
+
+    await openPanel(popup, "sleep-panel");
+    await expect(popup.locator("#sleep-status")).toHaveText(msg("sleepNone"));
+    await expect(popup.locator("#sleep-button")).toHaveText(msg("sleepAgain"));
+    // The section opens at the bottom of the popup: its end must be in the window, not below it.
+    await expect(popup.locator("#sleep-status")).toBeInViewport({ ratio: 1 });
+
+    await popup.addInitScript(later);
+    await popup.reload();
+    await expect(popup.locator("#sleep-button")).toHaveText(msg("sleepButton_other", 2));
+    await popup.locator("#sleep-button").click();
+    await expect(popup.locator("#sleep-status")).toHaveText(msg("sleepDone_other", 2));
+    await expect(popup.locator("#sleep-status")).toHaveAttribute("data-tone", "success");
+    await expect(popup.locator("#sleep-status")).toBeInViewport({ ratio: 1 });
+
+    const asleep = Object.fromEntries((await browserApi.webTabs()).map((tab) => [tab.url, tab.discarded]));
+    expect(asleep).toEqual({ [first]: true, [second]: true, [pinned]: false });
+
+    await popup.reload();
+    await expect(popup.locator("#sleep-status")).toHaveText(`${msg("sleepNone")} ${msg("sleepAsleep_other", 2)}`);
+  });
+
+  test("a sleeping tab is still found, and opening it loads it again", async ({ popup, browserApi }) => {
+    const url = site("dozing", "/", "Dozing page");
+    await browserApi.openTabs([url]);
+    await popup.addInitScript(later);
+    await popup.reload();
+    await openPanel(popup, "sleep-panel");
+    await popup.locator("#sleep-button").click();
+    await expect(popup.locator("#sleep-status")).toHaveText(msg("sleepDone_one"));
+    await popup.locator("#search-input").fill("dozing");
+    await popup.locator("#search-input").press("Enter").catch((error) => {
+      if (!/closed/i.test(String(error))) {
+        throw error;
+      }
+    });
+    await expect
+      .poll(async () => {
+        const tab = (await browserApi.tabs()).find((entry) => entry.url === url);
+        return [tab?.active, tab?.discarded];
+      })
+      .toEqual([true, false]);
+  });
+});
+
+test.describe("the note about screenshots", () => {
+  const known = () => localStorage.setItem("openPanels", localStorage.getItem("openPanels") ?? '["capture-panel"]');
+
+  test("people who are new here never see it", async ({ popup }) => {
+    await expect(popup.locator("#moved-note")).toBeHidden();
+    await popup.reload();
+    await expect(popup.locator("#saved-sessions-status")).toHaveText(msg("savedEmpty"));
+    await expect(popup.locator("#moved-note")).toBeHidden();
+  });
+
+  test("people who used an earlier version see it until they close it", async ({ popup }) => {
+    await popup.evaluate(() => localStorage.clear());
+    await popup.addInitScript(known);
+    await popup.reload();
+    const note = popup.locator("#moved-note");
+    await expect(note).toBeVisible();
+    await expect(note.locator("p")).toHaveText(msg("movedText"));
+    await expect(popup.locator("#moved-link")).toHaveAttribute("href", "https://github.com/soft-ai-solutions/pagepic#install");
+    const sizes = await note.locator("a, button").evaluateAll((items) => items.map((item) => item.getBoundingClientRect().height));
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(36);
+    await popup.locator("#moved-close").click();
+    await expect(note).toBeHidden();
+    await popup.reload();
+    await expect(popup.locator("#saved-sessions-status")).toHaveText(msg("savedEmpty"));
+    await expect(note).toBeHidden();
   });
 });
 

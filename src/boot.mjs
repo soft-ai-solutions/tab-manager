@@ -30,6 +30,11 @@ export function rememberOpenPanels() {
   writeLocalPreference(OPEN_PANELS_KEY, JSON.stringify(open));
 }
 
+// True when the popup was opened before in this profile, also with an earlier version.
+export function isKnownProfile() {
+  return readLocalPreference(OPEN_PANELS_KEY) !== null;
+}
+
 function restoreOpenPanels() {
   try {
     const open = JSON.parse(readLocalPreference(OPEN_PANELS_KEY) || "[]");

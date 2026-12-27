@@ -75,46 +75,6 @@
           </div>
         </details>
 
-        <details id="capture-panel">
-          <summary>
-            <svg class="icon icon-panel" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5a1.5 1.5 0 0 1 1.5-1.5h2.2l1.5-2h5.6l1.5 2h2.2A1.5 1.5 0 0 1 20 8.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
-            <span data-i18n="capturePanel">Screenshot</span>
-            <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4 4 4-4"/></svg>
-          </summary>
-          <div class="panel-content">
-            <p class="panel-note" data-i18n="captureNote"></p>
-            <button id="capture-full-button" class="primary-button" type="button" data-i18n="captureFull"></button>
-            <button id="capture-visible-button" class="secondary-button" type="button" data-i18n="captureVisible"></button>
-            <div
-              id="capture-progress"
-              class="progress"
-              role="progressbar"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              data-i18n-aria-label="captureProgressLabel"
-              hidden
-            ><span></span></div>
-            <button id="capture-cancel-button" class="secondary-button" type="button" data-i18n="captureCancel" hidden></button>
-            <p id="capture-status" class="status" role="status" aria-live="polite"></p>
-            <figure id="capture-result" class="capture-result" hidden>
-              <img id="capture-preview" data-i18n-alt="capturePreviewAlt" alt="" />
-              <figcaption id="capture-details" class="tab-detail"></figcaption>
-              <button id="capture-save-button" class="primary-button" type="button">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5L16.5 11M5 19.5h14"/></svg>
-                <span data-i18n="captureSave"></span>
-              </button>
-              <button id="capture-pdf-button" class="secondary-button" type="button">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5L16.5 11M5 19.5h14"/></svg>
-                <span data-i18n="captureSavePdf"></span>
-              </button>
-              <button id="capture-copy-button" class="secondary-button" type="button">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5A1.5 1.5 0 0 0 14 4H6a2 2 0 0 0-2 2v8a1.5 1.5 0 0 0 1.5 1.5"/></svg>
-                <span data-i18n="captureCopy"></span>
-              </button>
-            </figure>
-          </div>
-        </details>
-
         <details id="site-panel">
           <summary>
             <svg class="icon icon-panel" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
@@ -171,6 +131,19 @@
           </div>
         </details>
 
+        <details id="sleep-panel">
+          <summary>
+            <svg class="icon icon-panel" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A7.7 7.7 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z"/></svg>
+            <span data-i18n="sleepPanel">Free up memory</span>
+            <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4 4 4-4"/></svg>
+          </summary>
+          <div class="panel-content">
+            <p class="panel-note" data-i18n="sleepNote"></p>
+            <button id="sleep-button" class="primary-button" type="button" data-i18n="sleepAgain"></button>
+            <p id="sleep-status" class="status" role="status" aria-live="polite"></p>
+          </div>
+        </details>
+
         <details id="inactive-panel">
           <summary>
             <svg class="icon icon-panel" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>
@@ -203,6 +176,12 @@
           </div>
         </details>
       </div>
+
+      <aside id="moved-note" class="moved-note" hidden>
+        <p data-i18n="movedText"></p>
+        <a id="moved-link" class="secondary-button" href="https://github.com/soft-ai-solutions/pagepic#install" target="_blank" rel="noopener" data-i18n="movedLink"></a>
+        <button id="moved-close" class="secondary-button" type="button" data-i18n="movedClose"></button>
+      </aside>
     </main>
   </body>
 </html>
