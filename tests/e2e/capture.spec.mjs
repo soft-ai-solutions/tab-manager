@@ -240,10 +240,32 @@ test.describe("screenshot", () => {
     await expect(status(popup)).toHaveText(msg("captureSaved", download.suggestedFilename()));
 
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await popup.locator("#capture-copy-button").click();
+    const copyButton = popup.locator("#capture-copy-button");
+    const green = await popup.evaluate(() => {
+      const probe = document.createElement("i");
+      probe.style.color = "var(--success)";
+      document.body.append(probe);
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    });
+    await copyButton.click();
     await expect(status(popup)).toHaveText(msg("captureCopied"));
+    await expect(copyButton).toHaveText(msg("feedbackCopied"));
+    await expect(copyButton.locator(".icon-check")).toBeVisible();
+    await expect(copyButton).toHaveCSS("background-color", green);
     const types = await popup.evaluate(async () => (await navigator.clipboard.read())[0].types);
     expect(types).toContain("image/png");
+    await expect(copyButton).toHaveText(msg("captureCopy"));
+    await expect(copyButton).not.toHaveClass(/is-success/);
+
+    await popup.evaluate(() => {
+      navigator.clipboard.write = () => Promise.reject(new Error("blocked"));
+    });
+    await copyButton.click();
+    await expect(copyButton).toHaveText(msg("feedbackCopyFailed"));
+    await expect(copyButton).toHaveClass(/is-error/);
+    await expect(status(popup)).toHaveText(msg("captureCopyFailed"));
   });
 
   test("saves a very long page as a sharp PDF without losing or repeating a row", async ({ popup, context }) => {

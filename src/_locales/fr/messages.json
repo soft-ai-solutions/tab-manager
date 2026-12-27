@@ -397,6 +397,21 @@
   "captureCopyFailed": {
     "message": "Impossible de copier l’image. Enregistrez-la en PNG."
   },
+  "feedbackCopied": {
+    "message": "Copié"
+  },
+  "feedbackCopyFailed": {
+    "message": "Copie impossible"
+  },
+  "feedbackSaved": {
+    "message": "Enregistré"
+  },
+  "feedbackDownloading": {
+    "message": "Téléchargement lancé"
+  },
+  "feedbackSaveFailed": {
+    "message": "Enregistrement impossible"
+  },
   "sitePanel": {
     "message": "Regrouper par site"
   },

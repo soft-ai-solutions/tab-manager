@@ -380,6 +380,21 @@
   "captureCopyFailed": {
     "message": "Could not copy the picture. Save it as PNG instead."
   },
+  "feedbackCopied": {
+    "message": "Copied"
+  },
+  "feedbackCopyFailed": {
+    "message": "Could not copy"
+  },
+  "feedbackSaved": {
+    "message": "Saved"
+  },
+  "feedbackDownloading": {
+    "message": "Download started"
+  },
+  "feedbackSaveFailed": {
+    "message": "Could not save"
+  },
   "sitePanel": {
     "message": "Group by site"
   },

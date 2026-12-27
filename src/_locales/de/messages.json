@@ -352,6 +352,21 @@
   "captureCopyFailed": {
     "message": "Das Bild konnte nicht kopiert werden. Speichere es stattdessen als PNG."
   },
+  "feedbackCopied": {
+    "message": "Kopiert"
+  },
+  "feedbackCopyFailed": {
+    "message": "Nicht kopiert"
+  },
+  "feedbackSaved": {
+    "message": "Gespeichert"
+  },
+  "feedbackDownloading": {
+    "message": "Download gestartet"
+  },
+  "feedbackSaveFailed": {
+    "message": "Nicht gespeichert"
+  },
   "sitePanel": {
     "message": "Nach Website gruppieren"
   },

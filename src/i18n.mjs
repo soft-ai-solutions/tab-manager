@@ -57,16 +57,28 @@ export function plural(key, count, ...values) {
   );
 }
 
+let dateFormat;
+let dateLocale;
+// Building a formatter is slow and formatting is fast: one serves every date in the lists.
+function dateTimeFormat() {
+  const locale = uiLocale();
+  if (!dateFormat || dateLocale !== locale) {
+    dateFormat = new Intl.DateTimeFormat(locale, {
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
+    dateLocale = locale;
+  }
+  return dateFormat;
+}
+
 export function formatDateTime(timestamp) {
   const date = new Date(timestamp);
   if (Number.isNaN(date.getTime())) {
     return "";
   }
   try {
-    return date.toLocaleString(uiLocale(), {
-      dateStyle: "medium",
-      timeStyle: "short",
-    });
+    return dateTimeFormat().format(date);
   } catch {
     return date.toISOString();
   }

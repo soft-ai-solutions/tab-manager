@@ -58,6 +58,88 @@ test.describe("popup", () => {
   });
 });
 
+test.describe("opening", () => {
+  test("the popup is shown before the rest of the extension is loaded", async ({ popup, context }) => {
+    // The browser shows a popup at its load event: whatever is asked for earlier delays it.
+    const session = await context.newCDPSession(popup);
+    const order = [];
+    session.on("Network.requestWillBeSent", ({ request }) => {
+      if (!request.url.startsWith("data:")) {
+        order.push(request.url.split("/").pop());
+      }
+    });
+    session.on("Page.loadEventFired", () => order.push("(shown)"));
+    await session.send("Network.enable");
+    await session.send("Page.enable");
+    await popup.reload();
+    await expect(popup.locator("#saved-sessions-status")).toHaveText(msg("savedEmpty"));
+    await expect.poll(() => order).toContain("core.mjs");
+
+    const shown = order.indexOf("(shown)");
+    expect([...new Set(order.slice(0, shown))].sort()).toEqual(
+      ["boot.mjs", "i18n.mjs", "icon-48.png", "popup.css", "popup.html"],
+    );
+    expect(order.slice(shown + 1)).toEqual(expect.arrayContaining(["popup.mjs", "core.mjs"]));
+    expect(order.join()).not.toMatch(/capture|pdf/);
+  });
+
+  test("opens in under a second with many tabs and saved items", async ({ popup, browserApi }) => {
+    await popup.close();
+    await browserApi.evaluate(async () => {
+      const tabs = Array.from({ length: 20 }, (_, n) => ({ title: `Page ${n}`, url: `https://many.test/${n}` }));
+      const records = Array.from({ length: 300 }, (_, n) => {
+        const id = `many-${n}`;
+        return [`savedSession:${id}`, { id, kind: "group", title: `Group ${n}`, color: "blue", createdAt: Date.now() - n * 60_000, tabs }];
+      });
+      await chrome.storage.local.set(Object.fromEntries(records));
+      for (let n = 0; n < 60; n += 1) {
+        await chrome.tabs.create({ url: "about:blank", active: false });
+      }
+    });
+    const times = [];
+    for (let round = 0; round < 3; round += 1) {
+      times.push(
+        await browserApi.evaluate(async () => {
+          const clicked = Date.now();
+          await chrome.action.openPopup();
+          for (;;) {
+            const [view] = chrome.extension.getViews({ type: "popup" });
+            const [page] = view?.performance.getEntriesByType("navigation") ?? [];
+            const isReady = view?.document.querySelectorAll("#saved-sessions-results > li").length === 300;
+            if (page?.loadEventEnd && isReady) {
+              const times = { shown: view.performance.timeOrigin + page.loadEventEnd - clicked, ready: Date.now() - clicked };
+              view.close();
+              return times;
+            }
+            await new Promise((resolve) => setTimeout(resolve, 5));
+          }
+        }),
+      );
+      await expect
+        .poll(() => browserApi.evaluate(() => chrome.extension.getViews({ type: "popup" }).length))
+        .toBe(0);
+    }
+    test.info().annotations.push({ type: "opening", description: JSON.stringify(times) });
+    // The best of three: a busy test machine can delay one of them.
+    expect(Math.min(...times.map((time) => time.shown))).toBeLessThan(1000);
+    expect(Math.min(...times.map((time) => time.ready))).toBeLessThan(1000);
+  });
+
+  test("keeps what was typed and pressed before the popup was ready", async ({ popup, browserApi }) => {
+    await browserApi.openTabs([site("early", "/", "Early bird")]);
+    await popup.addInitScript(() => {
+      // The first paint is done, the rest of the extension is not loaded yet.
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelector("#search-input").value = "early bird";
+        document.querySelector("#duplicate-scan-button").click();
+      });
+    });
+    await popup.reload();
+    await expect(popup.locator("#search-results .tab-title")).toHaveText(["Early bird"]);
+    await expect(popup.locator("#duplicate-status")).toHaveText(msg("dupNone"));
+  });
+});
+
 test.describe("search", () => {
   test("finds tabs by title or address, ignoring accents, and Enter opens the first one", async ({ popup, browserApi }) => {
     const alpha = site("alpha", "/report", "Quarterly Café Report");
@@ -217,6 +299,10 @@ test.describe("saved tabs and groups", () => {
     await openPanel(popup, "saved-sessions-panel");
     await popup.getByRole("button", { name: msg("saveWindow") }).click();
     await expect(popup.locator("#saved-sessions-status")).toContainText(msg("savedGroupDone_other", 2));
+    const saveButton = popup.locator("#save-window-button");
+    await expect(saveButton).toHaveClass(/is-success/);
+    await expect(saveButton).toHaveText(msg("feedbackSaved"));
+    await expect(saveButton).toHaveText(msg("saveWindow"));
     const item = popup.locator("#saved-sessions-results > li");
     await expect(item.locator(".group-title")).toHaveText(/^Window, /);
     await expect(item.locator(".tab-detail")).toContainText(msg("tabCount_other", 2));

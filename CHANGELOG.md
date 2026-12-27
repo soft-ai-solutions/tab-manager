@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.9.0] - 2026-12-27
+
+### Fixed
+
+- **Opening:** the popup is shown before the rest of the extension is loaded. Until now the browser waited for every file, the screenshot and PDF code included, before it showed anything, which took long on a busy computer. What you type or press in the meantime is kept.
+- **Opening on a busy computer (Chromium):** every click used to start a new browser process first. A tiny background worker now wakes with your tab and window use, so that process is usually there before the click. It reads and stores nothing, has no timer, and sleeps when the browser is idle. No new permission.
+- Long lists of saved items are drawn faster, and the screenshot code is only loaded when you use it.
+
+### Added
+
+- **The pressed button answers:** "Copy picture" turns green with a check mark and says "Copied"; the save and download buttons answer in the same way. If something goes wrong, the button turns red and says so. In all five languages.
+- Status lines show success in green and problems in red, each with an icon.
+
+### Changed
+
+- New look for the popup: sections with icons, larger text (nothing under 13 px), larger buttons, a search field with an icon, and a drawn switch and number field instead of the browser's own.
+
 ## [2.8.0] - 2026-12-23
 
 ### Added

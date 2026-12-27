@@ -52,7 +52,7 @@ Load `dist/chromium` (or `src/` directly) as an unpacked extension, or `dist/fir
 | `scripting` | Scroll that one tab for a full-page screenshot and put it back afterwards. |
 | `bookmarks` (optional) | Only when you turn on "Also copy groups to the bookmarks bar". |
 
-No host permissions, no content scripts that run on their own, no background worker, no remote code, no network requests. Details: [PRIVACY.md](PRIVACY.md).
+No host permissions, no content scripts that run on their own, no remote code, no network requests. In Chromium a tiny background worker (`src/background.js`) reads and stores nothing; it only lets the browser keep the popup's process ready while you use your tabs. Details: [PRIVACY.md](PRIVACY.md).
 
 ## Development
 
@@ -73,7 +73,11 @@ Project layout:
 ```
 src/                 the extension (load this folder unpacked)
   core.mjs           all tab, group, storage and bookmark logic (pure, tested)
+  background.js      Chromium only: keeps the popup's process ready, does no work
+  boot.mjs           first paint: texts and open sections, then loads the rest
   popup.html/.mjs    the popup UI
+  capture*.mjs       screenshots, loaded on use
+  pdf.mjs            PDF writer, loaded on use
   i18n.mjs           translations and plural rules
   _locales/          messages.json per language
 scripts/build.mjs    builds Chromium, Chrome Web Store and Firefox packages (no dependencies)

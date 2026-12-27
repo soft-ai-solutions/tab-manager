@@ -20,7 +20,7 @@
     "message": "Açık sekmelerde ara"
   },
   "searchPlaceholder": {
-    "message": "Başlık veya adres yaz"
+    "message": "Başlık veya adres yazın"
   },
   "searchBusy": {
     "message": "Sekmeler aranıyor…"
@@ -396,6 +396,21 @@
   },
   "captureCopyFailed": {
     "message": "Görüntü kopyalanamadı. PNG olarak kaydedebilirsiniz."
+  },
+  "feedbackCopied": {
+    "message": "Kopyalandı"
+  },
+  "feedbackCopyFailed": {
+    "message": "Kopyalanamadı"
+  },
+  "feedbackSaved": {
+    "message": "Kaydedildi"
+  },
+  "feedbackDownloading": {
+    "message": "İndirme başladı"
+  },
+  "feedbackSaveFailed": {
+    "message": "Kaydedilemedi"
   },
   "sitePanel": {
     "message": "Siteye göre grupla"

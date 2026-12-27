@@ -21,18 +21,12 @@ import {
   ungroupTabGroup,
 } from "./core.mjs";
 import {
-  canvasToBlob,
-  captureFileName,
-  captureFullPage,
-  captureVisibleArea,
-  composeImage,
-  dataUrlToBlob,
-  describePicture,
-  describeScreen,
-  findCaptureTab,
-} from "./capture.mjs";
-import { buildPdf } from "./pdf.mjs";
-import { formatDateTime, localizeDocument, plural, t } from "./i18n.mjs";
+  readLocalPreference,
+  rememberOpenPanels,
+  takeEarlyInput,
+  writeLocalPreference,
+} from "./boot.mjs";
+import { formatDateTime, plural, t } from "./i18n.mjs";
 
 const extensionApi = globalThis.browser ?? globalThis.chrome;
 const $ = (selector) => document.querySelector(selector);
@@ -47,6 +41,7 @@ const savedSessionsPanel = $("#saved-sessions-panel");
 const savedSessionsSearchInput = $("#saved-sessions-search");
 const savedSessionsStatus = $("#saved-sessions-status");
 const savedSessionsResults = $("#saved-sessions-results");
+const capturePanel = $("#capture-panel");
 const captureFullButton = $("#capture-full-button");
 const captureVisibleButton = $("#capture-visible-button");
 const captureCancelButton = $("#capture-cancel-button");
@@ -80,11 +75,11 @@ const inactiveCloseButton = $("#inactive-close-button");
 
 const BOOKMARK_SYNC_ENABLED_KEY = "bookmarkSyncEnabled";
 const BOOKMARK_FOLDER_ID_KEY = "bookmarkSyncFolderId";
-const OPEN_PANELS_KEY = "openPanels";
 const STALE_DAYS_KEY = "staleDays";
 const MAX_SEARCH_RESULTS = 50;
 const MAX_DAYS = 3650;
 const DELETE_CONFIRM_MS = 4000;
+const FEEDBACK_MS = 2200;
 const GROUP_COLORS = {
   grey: "#8a8f94",
   blue: "#3b82f6",
@@ -102,28 +97,10 @@ let savedSessions = [];
 let savedInvalidCount = 0;
 let windowNumbers = new Map();
 
-localizeDocument(document);
-searchStatus.textContent = t("searchKeysHint");
-savedSessionsStatus.textContent = t("savedLoading");
+say(searchStatus, t("searchKeysHint"));
+say(savedSessionsStatus, t("savedLoading"));
 
 // ---------- helpers ----------
-
-function readLocalPreference(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function writeLocalPreference(key, value) {
-  try {
-    localStorage.setItem(key, value);
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 function rememberWindows(tabs) {
   const ids = [...new Set(tabs.map((tab) => tab.windowId))]
@@ -156,6 +133,55 @@ function createButton(className, text, onClick) {
   button.type = "button";
   button.addEventListener("click", onClick);
   return button;
+}
+
+const ICON_PATHS = {
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  alert: "M12 7v6M12 16.6v.1",
+  close: "M7 7l10 10M17 7L7 17",
+};
+
+function createIcon(name) {
+  const namespace = "http://www.w3.org/2000/svg";
+  const icon = document.createElementNS(namespace, "svg");
+  icon.setAttribute("class", `icon icon-${name}`);
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(namespace, "path");
+  path.setAttribute("d", ICON_PATHS[name]);
+  path.setAttribute("pathLength", "1");
+  icon.append(path);
+  return icon;
+}
+
+// tone: "" (neutral), "success" or "error"; the style sheet adds colour and icon.
+function say(element, text, tone = "") {
+  element.textContent = text;
+  element.dataset.tone = tone;
+}
+
+const buttonFeedback = new WeakMap();
+
+// Shows the outcome on the pressed button itself for a moment, then puts its
+// own label back. Pressing again while it shows starts the moment over.
+function flashButton(button, text, tone = "success") {
+  const running = buttonFeedback.get(button);
+  clearTimeout(running?.timer);
+  const content = running?.content ?? [...button.childNodes];
+  button.style.minWidth ||= `${Math.ceil(button.getBoundingClientRect().width)}px`;
+  button.classList.remove("is-success", "is-error");
+  button.classList.add(`is-${tone}`);
+  button.replaceChildren(
+    createIcon(tone === "success" ? "check" : "alert"),
+    createElement("span", "", text),
+  );
+  const timer = setTimeout(() => {
+    buttonFeedback.delete(button);
+    button.classList.remove("is-success", "is-error");
+    button.style.minWidth = "";
+    button.replaceChildren(...content);
+  }, FEEDBACK_MS);
+  buttonFeedback.set(button, { content, timer });
 }
 
 function joinSentences(parts) {
@@ -225,12 +251,12 @@ async function restoreBookmarkSyncPreference() {
     if (granted) {
       bookmarkSyncToggle.checked = true;
       writeLocalPreference(BOOKMARK_SYNC_ENABLED_KEY, "true");
-      bookmarkSyncStatus.textContent = t("bookmarkOn");
+      say(bookmarkSyncStatus, t("bookmarkOn"));
       updateBookmarkSyncButton();
       return;
     }
   } catch {
-    bookmarkSyncStatus.textContent = t("bookmarkPermissionError");
+    say(bookmarkSyncStatus, t("bookmarkPermissionError"), "error");
   }
 
   bookmarkSyncToggle.checked = false;
@@ -240,7 +266,7 @@ async function restoreBookmarkSyncPreference() {
 async function changeBookmarkSyncPreference() {
   if (!bookmarkSyncToggle.checked) {
     writeLocalPreference(BOOKMARK_SYNC_ENABLED_KEY, "false");
-    bookmarkSyncStatus.textContent = t("bookmarkOffKept");
+    say(bookmarkSyncStatus, t("bookmarkOffKept"));
     updateBookmarkSyncButton();
     // Give the optional permission back: while the option is off the
     // extension cannot touch bookmarks at all.
@@ -254,7 +280,7 @@ async function changeBookmarkSyncPreference() {
 
   writeLocalPreference(BOOKMARK_SYNC_ENABLED_KEY, "pending");
   bookmarkSyncToggle.disabled = true;
-  bookmarkSyncStatus.textContent = t("bookmarkWaiting");
+  say(bookmarkSyncStatus, t("bookmarkWaiting"));
   try {
     // Must be the first await: permission requests need the user gesture.
     const granted = await extensionApi.permissions.request({
@@ -263,19 +289,21 @@ async function changeBookmarkSyncPreference() {
     if (!granted) {
       bookmarkSyncToggle.checked = false;
       writeLocalPreference(BOOKMARK_SYNC_ENABLED_KEY, "false");
-      bookmarkSyncStatus.textContent = t("bookmarkDenied");
+      say(bookmarkSyncStatus, t("bookmarkDenied"));
       return;
     }
 
     writeLocalPreference(BOOKMARK_SYNC_ENABLED_KEY, "true");
-    bookmarkSyncStatus.textContent =
+    say(
+      bookmarkSyncStatus,
       lastSiteBookmarkGroups.length > 0
         ? t("bookmarkOnReady")
-        : t("bookmarkOnScanFirst");
+        : t("bookmarkOnScanFirst"),
+    );
   } catch {
     bookmarkSyncToggle.checked = false;
     writeLocalPreference(BOOKMARK_SYNC_ENABLED_KEY, "false");
-    bookmarkSyncStatus.textContent = t("bookmarkPermissionError");
+    say(bookmarkSyncStatus, t("bookmarkPermissionError"), "error");
   } finally {
     bookmarkSyncToggle.disabled = false;
     updateBookmarkSyncButton();
@@ -292,7 +320,7 @@ async function mirrorSiteBookmarks() {
   }
 
   bookmarkSyncButton.disabled = true;
-  bookmarkSyncStatus.textContent = t("bookmarkSyncing");
+  say(bookmarkSyncStatus, t("bookmarkSyncing"));
   const folderTitle = t("bookmarkFolderTitle");
   try {
     const result = await saveSiteGroupsAsBookmarks(
@@ -315,12 +343,18 @@ async function mirrorSiteBookmarks() {
     if (result.skipped > 0) {
       parts.push(plural("bookmarksSkipped", result.skipped));
     }
-    bookmarkSyncStatus.textContent =
+    say(
+      bookmarkSyncStatus,
       parts.length > 0
         ? t("bookmarksDoneIn", parts.join("; "), folderTitle)
-        : t("bookmarksUpToDate");
+        : t("bookmarksUpToDate"),
+      "success",
+    );
+    if (result.bookmarksCreated + result.bookmarksUpdated > 0) {
+      flashButton(bookmarkSyncButton, t("feedbackCopied"));
+    }
   } catch {
-    bookmarkSyncStatus.textContent = t("bookmarksFailed");
+    say(bookmarkSyncStatus, t("bookmarksFailed"), "error");
   } finally {
     bookmarkSyncButton.disabled = false;
   }
@@ -377,10 +411,9 @@ function renderSavedSessions(sessions) {
   }
 
   savedSessionsResults.hidden = matchingSessions.length === 0;
-  savedSessionsStatus.textContent = savedStatusText(
-    sessions,
-    matchingSessions.length,
-    query,
+  say(
+    savedSessionsStatus,
+    savedStatusText(sessions, matchingSessions.length, query),
   );
 }
 
@@ -393,7 +426,7 @@ async function refreshSavedSessions() {
   } catch {
     savedSessionsResults.replaceChildren();
     savedSessionsResults.hidden = true;
-    savedSessionsStatus.textContent = t("savedReadError");
+    say(savedSessionsStatus, t("savedReadError"), "error");
     return false;
   }
 }
@@ -402,25 +435,31 @@ async function saveSessionFromPopup(session, button) {
   savedSessionsPanel.open = true;
   savedSessionsSearchInput.value = "";
   button.disabled = true;
-  savedSessionsStatus.textContent = t("saving");
+  say(savedSessionsStatus, t("saving"));
   try {
     const result = await saveTabSession(extensionApi.storage, {
       ...session,
       fallbackGroupTitle: t("unnamedGroup"),
     });
     const refreshed = await refreshSavedSessions();
-    savedSessionsStatus.textContent = joinSentences([
-      session.kind === "group"
-        ? plural("savedGroupDone", result.savedCount)
-        : t("savedTabDone"),
-      result.skippedCount > 0
-        ? plural("skippedUnsafe", result.skippedCount)
-        : "",
-      refreshed ? "" : t("saveListStale"),
-    ]);
+    say(
+      savedSessionsStatus,
+      joinSentences([
+        session.kind === "group"
+          ? plural("savedGroupDone", result.savedCount)
+          : t("savedTabDone"),
+        result.skippedCount > 0
+          ? plural("skippedUnsafe", result.skippedCount)
+          : "",
+        refreshed ? "" : t("saveListStale"),
+      ]),
+      "success",
+    );
+    flashButton(button, t("feedbackSaved"));
     savedSessionsPanel.scrollIntoView({ block: "nearest" });
   } catch {
-    savedSessionsStatus.textContent = t("saveFailed");
+    say(savedSessionsStatus, t("saveFailed"), "error");
+    flashButton(button, t("feedbackSaveFailed"), "error");
   } finally {
     button.disabled = false;
   }
@@ -440,7 +479,7 @@ function createTabSaveButton(tab) {
 
 async function restoreSessionFromPopup(session, button) {
   button.disabled = true;
-  savedSessionsStatus.textContent = t("restoring");
+  say(savedSessionsStatus, t("restoring"));
   try {
     const result = await restoreSavedSession(
       extensionApi.storage,
@@ -448,19 +487,25 @@ async function restoreSessionFromPopup(session, button) {
       extensionApi.tabGroups,
       session.id,
     );
-    savedSessionsStatus.textContent = joinSentences([
-      plural("restoredOpened", result.opened),
-      result.failed > 0 ? plural("restoredFailed", result.failed) : "",
-      result.groupFailed
-        ? t("restoredGroupFailed")
-        : result.renameFailed
-          ? t("restoredRenameFailed")
-          : result.grouped
-            ? t("restoredGrouped")
-            : "",
-    ]);
+    say(
+      savedSessionsStatus,
+      joinSentences([
+        plural("restoredOpened", result.opened),
+        result.failed > 0 ? plural("restoredFailed", result.failed) : "",
+        result.groupFailed
+          ? t("restoredGroupFailed")
+          : result.renameFailed
+            ? t("restoredRenameFailed")
+            : result.grouped
+              ? t("restoredGrouped")
+              : "",
+      ]),
+      result.failed > 0 || result.groupFailed || result.renameFailed
+        ? "error"
+        : "success",
+    );
   } catch {
-    savedSessionsStatus.textContent = t("restoreError");
+    say(savedSessionsStatus, t("restoreError"), "error");
   } finally {
     button.disabled = false;
   }
@@ -486,11 +531,13 @@ async function removeSavedSessionFromPopup(session, button) {
   try {
     const deleted = await deleteSavedSession(extensionApi.storage, session.id);
     await refreshSavedSessions();
-    savedSessionsStatus.textContent = deleted
-      ? t("deleted")
-      : t("deleteMissing");
+    say(
+      savedSessionsStatus,
+      deleted ? t("deleted") : t("deleteMissing"),
+      deleted ? "success" : "",
+    );
   } catch {
-    savedSessionsStatus.textContent = t("deleteFailed");
+    say(savedSessionsStatus, t("deleteFailed"), "error");
     button.disabled = false;
   }
 }
@@ -499,6 +546,16 @@ async function removeSavedSessionFromPopup(session, button) {
 
 let captureAbort = null;
 let capturedImage = null;
+let captureTools = null;
+
+// Only people who take a screenshot wait for its code.
+function loadCaptureTools() {
+  captureTools ??= Promise.all([
+    import("./capture.mjs"),
+    import("./pdf.mjs"),
+  ]).then(([capture, pdf]) => ({ ...capture, ...pdf }));
+  return captureTools;
+}
 
 function setCaptureBusy(isBusy) {
   captureFullButton.disabled = isBusy;
@@ -529,6 +586,7 @@ function clearCapturedImage() {
 }
 
 async function showCapturedImage({ blob, picture, reduced = false }, tab) {
+  const { captureFileName, describeScreen } = await loadCaptureTools();
   const url = URL.createObjectURL(blob);
   const date = new Date();
   capturedImage = {
@@ -559,8 +617,10 @@ async function showCapturedImage({ blob, picture, reduced = false }, tab) {
 }
 
 async function takeFullPage(tab) {
+  const { canvasToBlob, captureFullPage, composeImage, describePicture } =
+    await loadCaptureTools();
   captureAbort = new AbortController();
-  captureStatus.textContent = t("captureWorking");
+  say(captureStatus, t("captureWorking"));
   showCaptureProgress(0);
   captureProgress.hidden = false;
   captureCancelButton.hidden = false;
@@ -572,7 +632,7 @@ async function takeFullPage(tab) {
     onProgress: showCaptureProgress,
   });
   captureCancelButton.hidden = true;
-  captureStatus.textContent = t("captureJoining");
+  say(captureStatus, t("captureJoining"));
   const picture = describePicture(capture);
   const { canvas, reduced } = await composeImage(picture);
   const blob = await canvasToBlob(canvas);
@@ -580,7 +640,8 @@ async function takeFullPage(tab) {
 }
 
 async function takeVisibleArea(tab) {
-  captureStatus.textContent = t("captureWorking");
+  const { captureVisibleArea, dataUrlToBlob } = await loadCaptureTools();
+  say(captureStatus, t("captureWorking"));
   const blob = dataUrlToBlob(
     await captureVisibleArea({ tabs: extensionApi.tabs, tab }),
   );
@@ -604,17 +665,26 @@ async function runCapture(isFullPage) {
   setCaptureBusy(true);
   clearCapturedImage();
   try {
+    const { findCaptureTab } = await loadCaptureTools();
     const tab = await findCaptureTab(extensionApi.tabs);
     const result = isFullPage
       ? await takeFullPage(tab)
       : await takeVisibleArea(tab);
     await showCapturedImage(result, tab);
-    captureStatus.textContent = result.truncated
-      ? t("captureTruncated")
-      : t(result.reduced ? "captureReduced" : "captureDone");
+    say(
+      captureStatus,
+      result.truncated
+        ? t("captureTruncated")
+        : t(result.reduced ? "captureReduced" : "captureDone"),
+      "success",
+    );
   } catch (error) {
     clearCapturedImage();
-    captureStatus.textContent = captureErrorText(error, isFullPage);
+    say(
+      captureStatus,
+      captureErrorText(error, isFullPage),
+      error?.code === "cancelled" ? "" : "error",
+    );
   } finally {
     captureAbort = null;
     setCaptureBusy(false);
@@ -626,17 +696,18 @@ function cancelCapture() {
   captureCancelButton.hidden = true;
 }
 
-function downloadFile(url, name) {
+function downloadFile(url, name, button) {
   const link = document.createElement("a");
   link.href = url;
   link.download = name;
   link.click();
-  captureStatus.textContent = t("captureSaved", name);
+  say(captureStatus, t("captureSaved", name), "success");
+  flashButton(button, t("feedbackDownloading"));
 }
 
 function saveCapturedImage() {
   if (capturedImage) {
-    downloadFile(capturedImage.url, capturedImage.name);
+    downloadFile(capturedImage.url, capturedImage.name, captureSaveButton);
   }
 }
 
@@ -647,10 +718,12 @@ async function saveCapturedPdf() {
   const image = capturedImage;
   if (!image.pdfUrl) {
     setCaptureBusy(true);
-    captureStatus.textContent = t("capturePdfWorking");
+    capturePdfButton.setAttribute("aria-busy", "true");
+    say(captureStatus, t("capturePdfWorking"));
     showCaptureProgress(0);
     captureProgress.hidden = false;
     try {
+      const { buildPdf } = await loadCaptureTools();
       const { blob } = await buildPdf(image.picture, {
         title: image.title,
         date: image.date,
@@ -658,14 +731,16 @@ async function saveCapturedPdf() {
       });
       image.pdfUrl = URL.createObjectURL(blob);
     } catch {
-      captureStatus.textContent = t("capturePdfFailed");
+      say(captureStatus, t("capturePdfFailed"), "error");
+      flashButton(capturePdfButton, t("feedbackSaveFailed"), "error");
       return;
     } finally {
       setCaptureBusy(false);
+      capturePdfButton.removeAttribute("aria-busy");
       capturePdfButton.focus();
     }
   }
-  downloadFile(image.pdfUrl, image.pdfName);
+  downloadFile(image.pdfUrl, image.pdfName, capturePdfButton);
 }
 
 async function copyCapturedImage() {
@@ -676,9 +751,11 @@ async function copyCapturedImage() {
     await navigator.clipboard.write([
       new ClipboardItem({ "image/png": capturedImage.blob }),
     ]);
-    captureStatus.textContent = t("captureCopied");
+    say(captureStatus, t("captureCopied"), "success");
+    flashButton(captureCopyButton, t("feedbackCopied"));
   } catch {
-    captureStatus.textContent = t("captureCopyFailed");
+    say(captureStatus, t("captureCopyFailed"), "error");
+    flashButton(captureCopyButton, t("feedbackCopyFailed"), "error");
   }
 }
 
@@ -692,12 +769,12 @@ async function openTab(tabId) {
       tabId,
     );
     if (!result.windowFocused) {
-      searchStatus.textContent = t("activateFocusFailed");
+      say(searchStatus, t("activateFocusFailed"), "error");
       return;
     }
     window.close();
   } catch {
-    searchStatus.textContent = t("activateFailed");
+    say(searchStatus, t("activateFailed"), "error");
   }
 }
 
@@ -714,11 +791,11 @@ function scheduleSearch() {
   if (!query) {
     searchResults.replaceChildren();
     searchResults.hidden = true;
-    searchStatus.textContent = t("searchKeysHint");
+    say(searchStatus, t("searchKeysHint"));
     return;
   }
 
-  searchStatus.textContent = t("searchBusy");
+  say(searchStatus, t("searchBusy"));
   searchTimer = setTimeout(() => renderSearch(request, query), 100);
 }
 
@@ -745,9 +822,10 @@ async function renderSearch(request, query) {
         createUrlLine(tab.url),
       );
       const actions = createElement("div", "result-actions");
-      const closeButton = createButton("icon-button", "\u00d7", () =>
+      const closeButton = createButton("icon-button", undefined, () =>
         closeTabFromSearch(tab.id),
       );
+      closeButton.append(createIcon("close"));
       closeButton.setAttribute("aria-label", t("closeTabLabel", tabTitle(tab)));
       closeButton.title = t("closeTabLabel", tabTitle(tab));
       actions.append(createTabSaveButton(tab), closeButton);
@@ -757,15 +835,17 @@ async function renderSearch(request, query) {
     }
 
     searchResults.hidden = visibleMatches.length === 0;
-    searchStatus.textContent =
+    say(
+      searchStatus,
       matches.length === 0
         ? t("searchNoMatches")
         : matches.length > MAX_SEARCH_RESULTS
-          ? t("searchTruncated", matches.length, MAX_SEARCH_RESULTS)
-          : plural("searchMatches", matches.length);
+        ? t("searchTruncated", matches.length, MAX_SEARCH_RESULTS)
+        : plural("searchMatches", matches.length),
+    );
   } catch {
     if (request === searchRequest) {
-      searchStatus.textContent = t("tabsReadError");
+      say(searchStatus, t("tabsReadError"), "error");
     }
   }
 }
@@ -785,7 +865,11 @@ async function closeTabFromSearch(tabId) {
     searchInput.focus();
   }
   const outcome = closed ? t("tabClosed") : t("tabCloseFailed");
-  searchStatus.textContent = `${outcome} ${searchStatus.textContent}`;
+  say(
+    searchStatus,
+    `${outcome} ${searchStatus.textContent}`,
+    closed ? "success" : "error",
+  );
 }
 
 async function openFirstMatch() {
@@ -974,20 +1058,22 @@ function showSiteGroupButton(candidates, retry) {
 async function scanSites() {
   siteScanButton.disabled = true;
   siteGroupButton.hidden = true;
-  siteStatus.textContent = t("siteScanning");
+  say(siteStatus, t("siteScanning"));
 
   try {
     const candidates = await renderAllGroups(await queryAllTabs());
-    siteStatus.textContent =
+    say(
+      siteStatus,
       candidates.length > 0
         ? plural("siteCandidates", candidates.length)
-        : t("siteNone");
+        : t("siteNone"),
+    );
     showSiteGroupButton(candidates, false);
     if (bookmarkSyncToggle.checked && lastSiteBookmarkGroups.length > 0) {
-      bookmarkSyncStatus.textContent = t("bookmarkOnReady");
+      say(bookmarkSyncStatus, t("bookmarkOnReady"));
     }
   } catch {
-    siteStatus.textContent = t("tabsReadError");
+    say(siteStatus, t("tabsReadError"), "error");
   } finally {
     siteScanButton.disabled = false;
   }
@@ -995,25 +1081,29 @@ async function scanSites() {
 
 async function ungroupNativeGroup(groupId, button) {
   button.disabled = true;
-  siteStatus.textContent = t("ungrouping");
+  say(siteStatus, t("ungrouping"));
 
   try {
     const result = await ungroupTabGroup(extensionApi.tabs, groupId);
     if (!result.supported) {
-      siteStatus.textContent = t("ungroupUnsupported");
+      say(siteStatus, t("ungroupUnsupported"), "error");
       return;
     }
 
     const candidates = await renderAllGroups(await queryAllTabs());
     showSiteGroupButton(candidates, false);
-    siteStatus.textContent = joinSentences([
-      plural("ungrouped", result.ungrouped),
-      result.remaining.length > 0
-        ? plural("ungroupRemaining", result.remaining.length)
-        : "",
-    ]);
+    say(
+      siteStatus,
+      joinSentences([
+        plural("ungrouped", result.ungrouped),
+        result.remaining.length > 0
+          ? plural("ungroupRemaining", result.remaining.length)
+          : "",
+      ]),
+      result.remaining.length > 0 ? "error" : "success",
+    );
   } catch {
-    siteStatus.textContent = t("ungroupError");
+    say(siteStatus, t("ungroupError"), "error");
   } finally {
     button.disabled = false;
   }
@@ -1022,7 +1112,7 @@ async function ungroupNativeGroup(groupId, button) {
 async function createSiteGroups() {
   siteGroupButton.disabled = true;
   siteScanButton.disabled = true;
-  siteStatus.textContent = t("siteCreating");
+  say(siteStatus, t("siteCreating"));
 
   try {
     const result = await groupTabsBySite(
@@ -1030,31 +1120,35 @@ async function createSiteGroups() {
       extensionApi.tabGroups,
     );
     if (!result.supported) {
-      siteStatus.textContent = t("siteGroupsUnsupported");
+      say(siteStatus, t("siteGroupsUnsupported"), "error");
       siteGroupButton.hidden = true;
       return;
     }
 
     const remaining = await renderAllGroups(await queryAllTabs());
     showSiteGroupButton(remaining, true);
-    siteStatus.textContent = joinSentences([
-      result.created > 0 || (result.joined === 0 && result.merged === 0)
-        ? plural("siteCreated", result.created)
-        : "",
-      result.joined > 0 ? plural("siteJoined", result.joined) : "",
-      result.merged > 0 ? plural("siteMerged", result.merged) : "",
-      result.failed > 0 ? plural("siteCreateFailed", result.failed) : "",
-      result.renameFailed > 0
-        ? plural("siteRenameFailed", result.renameFailed)
-        : "",
-      remaining.length > 0 ? plural("siteRemaining", remaining.length) : "",
-    ]);
+    say(
+      siteStatus,
+      joinSentences([
+        result.created > 0 || (result.joined === 0 && result.merged === 0)
+          ? plural("siteCreated", result.created)
+          : "",
+        result.joined > 0 ? plural("siteJoined", result.joined) : "",
+        result.merged > 0 ? plural("siteMerged", result.merged) : "",
+        result.failed > 0 ? plural("siteCreateFailed", result.failed) : "",
+        result.renameFailed > 0
+          ? plural("siteRenameFailed", result.renameFailed)
+          : "",
+        remaining.length > 0 ? plural("siteRemaining", remaining.length) : "",
+      ]),
+      result.failed > 0 || result.renameFailed > 0 ? "error" : "success",
+    );
 
     if (bookmarkSyncToggle.checked && lastSiteBookmarkGroups.length > 0) {
       await mirrorSiteBookmarks();
     }
   } catch {
-    siteStatus.textContent = t("siteGroupError");
+    say(siteStatus, t("siteGroupError"), "error");
   } finally {
     siteGroupButton.disabled = false;
     siteScanButton.disabled = false;
@@ -1102,18 +1196,20 @@ function renderDuplicateGroups(groups) {
 async function scanDuplicates() {
   duplicateScanButton.disabled = true;
   duplicateCloseButton.hidden = true;
-  duplicateStatus.textContent = t("dupScanning");
+  say(duplicateStatus, t("dupScanning"));
 
   try {
     const groups = findDuplicateGroups(await queryAllTabs());
     const closeable = countDuplicateCandidates(groups);
     renderDuplicateGroups(groups);
-    duplicateStatus.textContent =
+    say(
+      duplicateStatus,
       closeable > 0
         ? plural("dupFound", closeable)
         : groups.length > 0
-          ? t("dupProtectedOnly")
-          : t("dupNone");
+        ? t("dupProtectedOnly")
+        : t("dupNone"),
+    );
     if (closeable > 0) {
       duplicateCloseButton.textContent = plural("dupCloseButton", closeable);
       duplicateCloseButton.hidden = false;
@@ -1121,7 +1217,7 @@ async function scanDuplicates() {
   } catch {
     duplicateResults.replaceChildren();
     duplicateResults.hidden = true;
-    duplicateStatus.textContent = t("tabsReadError");
+    say(duplicateStatus, t("tabsReadError"), "error");
   } finally {
     duplicateScanButton.disabled = false;
   }
@@ -1142,11 +1238,18 @@ function closeSummary(result, remainingCount) {
     : t("nothingLeftToClose");
 }
 
+function closeTone(result, remainingCount) {
+  if (result.leftOpen > 0 || (result.closed === 0 && remainingCount > 0)) {
+    return "error";
+  }
+  return result.closed > 0 ? "success" : "";
+}
+
 async function closeDuplicates() {
   duplicateCloseButton.disabled = true;
   duplicateScanButton.disabled = true;
   duplicateCloseButton.hidden = true;
-  duplicateStatus.textContent = t("dupClosing");
+  say(duplicateStatus, t("dupClosing"));
 
   try {
     const result = await closeDuplicateTabs(extensionApi.tabs);
@@ -1156,9 +1259,13 @@ async function closeDuplicates() {
       duplicateCloseButton.textContent = plural("dupRetryButton", remaining);
       duplicateCloseButton.hidden = false;
     }
-    duplicateStatus.textContent = closeSummary(result, remaining);
+    say(
+      duplicateStatus,
+      closeSummary(result, remaining),
+      closeTone(result, remaining),
+    );
   } catch {
-    duplicateStatus.textContent = t("closeVerifyError");
+    say(duplicateStatus, t("closeVerifyError"), "error");
   } finally {
     duplicateCloseButton.disabled = false;
     duplicateScanButton.disabled = false;
@@ -1220,7 +1327,7 @@ async function scanInactiveTabs() {
 
   inactiveScanButton.disabled = true;
   inactiveCloseButton.hidden = true;
-  inactiveStatus.textContent = t("staleScanning");
+  say(inactiveStatus, t("staleScanning"));
   try {
     const tabs = await queryAllTabs();
     const candidates = findStaleTabs(tabs, {
@@ -1232,12 +1339,15 @@ async function scanInactiveTabs() {
       (tab) => tab.active === false && !Number.isFinite(tab.lastAccessed),
     ).length;
     renderInactiveTabs(candidates);
-    inactiveStatus.textContent = joinSentences([
-      candidates.length > 0
-        ? plural("staleFound", candidates.length)
-        : plural("staleNone", days),
-      unknownCount > 0 ? plural("staleUnknownKept", unknownCount) : "",
-    ]);
+    say(
+      inactiveStatus,
+      joinSentences([
+        candidates.length > 0
+          ? plural("staleFound", candidates.length)
+          : plural("staleNone", days),
+        unknownCount > 0 ? plural("staleUnknownKept", unknownCount) : "",
+      ]),
+    );
     if (candidates.length > 0) {
       inactiveCloseButton.textContent = plural(
         "staleCloseButton",
@@ -1248,7 +1358,7 @@ async function scanInactiveTabs() {
   } catch {
     inactiveResults.replaceChildren();
     inactiveResults.hidden = true;
-    inactiveStatus.textContent = t("tabsReadError");
+    say(inactiveStatus, t("tabsReadError"), "error");
   } finally {
     inactiveScanButton.disabled = false;
   }
@@ -1263,7 +1373,7 @@ async function closeInactiveTabs() {
   inactiveScanButton.disabled = true;
   inactiveCloseButton.disabled = true;
   inactiveCloseButton.hidden = true;
-  inactiveStatus.textContent = t("staleClosing");
+  say(inactiveStatus, t("staleClosing"));
   try {
     const result = await closeStaleTabs(extensionApi.tabs, {
       days,
@@ -1277,9 +1387,13 @@ async function closeInactiveTabs() {
       );
       inactiveCloseButton.hidden = false;
     }
-    inactiveStatus.textContent = closeSummary(result, result.remaining.length);
+    say(
+      inactiveStatus,
+      closeSummary(result, result.remaining.length),
+      closeTone(result, result.remaining.length),
+    );
   } catch {
-    inactiveStatus.textContent = t("closeVerifyError");
+    say(inactiveStatus, t("closeVerifyError"), "error");
   } finally {
     inactiveScanButton.disabled = false;
     inactiveCloseButton.disabled = false;
@@ -1301,32 +1415,17 @@ async function saveCurrentWindow() {
       saveWindowButton,
     );
   } catch {
-    savedSessionsStatus.textContent = t("saveFailed");
+    say(savedSessionsStatus, t("saveFailed"), "error");
   }
 }
 
 // ---------- remembered view state (this browser profile, best effort) ----------
 
-function restoreViewState() {
-  try {
-    const open = JSON.parse(readLocalPreference(OPEN_PANELS_KEY) || "[]");
-    for (const details of document.querySelectorAll("details[id]")) {
-      details.open = Array.isArray(open) && open.includes(details.id);
-    }
-  } catch {
-    // Damaged state: keep the default (all panels closed).
-  }
+function restoreDays() {
   const days = Number(readLocalPreference(STALE_DAYS_KEY));
   if (Number.isInteger(days) && days >= 1 && days <= MAX_DAYS) {
     daysInput.value = String(days);
   }
-}
-
-function rememberOpenPanels() {
-  const open = [...document.querySelectorAll("details[id]")]
-    .filter((details) => details.open)
-    .map((details) => details.id);
-  writeLocalPreference(OPEN_PANELS_KEY, JSON.stringify(open));
 }
 
 // ---------- wiring ----------
@@ -1342,6 +1441,7 @@ saveWindowButton.addEventListener("click", saveCurrentWindow);
 for (const details of document.querySelectorAll("details[id]")) {
   details.addEventListener("toggle", rememberOpenPanels);
 }
+capturePanel.addEventListener("toggle", () => void loadCaptureTools());
 // The popup can close before a queued "toggle" event runs: save once more on the way out.
 window.addEventListener("pagehide", rememberOpenPanels);
 captureFullButton.addEventListener("click", () => runCapture(true));
@@ -1366,7 +1466,7 @@ daysInput.addEventListener("input", () => {
   inactiveResults.replaceChildren();
   inactiveResults.hidden = true;
   inactiveCloseButton.hidden = true;
-  inactiveStatus.textContent = t("staleThresholdChanged");
+  say(inactiveStatus, t("staleThresholdChanged"));
 });
 daysInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
@@ -1383,11 +1483,23 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-restoreViewState();
-searchInput.focus();
+restoreDays();
 void queryAllTabs().catch(() => {
   tabSummary.textContent = "";
 });
 void showShortcutHint();
 void restoreBookmarkSyncPreference();
 void refreshSavedSessions();
+if (capturePanel.open) {
+  void loadCaptureTools();
+}
+
+// What was typed or pressed while this file was still loading.
+const early = takeEarlyInput();
+if (searchInput.value) {
+  scheduleSearch();
+}
+if (early.enter) {
+  void openFirstMatch();
+}
+early.button?.click();

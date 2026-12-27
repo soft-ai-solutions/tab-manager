@@ -40,7 +40,7 @@ npm run build   # dist/chromium, dist/firefox ve ZIP'ler
 | `scripting` | Tüm sayfa görüntüsü için yalnız o sekmeyi kaydırmak ve sonra eski haline getirmek. |
 | `bookmarks` (isteğe bağlı) | Yalnız "Grupları Yer İşaretleri çubuğuna da kopyala" açıldığında. |
 
-Ağ isteği, uzak kod, kendiliğinden çalışan içerik betiği veya arka plan işçisi yok. Ayrıntı: [PRIVACY.md](PRIVACY.md).
+Ağ isteği, uzak kod, kendiliğinden çalışan içerik betiği yok. Chromium'daki küçük arka plan işçisi (`src/background.js`) hiçbir şey okumaz ve saklamaz; yalnızca siz sekmelerinizi kullanırken pencerenin hızlı açılmasını sağlar. Ayrıntı: [PRIVACY.md](PRIVACY.md).
 
 ## Geliştirme
 

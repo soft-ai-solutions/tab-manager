@@ -79,14 +79,29 @@ describe("popup wiring", () => {
   });
 
   it("loads only local scripts and styles and never injects HTML", () => {
-    assert.doesNotMatch(popupHtml, /<script(?![^>]*src="popup\.mjs")/);
+    assert.doesNotMatch(popupHtml, /<script(?![^>]*src="boot\.mjs")/);
     assert.doesNotMatch(popupHtml, /https?:\/\//);
     assert.doesNotMatch(popupHtml, /\son[a-z]+=/i, "inline event handler");
-    for (const file of ["src/popup.mjs", "src/core.mjs", "src/i18n.mjs", "src/capture.mjs", "src/capture-page.mjs"]) {
+    for (const file of ["src/boot.mjs", "src/popup.mjs", "src/core.mjs", "src/i18n.mjs", "src/capture.mjs", "src/capture-page.mjs"]) {
       const source = read(file);
       assert.doesNotMatch(source, /innerHTML|outerHTML|insertAdjacentHTML|eval\(|new Function/, file);
       assert.doesNotMatch(source, /console\.|debugger/, file);
       assert.doesNotMatch(source, /fetch\(|XMLHttpRequest|WebSocket|sendBeacon/, `${file} talks to the network`);
+    }
+  });
+
+  it("nothing heavy stands between the toolbar click and the popup", () => {
+    const staticImports = (file) =>
+      [...read(file).matchAll(/^(?:import\s[^;]*?from\s+|import\s+)"([^"]+)";/gm)].map((match) => match[1]);
+    // The browser shows the popup after the load event, which waits for these files only.
+    assert.deepEqual([...popupHtml.matchAll(/<script[^>]*src="([^"]+)"/g)].map((match) => match[1]), ["boot.mjs"]);
+    assert.deepEqual(staticImports("src/boot.mjs"), ["./i18n.mjs"]);
+    assert.deepEqual(staticImports("src/i18n.mjs"), []);
+    assert.doesNotMatch(read("src/popup.css"), /@import|url\("(?!data:)/);
+    // Screenshot and PDF code is loaded by the people who use it.
+    for (const file of ["./capture.mjs", "./pdf.mjs"]) {
+      assert.ok(!staticImports("src/popup.mjs").includes(file), file);
+      assert.ok(popupJs.includes(`import("${file}")`), file);
     }
   });
 
@@ -105,7 +120,7 @@ describe("manifest", () => {
     assert.deepEqual(manifest.optional_permissions, ["bookmarks"]);
     assert.equal(manifest.host_permissions, undefined);
     assert.equal(manifest.content_scripts, undefined);
-    assert.equal(manifest.background, undefined);
+    assert.deepEqual(manifest.background, { service_worker: "background.js" });
     assert.equal(manifest.web_accessible_resources, undefined);
     assert.equal(manifest.content_security_policy, undefined);
   });
@@ -122,6 +137,20 @@ describe("manifest", () => {
     for (const match of JSON.stringify(manifest).matchAll(/__MSG_([A-Za-z0-9_]+)__/g)) {
       assert.ok(en[match[1]], match[1]);
     }
+  });
+
+  it("the background worker only listens to tab and window events", () => {
+    const source = read("src/background.js");
+    const events = [...source.matchAll(/^(\w+\.\w+)\.addListener\(stayReady\);$/gm)].map((match) => match[1]);
+    assert.deepEqual(events, [
+      "tabs.onActivated",
+      "tabs.onCreated",
+      "tabs.onUpdated",
+      "windows.onFocusChanged",
+      "runtime.onStartup",
+    ]);
+    // Chrome does not allow keeping a worker alive with timers or calls to itself.
+    assert.doesNotMatch(source.replace(/^\/\/.*$/gm, ""), /setInterval|setTimeout|alarms|fetch|connect|storage/);
   });
 
   it("icons have the declared pixel sizes", () => {
@@ -156,6 +185,7 @@ describe("browser-specific manifests", () => {
     const firefox = firefoxManifest(manifest);
     assert.equal(firefox.key, undefined);
     assert.equal(firefox.minimum_chrome_version, undefined);
+    assert.equal(firefox.background, undefined);
     assert.deepEqual(firefox.browser_specific_settings, {
       gecko: {
         id: FIREFOX_ID,

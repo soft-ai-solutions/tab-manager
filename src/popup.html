@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-i18n="extName">Tab Manager</title>
     <link rel="stylesheet" href="popup.css" />
-    <script type="module" src="popup.mjs"></script>
+    <link rel="modulepreload" href="i18n.mjs" />
+    <script type="module" src="boot.mjs"></script>
   </head>
   <body>
     <main>
@@ -25,15 +26,18 @@
 
       <section class="search-panel" data-i18n-aria-label="searchLabel">
         <label for="search-input" class="field-label" data-i18n="searchLabel">Search open tabs</label>
-        <input
-          id="search-input"
-          type="search"
-          data-i18n-placeholder="searchPlaceholder"
-          placeholder="Type a title or address"
-          autocomplete="off"
-          spellcheck="false"
-          autofocus
-        />
+        <div class="search-field">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg>
+          <input
+            id="search-input"
+            type="search"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Type a title or address"
+            autocomplete="off"
+            spellcheck="false"
+            autofocus
+          />
+        </div>
         <p id="search-status" class="status" role="status" aria-live="polite"></p>
         <ul
           id="search-results"
@@ -43,131 +47,162 @@
         ></ul>
       </section>
 
-      <details id="saved-sessions-panel">
-        <summary data-i18n="savedPanel">Saved</summary>
-        <div class="panel-content">
-          <p class="panel-note" data-i18n="savedNote"></p>
-          <button id="save-window-button" class="primary-button" type="button" data-i18n="saveWindow"></button>
-          <label for="saved-sessions-search" class="field-label field-label-spaced" data-i18n="savedSearchLabel">Search saved items</label>
-          <input
-            id="saved-sessions-search"
-            type="search"
-            data-i18n-placeholder="savedSearchPlaceholder"
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <p id="saved-sessions-status" class="status" role="status" aria-live="polite"></p>
-          <ul
-            id="saved-sessions-results"
-            class="result-list"
-            data-i18n-aria-label="savedListLabel"
-            hidden
-          ></ul>
-        </div>
-      </details>
-
-      <details id="capture-panel">
-        <summary data-i18n="capturePanel">Screenshot</summary>
-        <div class="panel-content">
-          <p class="panel-note" data-i18n="captureNote"></p>
-          <button id="capture-full-button" class="primary-button" type="button" data-i18n="captureFull"></button>
-          <button id="capture-visible-button" class="secondary-button" type="button" data-i18n="captureVisible"></button>
-          <div
-            id="capture-progress"
-            class="progress"
-            role="progressbar"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            data-i18n-aria-label="captureProgressLabel"
-            hidden
-          ><span></span></div>
-          <button id="capture-cancel-button" class="secondary-button" type="button" data-i18n="captureCancel" hidden></button>
-          <p id="capture-status" class="status" role="status" aria-live="polite"></p>
-          <figure id="capture-result" class="capture-result" hidden>
-            <img id="capture-preview" data-i18n-alt="capturePreviewAlt" alt="" />
-            <figcaption id="capture-details" class="tab-detail"></figcaption>
-            <button id="capture-save-button" class="primary-button" type="button" data-i18n="captureSave"></button>
-            <button id="capture-pdf-button" class="secondary-button" type="button" data-i18n="captureSavePdf"></button>
-            <button id="capture-copy-button" class="secondary-button" type="button" data-i18n="captureCopy"></button>
-          </figure>
-        </div>
-      </details>
-
-      <details id="site-panel">
-        <summary data-i18n="sitePanel">Group by site</summary>
-        <div class="panel-content">
-          <p class="panel-note" data-i18n="siteNote"></p>
-          <label class="bookmark-option" for="bookmark-sync-toggle">
-            <input id="bookmark-sync-toggle" type="checkbox" />
-            <span data-i18n="bookmarkToggle"></span>
-          </label>
-          <p
-            id="bookmark-sync-status"
-            class="status bookmark-status"
-            role="status"
-            aria-live="polite"
-            data-i18n="bookmarkOff"
-          ></p>
-          <button
-            id="bookmark-sync-button"
-            class="secondary-button"
-            type="button"
-            data-i18n="bookmarkCopyButton"
-            hidden
-          ></button>
-          <p class="panel-note browser-pin-note" data-i18n="bookmarkBrowserPins"></p>
-          <button id="site-scan-button" class="primary-button" type="button" data-i18n="siteScan"></button>
-          <p id="site-status" class="status" role="status" aria-live="polite"></p>
-          <ul id="site-results" class="result-list" data-i18n-aria-label="siteListLabel" hidden></ul>
-          <button id="site-group-button" class="secondary-button" type="button" hidden></button>
-          <p id="site-existing-heading" class="subheading" data-i18n="existingGroupsLabel" hidden></p>
-          <ul
-            id="site-existing-groups"
-            class="result-list"
-            data-i18n-aria-label="existingGroupsLabel"
-            hidden
-          ></ul>
-        </div>
-      </details>
-
-      <details id="duplicate-panel">
-        <summary data-i18n="dupPanel">Duplicate tabs</summary>
-        <div class="panel-content">
-          <p class="panel-note" data-i18n="dupNote"></p>
-          <button id="duplicate-scan-button" class="primary-button" type="button" data-i18n="dupScan"></button>
-          <p id="duplicate-status" class="status" role="status" aria-live="polite"></p>
-          <ul id="duplicate-results" class="result-list" data-i18n-aria-label="dupPanel" hidden></ul>
-          <button id="duplicate-close-button" class="danger-button" type="button" hidden></button>
-        </div>
-      </details>
-
-      <details id="inactive-panel">
-        <summary data-i18n="stalePanel">Inactive tabs</summary>
-        <div class="panel-content">
-          <p class="panel-note" data-i18n="staleNote"></p>
-          <div class="field-row">
-            <label for="days-input">
-              <span data-i18n="daysLabel"></span>
-              <input
-                id="days-input"
-                type="number"
-                inputmode="numeric"
-                min="1"
-                max="3650"
-                step="1"
-                value="7"
-                required
-                aria-describedby="days-error"
-              />
-            </label>
-            <button id="inactive-scan-button" class="primary-button" type="button" data-i18n="staleScan"></button>
+      <div class="panels">
+        <details id="saved-sessions-panel">
+          <summary>
+            <svg class="icon icon-panel" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-4-6 4V5.5a1 1 0 0 1 1-1z"/></svg>
+            <span data-i18n="savedPanel">Saved</span>
+            <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4 4 4-4"/></svg>
+          </summary>
+          <div class="panel-content">
+            <p class="panel-note" data-i18n="savedNote"></p>
+            <button id="save-window-button" class="primary-button" type="button" data-i18n="saveWindow"></button>
+            <label for="saved-sessions-search" class="field-label field-label-spaced" data-i18n="savedSearchLabel">Search saved items</label>
+            <input
+              id="saved-sessions-search"
+              type="search"
+              data-i18n-placeholder="savedSearchPlaceholder"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p id="saved-sessions-status" class="status" role="status" aria-live="polite"></p>
+            <ul
+              id="saved-sessions-results"
+              class="result-list"
+              data-i18n-aria-label="savedListLabel"
+              hidden
+            ></ul>
           </div>
-          <p id="days-error" class="field-error" hidden></p>
-          <p id="inactive-status" class="status" role="status" aria-live="polite"></p>
-          <ul id="inactive-results" class="result-list" data-i18n-aria-label="stalePanel" hidden></ul>
-          <button id="inactive-close-button" class="danger-button" type="button" hidden></button>
-        </div>
-      </details>
+        </details>
+
+        <details id="capture-panel">
+          <summary>
+            <svg class="icon icon-panel" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5a1.5 1.5 0 0 1 1.5-1.5h2.2l1.5-2h5.6l1.5 2h2.2A1.5 1.5 0 0 1 20 8.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
+            <span data-i18n="capturePanel">Screenshot</span>
+            <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4 4 4-4"/></svg>
+          </summary>
+          <div class="panel-content">
+            <p class="panel-note" data-i18n="captureNote"></p>
+            <button id="capture-full-button" class="primary-button" type="button" data-i18n="captureFull"></button>
+            <button id="capture-visible-button" class="secondary-button" type="button" data-i18n="captureVisible"></button>
+            <div
+              id="capture-progress"
+              class="progress"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              data-i18n-aria-label="captureProgressLabel"
+              hidden
+            ><span></span></div>
+            <button id="capture-cancel-button" class="secondary-button" type="button" data-i18n="captureCancel" hidden></button>
+            <p id="capture-status" class="status" role="status" aria-live="polite"></p>
+            <figure id="capture-result" class="capture-result" hidden>
+              <img id="capture-preview" data-i18n-alt="capturePreviewAlt" alt="" />
+              <figcaption id="capture-details" class="tab-detail"></figcaption>
+              <button id="capture-save-button" class="primary-button" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5L16.5 11M5 19.5h14"/></svg>
+                <span data-i18n="captureSave"></span>
+              </button>
+              <button id="capture-pdf-button" class="secondary-button" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5L16.5 11M5 19.5h14"/></svg>
+                <span data-i18n="captureSavePdf"></span>
+              </button>
+              <button id="capture-copy-button" class="secondary-button" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5A1.5 1.5 0 0 0 14 4H6a2 2 0 0 0-2 2v8a1.5 1.5 0 0 0 1.5 1.5"/></svg>
+                <span data-i18n="captureCopy"></span>
+              </button>
+            </figure>
+          </div>
+        </details>
+
+        <details id="site-panel">
+          <summary>
+            <svg class="icon icon-panel" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+            <span data-i18n="sitePanel">Group by site</span>
+            <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4 4 4-4"/></svg>
+          </summary>
+          <div class="panel-content">
+            <p class="panel-note" data-i18n="siteNote"></p>
+            <label class="bookmark-option" for="bookmark-sync-toggle">
+              <input id="bookmark-sync-toggle" type="checkbox" />
+              <span data-i18n="bookmarkToggle"></span>
+            </label>
+            <p
+              id="bookmark-sync-status"
+              class="status bookmark-status"
+              role="status"
+              aria-live="polite"
+              data-i18n="bookmarkOff"
+            ></p>
+            <button
+              id="bookmark-sync-button"
+              class="secondary-button"
+              type="button"
+              data-i18n="bookmarkCopyButton"
+              hidden
+            ></button>
+            <p class="panel-note browser-pin-note" data-i18n="bookmarkBrowserPins"></p>
+            <button id="site-scan-button" class="primary-button" type="button" data-i18n="siteScan"></button>
+            <p id="site-status" class="status" role="status" aria-live="polite"></p>
+            <ul id="site-results" class="result-list" data-i18n-aria-label="siteListLabel" hidden></ul>
+            <button id="site-group-button" class="secondary-button" type="button" hidden></button>
+            <p id="site-existing-heading" class="subheading" data-i18n="existingGroupsLabel" hidden></p>
+            <ul
+              id="site-existing-groups"
+              class="result-list"
+              data-i18n-aria-label="existingGroupsLabel"
+              hidden
+            ></ul>
+          </div>
+        </details>
+
+        <details id="duplicate-panel">
+          <summary>
+            <svg class="icon icon-panel" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5.5a1.5 1.5 0 0 0-1.5-1.5H6A2 2 0 0 0 4 6v8a1.5 1.5 0 0 0 1.5 1.5"/></svg>
+            <span data-i18n="dupPanel">Duplicate tabs</span>
+            <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4 4 4-4"/></svg>
+          </summary>
+          <div class="panel-content">
+            <p class="panel-note" data-i18n="dupNote"></p>
+            <button id="duplicate-scan-button" class="primary-button" type="button" data-i18n="dupScan"></button>
+            <p id="duplicate-status" class="status" role="status" aria-live="polite"></p>
+            <ul id="duplicate-results" class="result-list" data-i18n-aria-label="dupPanel" hidden></ul>
+            <button id="duplicate-close-button" class="danger-button" type="button" hidden></button>
+          </div>
+        </details>
+
+        <details id="inactive-panel">
+          <summary>
+            <svg class="icon icon-panel" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>
+            <span data-i18n="stalePanel">Inactive tabs</span>
+            <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4 4 4-4"/></svg>
+          </summary>
+          <div class="panel-content">
+            <p class="panel-note" data-i18n="staleNote"></p>
+            <div class="field-row">
+              <label for="days-input">
+                <span data-i18n="daysLabel"></span>
+                <input
+                  id="days-input"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max="3650"
+                  step="1"
+                  value="7"
+                  required
+                  aria-describedby="days-error"
+                />
+              </label>
+              <button id="inactive-scan-button" class="primary-button" type="button" data-i18n="staleScan"></button>
+            </div>
+            <p id="days-error" class="field-error" hidden></p>
+            <p id="inactive-status" class="status" role="status" aria-live="polite"></p>
+            <ul id="inactive-results" class="result-list" data-i18n-aria-label="stalePanel" hidden></ul>
+            <button id="inactive-close-button" class="danger-button" type="button" hidden></button>
+          </div>
+        </details>
+      </div>
     </main>
   </body>
 </html>

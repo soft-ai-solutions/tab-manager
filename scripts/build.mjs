@@ -48,6 +48,8 @@ export function firefoxManifest(source) {
   const manifest = structuredClone(source);
   delete manifest.key;
   delete manifest.minimum_chrome_version;
+  // Firefox runs all extensions in one process that is always there.
+  delete manifest.background;
   manifest.browser_specific_settings = {
     gecko: {
       id: FIREFOX_ID,
