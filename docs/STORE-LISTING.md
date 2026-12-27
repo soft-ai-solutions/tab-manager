@@ -39,13 +39,13 @@ Available in English, Turkish, German, Spanish and French. Light and dark themes
 ```
 Sekme Yöneticisi kalabalık bir tarayıcıyı hiçbir yere veri göndermeden düzenler.
 
-• Tüm açık sekmeleri başlık veya adrese göre ara. Aksan ve büyük harf fark etmez. Enter ilk sonuca gider; sekmeyi sonuçtan doğrudan kapatabilirsin.
-• Bir sekmeyi, bütün sekme grubunu veya penceredeki tüm sekmeleri kaydet, sonra aynı ad ve renkle geri aç.
-• Sekmeleri tek tıkla siteye göre grupla (sitenin grubu varsa sekmeler ona eklenir), var olan grupları gerçek adlarıyla gör ve ayır.
-• Yinelenen sekmeleri kapat. Etkin ve sabitlenmiş sekmeler her zaman korunur.
-• Belirli gündür kullanmadığın sekmeleri kapat. Etkin, sabitlenmiş ve ses çalan sekmeler asla kapatılmaz; her kapanış tarayıcı doğruladıktan sonra bildirilir.
-• Belleği boşalt: 30 dakikadır kullanmadığın siteleri uyut. Sekme çubuğunda kalırlar, açtığında yeniden yüklenirler. Sabitlenmiş ve ses çalan sekmeler uyanık kalır.
-• İsteğe bağlı: site gruplarını yer işaretleri çubuğundaki bir klasöre kopyala. Varsayılan kapalı; yer işareti izni yalnız açtığında istenir.
+• Tüm açık sekmeleri başlık veya adrese göre arayın. Aksan ve büyük harf fark etmez. Enter ilk sonuca gider; sekmeyi sonuçtan doğrudan kapatabilirsiniz.
+• Bir sekmeyi, bütün sekme grubunu veya penceredeki tüm sekmeleri kaydedin, sonra aynı ad ve renkle geri açın.
+• Sekmeleri tek tıkla siteye göre gruplayın (sitenin grubu varsa sekmeler ona eklenir), var olan grupları gerçek adlarıyla görün ve ayırın.
+• Yinelenen sekmeleri kapatın. Etkin ve sabitlenmiş sekmeler her zaman korunur.
+• Belirli gündür kullanmadığınız sekmeleri kapatın. Etkin, sabitlenmiş ve ses çalan sekmeler asla kapatılmaz; her kapanış tarayıcı doğruladıktan sonra bildirilir.
+• Belleği boşalt: 30 dakikadır kullanmadığınız siteleri uyutun. Sekme çubuğunda kalırlar, açtığınızda yeniden yüklenirler. Sabitlenmiş ve ses çalan sekmeler uyanık kalır.
+• İsteğe bağlı: site gruplarını yer işaretleri çubuğundaki bir klasöre kopyalayın. Varsayılan kapalı; yer işareti izni yalnız siz açınca istenir.
 
 Tasarım gereği gizli: hesap yok, sunucu yok, analiz yok, ağ isteği yok. Kayıtlar tarayıcı profilinde kalır.
 

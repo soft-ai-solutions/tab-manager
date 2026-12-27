@@ -768,7 +768,7 @@
     "message": "Belleği boşalt"
   },
   "sleepNote": {
-    "message": "30 dakikadır kullanmadığın sekmeleri uyutur. Yerlerinde kalırlar, açtığında yeniden yüklenirler. Bulunduğun sekme, sabitlenmiş sekmeler ve ses çalanlar uyanık kalır. Göndermediğin bir formdaki yazı kaybolabilir."
+    "message": "30 dakikadır kullanmadığınız sekmeleri uyutur. Yerlerinde kalırlar, açtığınızda yeniden yüklenirler. Bulunduğunuz sekme, sabitlenmiş sekmeler ve ses çalanlar uyanık kalır. Göndermediğiniz bir formdaki yazı kaybolabilir."
   },
   "sleepAgain": {
     "message": "Yeniden bak"
@@ -816,7 +816,7 @@
     "description": "$1 = count"
   },
   "sleepDone_one": {
-    "message": "$arg1$ sekme uyudu. İstediğin zaman açabilirsin.",
+    "message": "$arg1$ sekme uyudu. İstediğiniz zaman açabilirsiniz.",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -825,7 +825,7 @@
     "description": "$1 = count"
   },
   "sleepDone_other": {
-    "message": "$arg1$ sekme uyudu. İstediğin zaman açabilirsin.",
+    "message": "$arg1$ sekme uyudu. İstediğiniz zaman açabilirsiniz.",
     "placeholders": {
       "arg1": {
         "content": "$1"
@@ -852,7 +852,7 @@
     "description": "$1 = count"
   },
   "sleepError": {
-    "message": "Sekmeler uyutulamadı. Yeniden dene."
+    "message": "Sekmeler uyutulamadı. Tekrar deneyin."
   },
   "movedText": {
     "message": "Ekran görüntüsünün artık kendi eklentisi var: Pagepic."
