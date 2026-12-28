@@ -1,9 +1,12 @@
 {
   "extName": {
+    "message": "Sekme Yöneticisi: Kaydet, Grupla, Uyut"
+  },
+  "appName": {
     "message": "Sekme Yöneticisi"
   },
   "extDescription": {
-    "message": "Sekmelerini ara, kaydet, grupla ve temizle; kullanmadıklarını uyutup belleği boşalt. Her şey cihazında kalır."
+    "message": "Sekmelerinizi arayın, kaydedin, gruplayın, temizleyin; kullanmadıklarınızı uyutup belleği boşaltın. Her şey cihazınızda kalır."
   },
   "tagline": {
     "message": "Ara, düzenle, kaydet"

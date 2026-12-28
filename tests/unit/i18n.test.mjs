@@ -83,6 +83,7 @@ describe("locale catalogs", () => {
 
       it("fits store limits and avoids the em dash", () => {
         assert.ok(catalog.extName.message.length <= 45, "name too long");
+        assert.ok(catalog.extName.message.startsWith(catalog.appName.message), "the store name begins with the short one");
         assert.ok(catalog.extDescription.message.length <= 132, "description over 132");
         for (const [key, entry] of Object.entries(catalog)) {
           assert.doesNotMatch(entry.message, /—/, `${locale}.${key}`);
@@ -179,7 +180,7 @@ describe("i18n.mjs", () => {
         this.attributes[name] = value;
       },
     });
-    const heading = make({ i18n: "extName" });
+    const heading = make({ i18n: "appName" });
     const input = make({ i18nPlaceholder: "searchPlaceholder", i18nAriaLabel: "searchLabel" });
     const link = make({ i18nTitle: "saveTab" });
     const image = make({ i18nAlt: "savedPanel" });

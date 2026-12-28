@@ -1,5 +1,8 @@
 {
   "extName": {
+    "message": "Gestionnaire d’onglets : groupes, veille"
+  },
+  "appName": {
     "message": "Gestionnaire d’onglets"
   },
   "extDescription": {

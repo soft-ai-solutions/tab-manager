@@ -26,7 +26,7 @@
       "32": "icons/icon-32.png"
     },
     "default_popup": "popup.html",
-    "default_title": "__MSG_extName__"
+    "default_title": "__MSG_appName__"
   },
   "background": {
     "service_worker": "background.js"

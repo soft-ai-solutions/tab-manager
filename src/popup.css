@@ -511,6 +511,14 @@ details[open] > summary .icon-chevron {
   border-bottom: 1px solid var(--border);
 }
 
+/* Long lists: rows outside the window are laid out when they come near it, so that
+   a browser with a thousand tabs answers at once. Not the row with the focus, whose
+   outline would be cut off. */
+.result-list > li:nth-child(n + 21):not(:focus-within) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 88px;
+}
+
 #search-results {
   max-height: 300px;
   overflow-y: auto;
