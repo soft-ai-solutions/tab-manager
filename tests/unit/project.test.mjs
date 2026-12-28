@@ -9,6 +9,7 @@ import {
   FIREFOX_ID,
   build,
   createZip,
+  chromiumManifest,
   e2eManifest,
   firefoxManifest,
   readSourceManifest,
@@ -191,6 +192,11 @@ describe("browser-specific manifests", () => {
       },
     });
     assert.ok(manifest.key, "source manifest is untouched");
+  });
+
+  it("Firefox keeps the extension out of private windows, so nothing of them can be saved", () => {
+    assert.equal(firefoxManifest(manifest).incognito, "not_allowed");
+    assert.equal(chromiumManifest(manifest).incognito, undefined);
   });
 
   it("only the test build gets bookmarks up front, and no build gets site access", () => {

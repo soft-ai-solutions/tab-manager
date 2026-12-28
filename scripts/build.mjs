@@ -50,6 +50,9 @@ export function firefoxManifest(source) {
   delete manifest.minimum_chrome_version;
   // Firefox runs all extensions in one process that is always there.
   delete manifest.background;
+  // Mozilla's rule: "Data from private browsing sessions must not be stored."
+  // Saving tabs would do that, so Firefox keeps the extension out of private windows.
+  manifest.incognito = "not_allowed";
   manifest.browser_specific_settings = {
     gecko: {
       id: FIREFOX_ID,

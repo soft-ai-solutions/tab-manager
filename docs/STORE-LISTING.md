@@ -132,6 +132,7 @@ Find, organise, save, put to sleep and close the user's open browser tabs.
 
 - Data collection: the manifest declares `data_collection_permissions: { "required": ["none"] }`; AMO shows "This add-on does not collect data".
 - Add-on ID: `{cc60b6fa-0bed-42cd-9676-02016bfcda86}` (keep it for every future version).
+- Private windows: the Firefox package has `"incognito": "not_allowed"`, because Mozilla forbids storing data from private browsing and this extension saves tabs.
 - Minimum Firefox: 140.
 - Platforms: tick **Firefox (desktop)** only. Do not tick Firefox for Android: it has no tab groups or windows API and the extension is not tested there. `web-ext lint` shows one warning about Android for this reason; it is expected.
 
