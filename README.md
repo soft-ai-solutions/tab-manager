@@ -24,7 +24,11 @@ Keyboard: `Alt+Shift+K` (macOS: `Option+Shift+K`) opens the popup. Change it at 
 
 ## Install
 
-### From a release (recommended until store listings are live)
+- **Chrome, Brave and other Chromium browsers:** [Chrome Web Store](https://chromewebstore.google.com/detail/gjdhflocoajpipmnonbmeipmnoaefpdc)
+- **Edge:** [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/geenimnpbipnpjloalmllabegmfieohb)
+- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/tab-manager-save-group-sleep/)
+
+### From a release
 
 1. Download the ZIP for your browser from the [Releases](../../releases) page.
 2. **Chrome / Edge / Brave:** unzip `tab-manager-chromium-<version>.zip`, open `chrome://extensions` (`edge://extensions`, `brave://extensions`), turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder.

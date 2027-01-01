@@ -22,6 +22,10 @@ Klavye: `Alt+Shift+K` (macOS: `Option+Shift+K`) pencereyi açar. Değiştirmek i
 
 ## Kurulum
 
+- **Chrome, Brave ve diğer Chromium tarayıcılar:** [Chrome Web Mağazası](https://chromewebstore.google.com/detail/gjdhflocoajpipmnonbmeipmnoaefpdc)
+- **Edge:** [Edge Eklentileri](https://microsoftedge.microsoft.com/addons/detail/geenimnpbipnpjloalmllabegmfieohb)
+- **Firefox:** [Firefox Eklentileri](https://addons.mozilla.org/firefox/addon/tab-manager-save-group-sleep/)
+
 Adım adım ekip rehberi: [docs/TEAM-INSTALL.html](docs/TEAM-INSTALL.html) (her ZIP'in içinde de var).
 
 Kaynaktan derleme:
