@@ -88,7 +88,9 @@ describe("popup wiring", () => {
       const source = read(file);
       assert.doesNotMatch(source, /innerHTML|outerHTML|insertAdjacentHTML|eval\(|new Function/, file);
       assert.doesNotMatch(source, /console\.|debugger/, file);
-      assert.doesNotMatch(source, /fetch\(|XMLHttpRequest|WebSocket|sendBeacon/, `${file} talks to the network`);
+      // Only its own language files may be read, and only from the package (src/i18n.mjs).
+      const withoutOwnFiles = source.replace("fetch(runtime.getURL(`_locales/", "");
+      assert.doesNotMatch(withoutOwnFiles, /fetch\(|XMLHttpRequest|WebSocket|sendBeacon/, `${file} talks to the network`);
     }
   });
 

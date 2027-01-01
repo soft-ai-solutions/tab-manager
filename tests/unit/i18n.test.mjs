@@ -1,8 +1,9 @@
-import { describe, it, beforeEach, afterEach } from "node:test";
+import { after, afterEach, beforeEach, describe, it } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import * as i18n from "../../src/i18n.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -123,16 +124,16 @@ describe("i18n.mjs", () => {
     globalThis.chrome = previous;
   });
 
-  it("translates, pluralises and falls back to the key", async () => {
+  it("translates, pluralises and never shows the name of a key", async () => {
     const { t, plural, uiLocale } = i18n;
     assert.equal(uiLocale(), "en");
     assert.equal(t("saveTab"), "Save tab");
     assert.equal(t("windowLabel", 2), "Window 2");
-    assert.equal(t("missingKey"), "missingKey");
+    assert.equal(t("missingKey"), "");
     assert.equal(plural("tabCount", 1), "1 tab");
     assert.equal(plural("tabCount", 0), "0 tabs");
     assert.equal(plural("tabCount", 7), "7 tabs");
-    assert.equal(plural("noSuchPlural", 2), "noSuchPlural");
+    assert.equal(plural("noSuchPlural", 2), "");
   });
 
   it("uses the language's own plural rules (French counts 0 as singular)", async () => {
@@ -162,12 +163,12 @@ describe("i18n.mjs", () => {
     };
     const { t, plural, uiLocale, formatDateTime } = i18n;
     assert.equal(uiLocale(), undefined);
-    assert.equal(t("saveTab"), "saveTab");
-    assert.equal(plural("tabCount", 2), "tabCount");
+    assert.equal(t("saveTab"), "");
+    assert.equal(plural("tabCount", 2), "");
     assert.equal(formatDateTime(Number.NaN), "");
     assert.ok(formatDateTime(0).length > 0);
     globalThis.chrome = undefined;
-    assert.equal(t("saveTab"), "saveTab");
+    assert.equal(t("saveTab"), "");
   });
 
   it("localizes text and attributes in a document", async () => {
@@ -196,5 +197,84 @@ describe("i18n.mjs", () => {
     assert.equal(image.attributes.alt, "Saved");
     assert.equal(root.documentElement.lang, "en");
     assert.equal(root.documentElement.dir, "ltr");
+  });
+});
+
+// Chromium can keep an empty table of words for a whole process (see src/i18n.mjs): every question is answered with "".
+describe("a browser that has lost the words", () => {
+  const before = { chrome: globalThis.chrome, fetch: globalThis.fetch };
+  let asked;
+
+  // A module remembers what it has read, so every case gets its own copy (outside src, or the coverage counts it as a second file).
+  const copies = fs.mkdtempSync(path.join(os.tmpdir(), "words-"));
+  let count = 0;
+  async function freshWords(language, { table = {}, file = (address) => fs.readFileSync(address.slice("ext://".length), "utf8") } = {}) {
+    asked = [];
+    globalThis.chrome = {
+      i18n: { getUILanguage: () => language, getMessage: (key) => table[key] ?? "" },
+      runtime: { getURL: (address) => `ext://${path.join(ROOT, "src", address)}` },
+    };
+    globalThis.fetch = async (address) => {
+      asked.push(path.basename(path.dirname(address)));
+      return new Response(file(address));
+    };
+    count += 1;
+    const copy = path.join(copies, `i18n-${count}.mjs`);
+    fs.copyFileSync(path.join(ROOT, "src/i18n.mjs"), copy);
+    return import(pathToFileURL(copy));
+  }
+
+  afterEach(() => {
+    Object.assign(globalThis, before);
+  });
+
+  after(() => fs.rmSync(copies, { recursive: true, force: true }));
+
+  it("knows every language folder of the package", () => {
+    assert.deepEqual(i18n.LOCALES, LOCALES);
+  });
+
+  for (const locale of LOCALES) {
+    it(`${locale}: every text is read from the package`, async () => {
+      const words = await freshWords(locale.replace("_", "-"));
+      await words.loadWords();
+      for (const key of Object.keys(catalogs[locale])) {
+        assert.equal(words.t(key, 1, 2), getMessage(catalogs[locale], key, ["1", "2"]), `${locale}.${key}`);
+        assert.doesNotMatch(words.t(key, 1, 2), /\$/, `${locale}.${key}`);
+      }
+    });
+  }
+
+  it("takes the language without its region, and English for a language that is not there", async () => {
+    for (const [language, expected] of [["tr-TR", "tr"], ["de-AT", "de"], ["nl", "en"], ["zh-TW", "en"]]) {
+      const words = await freshWords(language);
+      await words.loadWords();
+      assert.equal(words.t("saveTab"), catalogs[expected].saveTab.message, language);
+    }
+  });
+
+  it("reads nothing when the browser knows the words, and reads once when it does not", async () => {
+    const healthy = await freshWords("tr", { table: { "@@extension_id": "abc", saveTab: "Sekmeyi kaydet" } });
+    await healthy.loadWords();
+    assert.equal(healthy.t("saveTab"), "Sekmeyi kaydet");
+    assert.deepEqual(asked, []);
+
+    const lost = await freshWords("tr");
+    await Promise.all([lost.loadWords(), lost.loadWords()]);
+    await lost.loadWords();
+    assert.deepEqual(asked.sort(), ["en", "tr"]);
+  });
+
+  it("stays without text, never with a key, when even the package cannot be read", async () => {
+    const words = await freshWords("tr", { file: () => "not json" });
+    await words.loadWords();
+    assert.equal(words.t("saveTab"), "");
+  });
+
+  it("the shipped module does the same", async () => {
+    await freshWords("tr-TR");
+    await i18n.loadWords();
+    assert.equal(i18n.t("saveTab"), catalogs.tr.saveTab.message);
+    assert.equal(i18n.t("missingKey"), "");
   });
 });

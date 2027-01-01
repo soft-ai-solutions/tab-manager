@@ -59,6 +59,24 @@ test.describe("popup", () => {
 });
 
 test.describe("opening", () => {
+  test("a browser that has lost the words of the extension still shows sentences", async ({ popup, context }) => {
+    // Chromium can keep an empty table of words after an installation (src/i18n.mjs).
+    await context.addInitScript(() => {
+      chrome.i18n.getMessage = () => "";
+    });
+    await popup.reload();
+    await expect(popup.locator("#saved-sessions-status")).toHaveText(msg("savedEmpty"));
+    const shown = await popup.evaluate(() =>
+      [...document.querySelectorAll("[data-i18n]")].map((element) => [element.dataset.i18n, element.textContent]),
+    );
+    expect(shown.length).toBeGreaterThan(20);
+    for (const [key, text] of shown) {
+      expect(text, key).not.toBe("");
+      expect(text, key).not.toBe(key);
+    }
+    expect(await popup.evaluate(() => document.body.innerText)).not.toMatch(/\$|\b[a-z]+[A-Z][a-zA-Z]+_(one|other)\b/);
+  });
+
   test("the popup is shown before the rest of the extension is loaded", async ({ popup, context }) => {
     // The browser shows a popup at its load event: whatever is asked for earlier delays it.
     const session = await context.newCDPSession(popup);

@@ -1,7 +1,7 @@
 // First paint. The browser shows the popup only after the page's "load" event, so
 // that event waits for nothing but this file, i18n.mjs, the style sheet and the icon.
 // Everything else is loaded as soon as the popup is on the screen.
-import { localizeDocument } from "./i18n.mjs";
+import { loadWords, localizeDocument } from "./i18n.mjs";
 
 const OPEN_PANELS_KEY = "openPanels";
 const searchInput = document.querySelector("#search-input");
@@ -68,6 +68,7 @@ export function takeEarlyInput() {
 document.addEventListener("click", keepClick, true);
 searchInput.addEventListener("keydown", keepEnter);
 
+await loadWords(); // only waits when the browser has lost the words
 localizeDocument(document);
 restoreOpenPanels();
 searchInput.focus();

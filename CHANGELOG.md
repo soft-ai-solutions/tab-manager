@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [3.0.2] - 2027-01-01
+
+### Fixed
+
+- Right after installing or updating, Chrome, Edge and Brave can lose the texts of an extension until they are restarted. Tab Manager then showed internal names such as "saveTab" instead of sentences. It now reads its own language files in that case, in every language.
+
 ## [3.0.1] - 2026-12-28
 
 ### Changed
